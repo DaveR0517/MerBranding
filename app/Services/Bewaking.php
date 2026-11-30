@@ -6,12 +6,14 @@ use App\Http\Presenters\ScorePresenter;
 use App\Models\Company;
 use App\Models\CourseDay;
 use App\Models\Creator;
+use App\Models\CreatorProfiel;
 use App\Models\Enrollment;
 use App\Models\PayoutRun;
 use App\Models\Score as ScoreRij;
 use App\Models\SocialAccount;
 use App\Models\Subscription;
 use App\Services\Koppelingen\Koppelingen;
+use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
@@ -107,6 +109,38 @@ class Bewaking
             }
             $this->melder->stuur('c-gegevens-ontbreken', $creator->user, ['bedrag' => Geld::euro((int) $vergoedingen->sum('amount_cents'))], route('creator.profiel.account'));
             $aantal++;
+        }
+
+        return $aantal;
+    }
+
+    /* ----------------------------------------------------------------- Juridisch */
+
+    /**
+     * t-juridisch: actieve creators die de geldende raamovereenkomst na een aantal dagen (config mebranding.drempels.juridisch_dagen)
+     * nog niet hebben getekend. De klok start de eerste keer dat de bewaking ziet dat de handtekening voor deze versie ontbreekt,
+     * zodat een nieuwe versie iedereen dezelfde termijn geeft. Eén signaal per ronde met het aantal nieuwe, en elke creator maar één keer per versie.
+     */
+    public function juridisch(): int
+    {
+        $versie = CreatorProfiel::raamVersie();
+        $dagen = (int) config('mebranding.drempels.juridisch_dagen', 14);
+        $aantal = 0;
+
+        foreach (Creator::where('status', 'actief')->with('user')->get() as $creator) {
+            if (! $creator->user || CreatorProfiel::raamGetekend($creator->user)) {
+                continue;
+            }
+            $creator->markeerHerinnering("raam-gezien-v{$versie}");
+            $gezien = Carbon::parse($creator->herinneringen["raam-gezien-v{$versie}"]);
+            if ($gezien->addDays($dagen)->isFuture() || ! $creator->markeerHerinnering("raam-te-laat-v{$versie}")) {
+                continue;
+            }
+            $aantal++;
+        }
+
+        if ($aantal > 0) {
+            $this->melder->stuur('t-juridisch', $this->melder->team('bedrijven.beheren'), ['aantal' => $aantal], route('team.creators'));
         }
 
         return $aantal;

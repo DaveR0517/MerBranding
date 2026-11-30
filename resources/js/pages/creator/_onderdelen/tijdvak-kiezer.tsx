@@ -1,6 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
-import { tijdvak } from '@/routes/creator';
+import { tijdvak, verzetten as verzetRoute } from '@/routes/creator';
 import type { SamenwerkingVol } from '@/types/samenwerking';
 import { Fout, groteKnop } from './opmaak';
 
@@ -82,10 +82,13 @@ export function dagenMetTijden(vensters: Venster[]): Dag[] {
     return dagen;
 }
 
+/** Eerste keuze (status 3) of, met verzetten, een nieuw moment voor een bezoek dat al vaststaat (status 4). */
 export function TijdvakKiezer({
     samenwerking,
+    verzetten = false,
 }: {
     samenwerking: SamenwerkingVol;
+    verzetten?: boolean;
 }) {
     const dagen = useMemo(
         () => dagenMetTijden(samenwerking.visit_windows),
@@ -109,9 +112,13 @@ export function TijdvakKiezer({
         <form
             onSubmit={(e) => {
                 e.preventDefault();
-                form.post(tijdvak.url(samenwerking.id), {
-                    preserveScroll: true,
-                });
+                form.post(
+                    (verzetten ? verzetRoute : tijdvak).url(samenwerking.id),
+                    {
+                        preserveScroll: true,
+                        onSuccess: () => verzetten && form.reset(),
+                    },
+                );
             }}
             className="space-y-4"
         >
@@ -213,12 +220,13 @@ export function TijdvakKiezer({
                 disabled={!form.data.moment || form.processing}
             >
                 {form.data.moment && gekozenDag
-                    ? `Bevestig ${gekozenDag.datum.toLocaleDateString('nl-NL', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })}, ${tijd}`
+                    ? `${verzetten ? 'Verzet naar' : 'Bevestig'} ${gekozenDag.datum.toLocaleDateString('nl-NL', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })}, ${tijd}`
                     : 'Kies eerst een dag en tijd'}
             </button>
             <p className="text-sm text-muted-foreground">
-                Je keuze staat direct vast en {samenwerking.company} krijgt
-                meteen bericht.
+                {verzetten
+                    ? `Het nieuwe moment staat direct vast. ${samenwerking.company} en het team krijgen meteen bericht. Verzet alleen als het echt nodig is.`
+                    : `Je keuze staat direct vast en ${samenwerking.company} krijgt meteen bericht.`}
             </p>
         </form>
     );

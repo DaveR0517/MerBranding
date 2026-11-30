@@ -10,6 +10,7 @@ use App\Models\Creator;
 use App\Models\Status;
 use App\Services\Matchlijst;
 use App\Services\Samenwerking;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -131,6 +132,15 @@ class OndernemerController extends Controller
         $this->dienst->annuleren($samenwerking, $request->user(), $data['reason'], false);
 
         return back()->with('melding', 'De samenwerking is geannuleerd.');
+    }
+
+    public function verzetten(Request $request, Collaboration $samenwerking): RedirectResponse
+    {
+        $this->magZien($request, $samenwerking);
+        $data = $request->validate(['moment' => ['required', 'date'], 'reason' => ['nullable', 'string', 'max:500']]);
+        $this->dienst->bezoekVerzetten($samenwerking, $request->user(), CarbonImmutable::parse($data['moment'], config('app.timezone')), 'ondernemer', $data['reason'] ?? null);
+
+        return back()->with('melding', 'Het bezoek is verzet. De creator en het team krijgen bericht.');
     }
 
     public function beoordelen(Request $request, Collaboration $samenwerking): RedirectResponse

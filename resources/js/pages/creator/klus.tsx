@@ -374,6 +374,11 @@ function BezoekGepland({ samenwerking: s }: { samenwerking: SamenwerkingVol }) {
                     Route naar {s.location}
                 </a>
             </div>
+            <div className="mt-4">
+                <Uitklap titel="Kun je niet op dit moment? Verzet je bezoek">
+                    <TijdvakKiezer samenwerking={s} verzetten />
+                </Uitklap>
+            </div>
         </TitelKaart>
     );
 }

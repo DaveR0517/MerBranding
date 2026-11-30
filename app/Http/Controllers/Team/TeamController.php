@@ -134,6 +134,15 @@ class TeamController extends Controller
         return back()->with('melding', 'Samenwerking geannuleerd.');
     }
 
+    public function verzetten(Request $request, Collaboration $samenwerking): RedirectResponse
+    {
+        Gate::authorize('samenwerkingen.plannen');
+        $data = $request->validate(['moment' => ['required', 'date'], 'reason' => ['required', 'string', 'max:500']]);
+        $this->dienst->bezoekVerzetten($samenwerking, $request->user(), CarbonImmutable::parse($data['moment'], config('app.timezone')), 'team', $data['reason']);
+
+        return back()->with('melding', 'Bezoek verzet. De creator en de zaak krijgen bericht.');
+    }
+
     public function bezoekBevestigen(Request $request, Collaboration $samenwerking): RedirectResponse
     {
         Gate::authorize('samenwerkingen.plannen');

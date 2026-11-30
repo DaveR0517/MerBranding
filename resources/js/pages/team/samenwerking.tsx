@@ -1,5 +1,6 @@
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
+import { BezoekVerzetten } from '@/components/samenwerking/bezoek-verzetten';
 import { StatusBadge } from '@/components/samenwerking/status-badge';
 import { Tijdlijn } from '@/components/samenwerking/tijdlijn';
 import { Snelkoppelingen } from '@/components/samenwerking/snelkoppelingen';
@@ -389,6 +390,11 @@ function NietVerschenen({ c }: { c: SamenwerkingVol }) {
                 <Button variant="outline" onClick={() => setWie('ondernemer')}>
                     Ondernemer niet aanwezig
                 </Button>
+                <BezoekVerzetten
+                    url={team.verzetten.url(c.id)}
+                    visitAt={c.visit_at}
+                    team
+                />
             </div>
             <Dialog open={bevestig} onOpenChange={setBevestig}>
                 <DialogContent>

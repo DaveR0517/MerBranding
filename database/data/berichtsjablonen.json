@@ -3923,16 +3923,16 @@
     "push": "aan"
    },
    "uitzetten": "E-mail per medewerker",
-   "onderwerp": "Synchronisatie mislukt: {platform}, {aantal} accounts",
+   "onderwerp": "Synchronisatie mislukt: {platform}",
    "email": {
     "aanhef": "Hoi {voornaam},",
     "alineas": [
-     "De synchronisatie met {platform} is 3 keer op rij mislukt voor {aantal} accounts."
+     "De synchronisatie met {platform} is 3 keer op rij mislukt. Aantal accounts met dit probleem: {aantal}."
     ],
     "knop": "API-status",
     "deeplink": "AdminApi/sverbroken"
    },
-   "push": "Sync {platform} mislukt voor {aantal} accounts.",
+   "push": "Sync {platform} 3 keer op rij mislukt. Accounts: {aantal}.",
    "inapp": "Sync mislukt: {platform}.",
    "bron": "FO §8.4",
    "status": "FO",
