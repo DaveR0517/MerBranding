@@ -76,6 +76,14 @@ const TEKST = {
             'Krijg direct een melding als een creator je klus aanneemt, de dag voor het bezoek en zodra je post live staat.',
         voordeel: 'Direct een melding bij een bezoek of video',
     },
+    team: {
+        klaar: 'Je krijgt nu direct bericht als er iets op je wacht.',
+        sub: 'Mis geen signaal meer',
+        waarom: 'Zo zie je direct een nieuwe aanmelding, een video ter controle of een signaal dat actie vraagt.',
+        meldingen:
+            'Krijg direct een melding bij een nieuwe aanmelding, content ter controle of een signaal dat actie vraagt.',
+        voordeel: 'Direct een melding bij een signaal',
+    },
 };
 
 /**
@@ -89,9 +97,14 @@ export function WebappVenster() {
     const [stap, setStap] = useState<Stap | null>(null);
     const [bezig, setBezig] = useState(false);
     const [uitleg, setUitleg] = useState(false);
+    const [mislukt, setMislukt] = useState<string | null>(null);
     const creator = auth.portal === 'creator';
-    const tekst = creator ? TEKST.creator : TEKST.ondernemer;
-    const actief = creator || auth.portal === 'ondernemer';
+    const tekst = creator
+        ? TEKST.creator
+        : auth.portal === 'ondernemer'
+          ? TEKST.ondernemer
+          : TEKST.team;
+    const actief = Boolean(auth.portal);
 
     const ververs = useCallback(async (automatisch: boolean) => {
         const nieuw = bepaal(await pushStand());
@@ -135,10 +148,19 @@ export function WebappVenster() {
 
     const zetMeldingenAan = async () => {
         setBezig(true);
-        const uitkomst = await meldingenAanzetten().catch(
-            () => 'uit' as PushStand,
-        );
+        setMislukt(null);
+        const uitkomst = await meldingenAanzetten().catch((e: unknown) => {
+            setMislukt(e instanceof Error ? e.message : String(e));
+
+            return 'fout' as const;
+        });
         setBezig(false);
+        if (uitkomst === 'uit') {
+            setMislukt('dit apparaat is niet aangemeld');
+        }
+        if (uitkomst === 'aan') {
+            kiesLater();
+        }
         setStap(
             uitkomst === 'aan'
                 ? 'klaar'
@@ -271,6 +293,16 @@ export function WebappVenster() {
                                 >
                                     Meldingen aanzetten
                                 </Knop>
+                                {mislukt && (
+                                    <p
+                                        role="alert"
+                                        className="mt-3 text-sm text-[#B3261E]"
+                                    >
+                                        Dat lukte niet ({mislukt}). Probeer het
+                                        opnieuw, of zet meldingen later aan via
+                                        Account.
+                                    </p>
+                                )}
                             </>
                         )}
 

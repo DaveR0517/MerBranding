@@ -781,7 +781,7 @@ function Melding({ melding }: { melding: Gemeenschappelijk['melding'] }) {
         <div
             role={melding.fout ? 'alert' : 'status'}
             className={cn(
-                'fixed inset-x-4 bottom-20 z-50 mx-auto max-w-md rounded-lg px-4 py-3 text-sm text-white shadow-lg md:bottom-6',
+                'fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-lg px-4 py-3 text-sm text-white shadow-lg md:bottom-6',
                 melding.fout ? 'bg-rood' : 'bg-aubergine-dark',
             )}
         >

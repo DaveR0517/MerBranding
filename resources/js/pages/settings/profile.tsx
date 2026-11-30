@@ -126,7 +126,17 @@ export default function Profile({
                 </Form>
             </div>
 
-            {auth.portal === 'ondernemer' && <WebappInstellingen />}
+            {/* Creators hebben dit op Profiel, Account; team en ondernemers hier. */}
+            {auth.portal !== 'creator' && (
+                <div className="space-y-6">
+                    <Heading
+                        variant="small"
+                        title="App en meldingen"
+                        description="MEBRANDING op je beginscherm en pushmeldingen op dit apparaat"
+                    />
+                    <WebappInstellingen />
+                </div>
+            )}
             <DeleteUser />
         </>
     );

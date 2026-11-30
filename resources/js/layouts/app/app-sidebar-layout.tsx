@@ -20,7 +20,7 @@ export default function AppSidebarLayout({
             <AppSidebar />
             <AppContent
                 variant="sidebar"
-                className="@container min-w-0 overflow-x-clip pb-20 md:pb-0"
+                className="@container min-w-0 overflow-x-clip pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
             >
                 <InloggenAlsBalk />
                 <AppSidebarHeader breadcrumbs={breadcrumbs} />
