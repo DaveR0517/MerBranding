@@ -46,7 +46,8 @@ class TestBerichten extends Command
             if ($apparaten === 0) {
                 $this->warn('Push wordt overgeslagen: deze gebruiker heeft nog geen apparaat aangemeld. Creator: Profiel, Account, "Meldingen aanzetten" (op de iPhone eerst de app op het beginscherm zetten en vanaf daar openen). Team en ondernemer: Account, Profiel, onderaan "App en meldingen".');
                 if (! $metMail) {
-                    return self::FAILURE;
+                    // Geen FAILURE: Forge toont de uitvoer van een mislukt commando niet, en dan is deze uitleg weg.
+                    return self::SUCCESS;
                 }
                 $metPush = false;
             }

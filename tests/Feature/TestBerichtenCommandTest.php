@@ -69,12 +69,12 @@ test('de testmail vult alle gegevens in, ook het e-mailadres', function () {
     });
 });
 
-test('alleen push zonder aangemeld apparaat stopt meteen met een fout', function () {
+test('alleen push zonder aangemeld apparaat stopt meteen met uitleg', function () {
     Notification::fake();
 
     $this->artisan('mebranding:testberichten', ['email' => 'davey@example.test', '--kanaal' => 'push', '--pauze' => 0])
         ->expectsOutputToContain('Profiel, Account')
-        ->assertFailed();
+        ->assertSuccessful();
 
     Notification::assertNothingSent();
 });
