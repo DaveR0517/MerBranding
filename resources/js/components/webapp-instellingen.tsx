@@ -19,6 +19,7 @@ export function WebappInstellingen() {
     const [stand, setStand] = useState<PushStand | null>(null);
     const [bezig, setBezig] = useState(false);
     const [bericht, setBericht] = useState<string | null>(null);
+    const [fout, setFout] = useState<string | null>(null);
 
     useEffect(() => {
         const ververs = () => void pushStand().then(setStand);
@@ -30,11 +31,16 @@ export function WebappInstellingen() {
     const doe = async (actie: () => Promise<unknown>, klaar?: string) => {
         setBezig(true);
         setBericht(null);
+        setFout(null);
         try {
             await actie();
             if (klaar) {
                 setBericht(klaar);
             }
+        } catch (e) {
+            setFout(
+                `Dat lukte niet${e instanceof Error && e.message ? ` (${e.message})` : ''}. Probeer het opnieuw of laat het ons weten.`,
+            );
         } finally {
             setBezig(false);
             setStand(await pushStand());
@@ -70,7 +76,16 @@ export function WebappInstellingen() {
                         type="button"
                         className={knop}
                         disabled={bezig}
-                        onClick={() => doe(meldingenAanzetten)}
+                        onClick={() =>
+                            doe(async () => {
+                                const uitkomst = await meldingenAanzetten();
+                                if (uitkomst === 'uit') {
+                                    throw new Error(
+                                        'dit apparaat is niet aangemeld',
+                                    );
+                                }
+                            }, 'Meldingen staan aan. Stuur een proefmelding om het te controleren.')
+                        }
                     >
                         <BellRing className="size-4" aria-hidden /> Meldingen
                         aanzetten
@@ -110,6 +125,11 @@ export function WebappInstellingen() {
                     className="text-emerald-700 dark:text-emerald-400"
                 >
                     {bericht}
+                </p>
+            )}
+            {fout && (
+                <p role="alert" className="text-destructive">
+                    {fout}
                 </p>
             )}
         </div>

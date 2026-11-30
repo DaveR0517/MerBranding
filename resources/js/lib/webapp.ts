@@ -154,6 +154,9 @@ export async function meldingenAanzetten(): Promise<PushStand> {
             credentials: 'same-origin',
         })
     ).json();
+    if (!key) {
+        throw new Error('geen sleutel van de server');
+    }
     const abo =
         (await reg.pushManager.getSubscription()) ??
         (await reg.pushManager.subscribe({
