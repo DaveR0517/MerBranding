@@ -6,84 +6,466 @@
  */
 
 /* Lettertypes van onze eigen server (geen Google Fonts: AVG). Zelfde familienamen als in het ontwerp. */
-@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* Gezamenlijk stijlblok van de pagina's (ongewijzigd uit het ontwerp). */
-body{margin:0}
-a{color:inherit}a:hover{opacity:.8}
-.navl{display:flex}.menu{display:none}
-@media (max-width:760px){.hide-m{display:none}}
+body {
+    margin: 0;
+}
+a {
+    color: inherit;
+}
+a:hover {
+    opacity: 0.8;
+}
+.navl {
+    display: flex;
+}
+.menu {
+    display: none;
+}
+@media (max-width: 760px) {
+    .hide-m {
+        display: none;
+    }
+}
 /* Menuknop zodra de navigatie niet meer op één regel past (het ontwerp schakelde pas bij 760 px, daardoor liep de kop tussen 761 en 1180 px buiten beeld). */
-@media (max-width:920px){.navl{display:none}.menu{display:inline-flex}}
-@media (max-width:1180px){.kop-keuze .navl{display:none}.kop-keuze .menu{display:inline-flex}}
-@keyframes reel{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.reel{display:flex;gap:18px;width:max-content;animation:reel 60s linear infinite}
-.reel:hover{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.reel{animation:none}}
-*,*::before,*::after{box-sizing:border-box}
-summary{list-style:none}summary::-webkit-details-marker{display:none}
-details[open] .plus{transform:rotate(45deg)}
-.plus{transition:transform .2s ease}
-.feiten{grid-template-columns:repeat(4,minmax(0,1fr))}
-.feit{border-left:1px solid rgba(185,180,214,0.25)}.feit:first-child{border-left:0;padding-left:0!important}
-@media (max-width:1000px){.feiten{grid-template-columns:repeat(2,minmax(0,1fr))}.feit:nth-child(3){border-left:0;padding-left:0!important}}
-@media (max-width:560px){.feiten{grid-template-columns:1fr}.feit{border-left:0;padding-left:0!important;border-top:1px solid rgba(185,180,214,0.25);padding-top:16px!important}.feit:first-child{border-top:0;padding-top:4px!important}}
+@media (max-width: 920px) {
+    .navl {
+        display: none;
+    }
+    .menu {
+        display: inline-flex;
+    }
+}
+@media (max-width: 1180px) {
+    .kop-keuze .navl {
+        display: none;
+    }
+    .kop-keuze .menu {
+        display: inline-flex;
+    }
+}
+@keyframes reel {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+.reel {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    animation: reel 60s linear infinite;
+}
+.reel:hover {
+    animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reel {
+        animation: none;
+    }
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+summary {
+    list-style: none;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+details[open] .plus {
+    transform: rotate(45deg);
+}
+.plus {
+    transition: transform 0.2s ease;
+}
+.feiten {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.feit {
+    border-left: 1px solid rgba(185, 180, 214, 0.25);
+}
+.feit:first-child {
+    border-left: 0;
+    padding-left: 0 !important;
+}
+@media (max-width: 1000px) {
+    .feiten {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .feit:nth-child(3) {
+        border-left: 0;
+        padding-left: 0 !important;
+    }
+}
+@media (max-width: 560px) {
+    .feiten {
+        grid-template-columns: 1fr;
+    }
+    .feit {
+        border-left: 0;
+        padding-left: 0 !important;
+        border-top: 1px solid rgba(185, 180, 214, 0.25);
+        padding-top: 16px !important;
+    }
+    .feit:first-child {
+        border-top: 0;
+        padding-top: 4px !important;
+    }
+}
 
-[hidden]{display:none!important}
+[hidden] {
+    display: none !important;
+}
 
 /* Formulieren: foutmelding bij een veld, samenvatting en bedankmelding. */
-.fout-veld{border-color:#B3202C!important;border-width:2px!important}
-.fout-tekst{font-family:'Noto Sans',Arial,sans-serif;font-weight:500;font-size:14px;line-height:1.5;color:#B3202C}
-.melding{grid-column:1 / -1;margin:0;padding:16px 18px;border-radius:12px;font-family:'Noto Sans',Arial,sans-serif;font-size:15px;line-height:1.6}
-.melding-fout{background:#FBEDEE;color:#8E1A23}
-.bedankt{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,36px);border:1px solid #E3E0EC;border-radius:16px;background:#F7F6FB}
-.bedankt:focus,.melding:focus{outline:none}
-.bedankt h3{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);color:#2E2B48}
-.bedankt p{margin:0;font-family:'Noto Sans',Arial,sans-serif;font-size:15px;line-height:1.7;color:#5E5A78}
+.fout-veld {
+    border-color: #b3202c !important;
+    border-width: 2px !important;
+}
+.fout-tekst {
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #b3202c;
+}
+.melding {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.melding-fout {
+    background: #fbedee;
+    color: #8e1a23;
+}
+.bedankt {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px solid #e3e0ec;
+    border-radius: 16px;
+    background: #f7f6fb;
+}
+.bedankt:focus,
+.melding:focus {
+    outline: none;
+}
+.bedankt h3 {
+    margin: 0;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 28px);
+    color: #2e2b48;
+}
+.bedankt p {
+    margin: 0;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #5e5a78;
+}
 /* Formulierpagina: links een vaste kaart met de vervolgstappen, rechts de velden in groepen. */
-.formulier{border-top:1px solid #E3E0EC;padding-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
-@media (min-width:900px){.formulier{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.formulier-kaart{position:sticky;top:100px}}
-.formulier-kaart{display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6vw,32px);border-radius:20px;background:#2E2B48;color:#FCFBFE}
-.formulier-kaart h2{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
-.formulier-kaart>p{margin:0;font-family:'Noto Sans',Arial,sans-serif;font-size:15px;line-height:1.7;color:#D6D2EA}
-.formulier-kaart ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.formulier-kaart li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-family:'Noto Sans',Arial,sans-serif;font-size:15px;line-height:1.55;color:#ECEAF6}
-.formulier-kaart li b{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:700;color:#FCFBFE}
-.formulier-kaart .stap{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#D9303E,#614ED9);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;color:#fff}
-.formulier-velden{display:flex;flex-direction:column;gap:28px}
-.formulier-velden fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media (min-width:560px){.formulier-velden fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.formulier-velden legend{grid-column:1 / -1;padding:0;margin-bottom:14px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#614ED9}
-.optioneel{font-weight:500;color:#8A86A3}
-.onzichtbaar{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.formulier {
+    border-top: 1px solid #e3e0ec;
+    padding-top: clamp(32px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+}
+@media (min-width: 900px) {
+    .formulier {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+    .formulier-kaart {
+        position: sticky;
+        top: 100px;
+    }
+}
+.formulier-kaart {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(22px, 2.6vw, 32px);
+    border-radius: 20px;
+    background: #2e2b48;
+    color: #fcfbfe;
+}
+.formulier-kaart h2 {
+    margin: 0;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.2;
+}
+.formulier-kaart > p {
+    margin: 0;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #d6d2ea;
+}
+.formulier-kaart ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.formulier-kaart li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    align-items: start;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #eceaf6;
+}
+.formulier-kaart li b {
+    display: block;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 700;
+    color: #fcfbfe;
+}
+.formulier-kaart .stap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d9303e, #614ed9);
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fff;
+}
+.formulier-velden {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.formulier-velden fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+@media (min-width: 560px) {
+    .formulier-velden fieldset {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.formulier-velden legend {
+    grid-column: 1 / -1;
+    padding: 0;
+    margin-bottom: 14px;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #614ed9;
+}
+.optioneel {
+    font-weight: 500;
+    color: #8a86a3;
+}
+.onzichtbaar {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
 
 /* Privacy en cookies. */
-.juridisch{max-width:760px;font-family:'Noto Sans',Arial,sans-serif;font-size:16px;line-height:1.7;color:#5E5A78}
-.juridisch h2{margin:40px 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:#2E2B48}
-.juridisch p,.juridisch ul{margin:0 0 14px}
-.juridisch ul{padding-left:22px}
-.juridisch li{margin-bottom:6px}
-.juridisch a{color:#614ED9}
-.juridisch .concept{display:inline-block;margin:0 0 8px;padding:10px 14px;border-radius:12px;background:#EFEDF5;color:#2E2B48;font-size:14px}
-.juridisch .tabel{overflow-x:auto;margin:0 0 14px;border:1px solid #E3E0EC;border-radius:12px}
-.juridisch table{width:100%;border-collapse:collapse;font-size:15px}
-.juridisch th,.juridisch td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid #E3E0EC}
-.juridisch thead th{border-top:0;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:14px;color:#2E2B48;background:#F7F6FB}
-.juridisch td:first-child{min-width:8.5em;color:#2E2B48;font-weight:600}
+.juridisch {
+    max-width: 760px;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #5e5a78;
+}
+.juridisch h2 {
+    margin: 40px 0 12px;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.25;
+    color: #2e2b48;
+}
+.juridisch p,
+.juridisch ul {
+    margin: 0 0 14px;
+}
+.juridisch ul {
+    padding-left: 22px;
+}
+.juridisch li {
+    margin-bottom: 6px;
+}
+.juridisch a {
+    color: #614ed9;
+}
+.juridisch .concept {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #efedf5;
+    color: #2e2b48;
+    font-size: 14px;
+}
+.juridisch .tabel {
+    overflow-x: auto;
+    margin: 0 0 14px;
+    border: 1px solid #e3e0ec;
+    border-radius: 12px;
+}
+.juridisch table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+.juridisch th,
+.juridisch td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid #e3e0ec;
+}
+.juridisch thead th {
+    border-top: 0;
+    font-family: Montserrat, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #2e2b48;
+    background: #f7f6fb;
+}
+.juridisch td:first-child {
+    min-width: 8.5em;
+    color: #2e2b48;
+    font-weight: 600;
+}
 
 /* Foutpagina's: de regel onderaan. */
-.fout-onder{max-width:720px;font-family:'Noto Sans',Arial,sans-serif;font-size:14px;line-height:1.7;color:#5E5A78;overflow-wrap:anywhere}
-.fout-onder a{color:#614ED9}
-.fout-onder code{font-family:ui-monospace,monospace;background:#EFEDF5;padding:2px 6px;border-radius:6px}
+.fout-onder {
+    max-width: 720px;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #5e5a78;
+    overflow-wrap: anywhere;
+}
+.fout-onder a {
+    color: #614ed9;
+}
+.fout-onder code {
+    font-family: ui-monospace, monospace;
+    background: #efedf5;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
 
 /* Vergelijkingstabel op smalle schermen: eerste kolom blijft staan, rechts een vervaging en een hint zolang er meer is. */
-.vergelijk{position:relative}
-.vergelijk-scroll{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.vergelijk tr>*:first-child{position:sticky;left:0;z-index:1;background:#FFFFFF}
-.vergelijk-hint{display:none;margin:10px 0 0;font-family:'Noto Sans',Arial,sans-serif;font-size:13px;font-weight:600;color:#614ED9}
-.vergelijk.kan-scrollen .vergelijk-hint{display:block}
-.vergelijk.kan-scrollen::after{content:"";position:absolute;top:0;right:0;bottom:34px;width:36px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),#FFFFFF)}
-.vergelijk.aan-einde::after{display:none}
+.vergelijk {
+    position: relative;
+}
+.vergelijk-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+.vergelijk tr > *:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #ffffff;
+}
+.vergelijk-hint {
+    display: none;
+    margin: 10px 0 0;
+    font-family: 'Noto Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #614ed9;
+}
+.vergelijk.kan-scrollen .vergelijk-hint {
+    display: block;
+}
+.vergelijk.kan-scrollen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 34px;
+    width: 36px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #ffffff);
+}
+.vergelijk.aan-einde::after {
+    display: none;
+}

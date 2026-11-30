@@ -14,8 +14,18 @@ const videoKlaar = new Set<string>();
 /** Svg zonder breedte en hoogte (onze logo's) krijgt die uit de viewBox, anders tekent het canvas niets. */
 async function svgAlsBlob(url: string): Promise<string> {
     const tekst = await (await fetch(url)).text();
-    const box = tekst.match(/viewBox="([\d.\s-]+)"/)?.[1]?.trim().split(/\s+/).map(Number);
-    const metMaat = box && !/<svg[^>]*\swidth=/.test(tekst) ? tekst.replace('<svg', `<svg width="${box[2] * 4}" height="${box[3] * 4}"`) : tekst;
+    const box = tekst
+        .match(/viewBox="([\d.\s-]+)"/)?.[1]
+        ?.trim()
+        .split(/\s+/)
+        .map(Number);
+    const metMaat =
+        box && !/<svg[^>]*\swidth=/.test(tekst)
+            ? tekst.replace(
+                  '<svg',
+                  `<svg width="${box[2] * 4}" height="${box[3] * 4}"`,
+              )
+            : tekst;
 
     return URL.createObjectURL(new Blob([metMaat], { type: 'image/svg+xml' }));
 }
@@ -30,12 +40,15 @@ export function laadAfbeelding(url: string): Promise<HTMLImageElement> {
     const belofte = (async () => {
         const img = new Image();
         img.decoding = 'async';
-        img.src = url.split('?')[0].endsWith('.svg') ? await svgAlsBlob(url) : url;
+        img.src = url.split('?')[0].endsWith('.svg')
+            ? await svgAlsBlob(url)
+            : url;
         await img.decode().catch(
             () =>
                 new Promise<void>((klaar, fout) => {
                     img.onload = () => klaar();
-                    img.onerror = () => fout(new Error(`Afbeelding laadt niet: ${url}`));
+                    img.onerror = () =>
+                        fout(new Error(`Afbeelding laadt niet: ${url}`));
                 }),
         );
         geladen.set(url, img);
@@ -49,7 +62,9 @@ export function laadAfbeelding(url: string): Promise<HTMLImageElement> {
 }
 
 export function useAfbeelding(url: string | null): HTMLImageElement | null {
-    const [img, setImg] = useState<HTMLImageElement | null>(() => (url ? (geladen.get(url) ?? null) : null));
+    const [img, setImg] = useState<HTMLImageElement | null>(() =>
+        url ? (geladen.get(url) ?? null) : null,
+    );
 
     useEffect(() => {
         if (!url) {
@@ -98,7 +113,11 @@ export function laadVideo(url: string): Promise<HTMLVideoElement> {
 
     return new Promise((klaar, fout) => {
         v.addEventListener('loadeddata', () => klaar(v), { once: true });
-        v.addEventListener('error', () => fout(new Error('Deze video speelt niet af in deze browser.')), { once: true });
+        v.addEventListener(
+            'error',
+            () => fout(new Error('Deze video speelt niet af in deze browser.')),
+            { once: true },
+        );
     });
 }
 
@@ -120,7 +139,9 @@ export function useVideo(url: string | null): HTMLVideoElement | null {
         };
     }, [url]);
 
-    return url && (videoKlaar.has(url) || videoElement(url).readyState >= 2) ? videoElement(url) : null;
+    return url && (videoKlaar.has(url) || videoElement(url).readyState >= 2)
+        ? videoElement(url)
+        : null;
 }
 
 /** Alle media van een pagina laden, voordat de export tekent. */

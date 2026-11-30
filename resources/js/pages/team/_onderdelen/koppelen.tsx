@@ -23,30 +23,58 @@ export type Match = {
     blocked: string | null;
 };
 
-const antwoorden: Record<string, { tekst: string; kleur: 'groen' | 'rood' | 'grijs' }> = {
+const antwoorden: Record<
+    string,
+    { tekst: string; kleur: 'groen' | 'rood' | 'grijs' }
+> = {
     geaccepteerd: { tekst: 'Geaccepteerd', kleur: 'groen' },
     geweigerd: { tekst: 'Geweigerd', kleur: 'rood' },
     verlopen: { tekst: 'Verlopen', kleur: 'grijs' },
     ingetrokken: { tekst: 'Ingetrokken', kleur: 'grijs' },
 };
 
-export function Uitnodigingen({ uitnodigingen }: { uitnodigingen: NonNullable<SamenwerkingVol['invitations']> }) {
+export function Uitnodigingen({
+    uitnodigingen,
+}: {
+    uitnodigingen: NonNullable<SamenwerkingVol['invitations']>;
+}) {
     if (uitnodigingen.length === 0) {
         return null;
     }
 
     return (
-        <Paneel titel="Uitnodigingen" sub="Een creator heeft een beperkte tijd om te reageren.">
+        <Paneel
+            titel="Uitnodigingen"
+            sub="Een creator heeft een beperkte tijd om te reageren."
+        >
             <ul className="divide-y" data-test="uitnodigingen">
                 {uitnodigingen.map((u) => {
-                    const a = u.answer ? antwoorden[u.answer] ?? { tekst: u.answer, kleur: 'grijs' as const } : null;
+                    const a = u.answer
+                        ? (antwoorden[u.answer] ?? {
+                              tekst: u.answer,
+                              kleur: 'grijs' as const,
+                          })
+                        : null;
 
                     return (
-                        <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                        <li
+                            key={u.id}
+                            className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
+                        >
                             <span className="font-semibold">{u.creator}</span>
                             <span className="flex flex-wrap items-center gap-2">
-                                {a ? <Label kleur={a.kleur}>{a.tekst}</Label> : <Label kleur="amber">Wacht op antwoord</Label>}
-                                {u.open && <span className="text-muted-foreground">Verloopt {datumTijd(u.expires_at)}</span>}
+                                {a ? (
+                                    <Label kleur={a.kleur}>{a.tekst}</Label>
+                                ) : (
+                                    <Label kleur="amber">
+                                        Wacht op antwoord
+                                    </Label>
+                                )}
+                                {u.open && (
+                                    <span className="text-muted-foreground">
+                                        Verloopt {datumTijd(u.expires_at)}
+                                    </span>
+                                )}
                             </span>
                         </li>
                     );
@@ -56,7 +84,13 @@ export function Uitnodigingen({ uitnodigingen }: { uitnodigingen: NonNullable<Sa
     );
 }
 
-export function Matchlijst({ c, matches }: { c: SamenwerkingVol; matches: Match[] }) {
+export function Matchlijst({
+    c,
+    matches,
+}: {
+    c: SamenwerkingVol;
+    matches: Match[];
+}) {
     const [bezig, setBezig] = useState<number | null>(null);
     const open = c.invitations?.find((i) => i.open);
 
@@ -64,7 +98,11 @@ export function Matchlijst({ c, matches }: { c: SamenwerkingVol; matches: Match[
         router.post(
             team.uitnodigen.url(c.id),
             { creator_id: m.id },
-            { preserveScroll: true, onStart: () => setBezig(m.id), onFinish: () => setBezig(null) },
+            {
+                preserveScroll: true,
+                onStart: () => setBezig(m.id),
+                onFinish: () => setBezig(null),
+            },
         );
 
     const passend = matches.filter((m) => !m.blocked).length;
@@ -74,14 +112,17 @@ export function Matchlijst({ c, matches }: { c: SamenwerkingVol; matches: Match[
             titel="Creator koppelen"
             sub={
                 <>
-                    {passend} passende {passend === 1 ? 'creator' : 'creators'}. Gevraagd niveau: {c.creator_level ?? 'geen voorkeur'}.
-                    {c.alcohol && ' Er komt alcohol in beeld, dus alleen creators van 25 jaar of ouder.'}
+                    {passend} passende {passend === 1 ? 'creator' : 'creators'}.
+                    Gevraagd niveau: {c.creator_level ?? 'geen voorkeur'}.
+                    {c.alcohol &&
+                        ' Er komt alcohol in beeld, dus alleen creators van 25 jaar of ouder.'}
                 </>
             }
         >
             {open && (
                 <p className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-                    {open.creator} is uitgenodigd en kan reageren tot {datumTijd(open.expires_at)}. Een nieuwe uitnodiging kan pas
+                    {open.creator} is uitgenodigd en kan reageren tot{' '}
+                    {datumTijd(open.expires_at)}. Een nieuwe uitnodiging kan pas
                     na een antwoord.
                 </p>
             )}
@@ -103,21 +144,44 @@ export function Matchlijst({ c, matches }: { c: SamenwerkingVol; matches: Match[
                             </span>
                             <div className="min-w-0 flex-1">
                                 <p className="flex flex-wrap items-center gap-2">
-                                    <span className={`font-semibold ${m.blocked ? '' : 'text-foreground'}`}>{m.name}</span>
-                                    <Label kleur={m.blocked ? 'grijs' : 'violet'}>{m.level}</Label>
+                                    <span
+                                        className={`font-semibold ${m.blocked ? '' : 'text-foreground'}`}
+                                    >
+                                        {m.name}
+                                    </span>
+                                    <Label
+                                        kleur={m.blocked ? 'grijs' : 'violet'}
+                                    >
+                                        {m.level}
+                                    </Label>
                                 </p>
                                 <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
                                     {m.city && (
                                         <span className="inline-flex items-center gap-1">
-                                            <MapPin className="size-3.5" aria-hidden />
+                                            <MapPin
+                                                className="size-3.5"
+                                                aria-hidden
+                                            />
                                             {m.city}
                                         </span>
                                     )}
-                                    {m.instagram && <span>Instagram @{m.instagram.replace(/^@/, '')}</span>}
-                                    {m.tiktok && <span>TikTok @{m.tiktok.replace(/^@/, '')}</span>}
+                                    {m.instagram && (
+                                        <span>
+                                            Instagram @
+                                            {m.instagram.replace(/^@/, '')}
+                                        </span>
+                                    )}
+                                    {m.tiktok && (
+                                        <span>
+                                            TikTok @{m.tiktok.replace(/^@/, '')}
+                                        </span>
+                                    )}
                                 </p>
                                 <p className="mt-1 text-sm">
-                                    Krijgt: <span className="font-semibold">{m.reward}</span>
+                                    Krijgt:{' '}
+                                    <span className="font-semibold">
+                                        {m.reward}
+                                    </span>
                                 </p>
                                 {m.blocked ? (
                                     <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold">

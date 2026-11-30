@@ -22,13 +22,27 @@ export function useMerk(): Merkkit {
 
 export function rgb(hex: string): [number, number, number] {
     const h = hex.replace('#', '');
-    const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6), 16);
+    const n = parseInt(
+        h.length === 3
+            ? h
+                  .split('')
+                  .map((c) => c + c)
+                  .join('')
+            : h.slice(0, 6),
+        16,
+    );
 
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
 export function hex([r, g, b]: number[]): string {
-    return `#${[r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+    return `#${[r, g, b]
+        .map((v) =>
+            Math.round(Math.max(0, Math.min(255, v)))
+                .toString(16)
+                .padStart(2, '0'),
+        )
+        .join('')}`.toUpperCase();
 }
 
 export function luminantie(kleur: string): number {
@@ -65,14 +79,19 @@ export function dichtsteKleur(kleur: string, palet: string[]): string {
         const [pr, pg, pb] = rgb(p);
         const [br, bg, bb] = rgb(beste);
 
-        return (pr - r) ** 2 + (pg - g) ** 2 + (pb - b) ** 2 < (br - r) ** 2 + (bg - g) ** 2 + (bb - b) ** 2 ? p : beste;
+        return (pr - r) ** 2 + (pg - g) ** 2 + (pb - b) ** 2 <
+            (br - r) ** 2 + (bg - g) ** 2 + (bb - b) ** 2
+            ? p
+            : beste;
     }, palet[0]);
 }
 
 // Vorm van een laag
 
 export function weergaveTekst(l: Laag): string {
-    return l.hoofdletters ? (l.tekst ?? '').toLocaleUpperCase('nl-NL') : (l.tekst ?? '');
+    return l.hoofdletters
+        ? (l.tekst ?? '').toLocaleUpperCase('nl-NL')
+        : (l.tekst ?? '');
 }
 
 /** Echte hoogte van een tekstlaag (zoals het canvas hem afbreekt). */
@@ -108,16 +127,33 @@ export function kaderVan(l: Laag): Kader {
         [w, 0],
         [w, h],
         [0, h],
-    ].map(([px, py]) => [l.x + px * Math.cos(a) - py * Math.sin(a), l.y + px * Math.sin(a) + py * Math.cos(a)]);
+    ].map(([px, py]) => [
+        l.x + px * Math.cos(a) - py * Math.sin(a),
+        l.y + px * Math.sin(a) + py * Math.cos(a),
+    ]);
     const xs = hoeken.map((p) => p[0]);
     const ys = hoeken.map((p) => p[1]);
 
-    return { x: Math.min(...xs), y: Math.min(...ys), breedte: Math.max(...xs) - Math.min(...xs), hoogte: Math.max(...ys) - Math.min(...ys) };
+    return {
+        x: Math.min(...xs),
+        y: Math.min(...ys),
+        breedte: Math.max(...xs) - Math.min(...xs),
+        hoogte: Math.max(...ys) - Math.min(...ys),
+    };
 }
 
 /** Vrije ruimte van een formaat: binnen de marges en buiten de veilige zones. */
-export function vrijeRuimte(merk: Merkkit, formaat: string, W: number, H: number) {
-    const f = merk.formaten[formaat] ?? { marge: 60, veilig_boven: 0, veilig_onder: 0 };
+export function vrijeRuimte(
+    merk: Merkkit,
+    formaat: string,
+    W: number,
+    H: number,
+) {
+    const f = merk.formaten[formaat] ?? {
+        marge: 60,
+        veilig_boven: 0,
+        veilig_onder: 0,
+    };
 
     return {
         marge: f.marge,

@@ -57,26 +57,26 @@ export function KanalenTabs({
         auth: { permissions: string[] };
     };
     const kanalenRecht = auth.permissions.includes('kanalen.beheren');
-    const tabs = (kanalenRecht
-            ? [
-                  {
-                      key: 'overzicht',
-                      label: 'Overzicht',
-                      href: kanalen.index.url(),
-                  },
-                  {
-                      key: 'posts',
-                      label: 'Posts en filmpjes',
-                      href: kanalen.posts.url(),
-                  },
-                  {
-                      key: 'berichten',
-                      label: 'Berichten',
-                      href: kanalen.berichten.url(),
-                      aantal: ongelezen,
-                  },
-              ]
-            : []);
+    const tabs = kanalenRecht
+        ? [
+              {
+                  key: 'overzicht',
+                  label: 'Overzicht',
+                  href: kanalen.index.url(),
+              },
+              {
+                  key: 'posts',
+                  label: 'Posts en filmpjes',
+                  href: kanalen.posts.url(),
+              },
+              {
+                  key: 'berichten',
+                  label: 'Berichten',
+                  href: kanalen.berichten.url(),
+                  aantal: ongelezen,
+              },
+          ]
+        : [];
 
     return (
         <nav

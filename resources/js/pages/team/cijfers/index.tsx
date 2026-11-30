@@ -1,19 +1,19 @@
-import { Head, Link, router, useForm } from "@inertiajs/react";
-import { Check, ExternalLink, FileImage, Pencil } from "lucide-react";
-import { useState } from "react";
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Check, ExternalLink, FileImage, Pencil } from 'lucide-react';
+import { useState } from 'react';
 import {
     getal,
     Herkomst,
     MetingLijst,
     platformNaam,
-} from "@/components/cijfers/cijfers";
-import { StatusBadge } from "@/components/samenwerking/status-badge";
-import { Button } from "@/components/ui/button";
-import { datum, datumTijd } from "@/lib/datum";
-import * as team from "@/routes/team";
-import * as cijfers from "@/routes/team/cijfers";
-import type { Metriek, Metrieken, PublicatieCijfers } from "@/types/cijfers";
-import type { SamenwerkingKort } from "@/types/samenwerking";
+} from '@/components/cijfers/cijfers';
+import { StatusBadge } from '@/components/samenwerking/status-badge';
+import { Button } from '@/components/ui/button';
+import { datum, datumTijd } from '@/lib/datum';
+import * as team from '@/routes/team';
+import * as cijfers from '@/routes/team/cijfers';
+import type { Metriek, Metrieken, PublicatieCijfers } from '@/types/cijfers';
+import type { SamenwerkingKort } from '@/types/samenwerking';
 import {
     Leeg,
     MeerLijst,
@@ -22,8 +22,8 @@ import {
     Sectie,
     Tabs,
     Uitklap,
-} from "@/components/pagina";
-import { Fouten, Label, Veld, invoer } from "../_onderdelen/basis";
+} from '@/components/pagina';
+import { Fouten, Label, Veld, invoer } from '../_onderdelen/basis';
 
 type Historie = {
     id: number;
@@ -58,13 +58,13 @@ export default function Cijfers({
 }: Props) {
     const open = (c: Rij) => c.publications.some((p) => p.unreviewed);
     const teControleren = collaborations.filter(open);
-    const [tab, setTab] = useState<"controleren" | "alle">(
-        teControleren.length > 0 ? "controleren" : "alle",
+    const [tab, setTab] = useState<'controleren' | 'alle'>(
+        teControleren.length > 0 ? 'controleren' : 'alle',
     );
     const [bedrijf, setBedrijf] = useState<string>(
-        companies[0] ? String(companies[0].id) : "",
+        companies[0] ? String(companies[0].id) : '',
     );
-    const lijst = tab === "controleren" ? teControleren : collaborations;
+    const lijst = tab === 'controleren' ? teControleren : collaborations;
 
     return (
         <>
@@ -109,7 +109,11 @@ export default function Cijfers({
                                 </div>
                             )}
                             {filter ? (
-                                <Button asChild variant="outline" className="h-10">
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-10"
+                                >
                                     <Link href={team.cijfers.url()}>
                                         Alle publicaties
                                     </Link>
@@ -127,13 +131,13 @@ export default function Cijfers({
                         <Tabs
                             tabs={[
                                 {
-                                    waarde: "controleren",
-                                    label: "Te controleren",
+                                    waarde: 'controleren',
+                                    label: 'Te controleren',
                                     aantal: teControleren.length,
                                 },
                                 {
-                                    waarde: "alle",
-                                    label: "Alle samenwerkingen",
+                                    waarde: 'alle',
+                                    label: 'Alle samenwerkingen',
                                     aantal: collaborations.length,
                                 },
                             ]}
@@ -177,11 +181,11 @@ function Samenwerking({
                 <>
                     <span className="block truncate">{c.title}</span>
                     <span className="block truncate text-sm font-normal text-muted-foreground">
-                        {c.company} · {c.creator ?? "geen creator"} ·{" "}
-                        {c.publications.length}{" "}
+                        {c.company} · {c.creator ?? 'geen creator'} ·{' '}
+                        {c.publications.length}{' '}
                         {c.publications.length === 1
-                            ? "publicatie"
-                            : "publicaties"}
+                            ? 'publicatie'
+                            : 'publicaties'}
                     </span>
                 </>
             }
@@ -205,7 +209,7 @@ function Samenwerking({
                             <> · meten tot {datum(c.measure_until)}</>
                         )}
                         <span className="sm:hidden">
-                            {" "}
+                            {' '}
                             · <StatusBadge status={c.status} />
                         </span>
                     </p>
@@ -238,7 +242,7 @@ function Publicatie({
     p,
     metrics,
 }: {
-    p: Rij["publications"][number];
+    p: Rij['publications'][number];
     metrics: Metrieken;
 }) {
     const [invoeren, setInvoeren] = useState(false);
@@ -256,7 +260,7 @@ function Publicatie({
                         rel="noopener noreferrer"
                         className="inline-flex min-w-0 items-center gap-1 text-sm text-violet"
                     >
-                        <span className="truncate">Post bekijken</span>{" "}
+                        <span className="truncate">Post bekijken</span>{' '}
                         <ExternalLink
                             className="size-3.5 shrink-0"
                             aria-hidden
@@ -303,11 +307,11 @@ function TeamInvoer({
     klaar: () => void;
 }) {
     const leeg = Object.fromEntries(
-        Object.keys(metrics).map((m) => [m, ""]),
+        Object.keys(metrics).map((m) => [m, '']),
     ) as Record<Metriek, string>;
     const form = useForm<
         Record<Metriek, string> & { reason: string; screenshot: File | null }
-    >({ ...leeg, reason: "", screenshot: null });
+    >({ ...leeg, reason: '', screenshot: null });
     const fouten = form.errors as Record<string, string | undefined>;
 
     return (
@@ -353,7 +357,7 @@ function TeamInvoer({
                         id={`t-${p.id}-reden`}
                         className={invoer}
                         value={form.data.reason}
-                        onChange={(e) => form.setData("reason", e.target.value)}
+                        onChange={(e) => form.setData('reason', e.target.value)}
                         required
                     />
                 </Veld>
@@ -369,7 +373,7 @@ function TeamInvoer({
                         className="block w-full text-sm"
                         onChange={(e) =>
                             form.setData(
-                                "screenshot",
+                                'screenshot',
                                 e.target.files?.[0] ?? null,
                             )
                         }
@@ -405,12 +409,12 @@ function Historie({
                         className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2"
                     >
                         <span
-                            className={`min-w-28 font-semibold ${vervangen.has(h.id) ? "text-muted-foreground line-through" : ""}`}
+                            className={`min-w-28 font-semibold ${vervangen.has(h.id) ? 'text-muted-foreground line-through' : ''}`}
                         >
                             {metrics[h.metric]}: {getal(h.value)}
                         </span>
                         <span className="text-muted-foreground">
-                            {h.by ?? "Onbekend"}, {datumTijd(h.at)}
+                            {h.by ?? 'Onbekend'}, {datumTijd(h.at)}
                             {h.note && <> · {h.note}</>}
                         </span>
                         {h.replaces_id && (
@@ -424,7 +428,7 @@ function Historie({
                                 rel="noopener"
                                 className="inline-flex items-center gap-1 text-violet"
                             >
-                                <FileImage className="size-4" aria-hidden />{" "}
+                                <FileImage className="size-4" aria-hidden />{' '}
                                 Screenshot
                             </a>
                         )}
@@ -451,7 +455,7 @@ function Historie({
 }
 
 function Correctie({ h, klaar }: { h: Historie; klaar: () => void }) {
-    const form = useForm({ value: String(h.value), reason: "" });
+    const form = useForm({ value: String(h.value), reason: '' });
 
     return (
         <form
@@ -476,7 +480,7 @@ function Correctie({ h, klaar }: { h: Historie; klaar: () => void }) {
                     min={0}
                     className={invoer}
                     value={form.data.value}
-                    onChange={(e) => form.setData("value", e.target.value)}
+                    onChange={(e) => form.setData('value', e.target.value)}
                 />
             </Veld>
             <Veld
@@ -489,7 +493,7 @@ function Correctie({ h, klaar }: { h: Historie; klaar: () => void }) {
                     id={`cr-${h.id}`}
                     className={invoer}
                     value={form.data.reason}
-                    onChange={(e) => form.setData("reason", e.target.value)}
+                    onChange={(e) => form.setData('reason', e.target.value)}
                     required
                 />
             </Veld>
@@ -503,4 +507,4 @@ function Correctie({ h, klaar }: { h: Historie; klaar: () => void }) {
     );
 }
 
-Cijfers.layout = { breadcrumbs: [{ title: "Cijfers", href: team.cijfers() }] };
+Cijfers.layout = { breadcrumbs: [{ title: 'Cijfers', href: team.cijfers() }] };

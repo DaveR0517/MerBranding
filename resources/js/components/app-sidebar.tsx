@@ -1,7 +1,7 @@
-import { Link, usePage } from "@inertiajs/react";
-import AppLogo from "@/components/app-logo";
-import { OmgevingWissel } from "@/components/omgeving-wissel";
-import { NavUser } from "@/components/nav-user";
+import { Link, usePage } from '@inertiajs/react';
+import AppLogo from '@/components/app-logo';
+import { OmgevingWissel } from '@/components/omgeving-wissel';
+import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
     SidebarContent,
@@ -13,7 +13,7 @@ import {
     SidebarMenuBadge,
     SidebarMenuButton,
     SidebarMenuItem,
-} from "@/components/ui/sidebar";
+} from '@/components/ui/sidebar';
 import {
     UITGELICHTE_SECTIES,
     isActief,
@@ -21,8 +21,8 @@ import {
     secties,
     tellerTekst,
     tellerVan,
-} from "@/lib/portaal";
-import { start } from "@/routes";
+} from '@/lib/portaal';
+import { start } from '@/routes';
 
 export function AppSidebar() {
     const page = usePage();
@@ -54,11 +54,11 @@ export function AppSidebar() {
                         key={groep.naam}
                         className={
                             UITGELICHTE_SECTIES.includes(groep.naam)
-                                ? "mx-2 my-2 w-auto rounded-xl bg-brand-gradient p-1.5 shadow-lg shadow-violet/30 group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:p-0"
-                                : "px-2 py-0"
+                                ? 'mx-2 my-2 w-auto rounded-xl bg-brand-gradient p-1.5 shadow-lg shadow-violet/30 group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:p-0'
+                                : 'px-2 py-0'
                         }
                     >
-                        {groep.naam !== "Meldingen" &&
+                        {groep.naam !== 'Meldingen' &&
                             (UITGELICHTE_SECTIES.includes(groep.naam) ? (
                                 <SidebarGroupLabel className="font-heading text-sm font-extrabold tracking-wide text-white">
                                     ✦ {groep.naam}
@@ -73,27 +73,30 @@ export function AppSidebar() {
                                 const aantal = tellerVan(item, tellers, unread);
 
                                 return (
-                                <SidebarMenuItem key={item.title}>
-                                    <SidebarMenuButton
-                                        asChild
-                                        isActive={isActief(item.href, huidig)}
-                                        tooltip={{ children: item.title }}
-                                    >
-                                        <Link href={item.href}>
-                                            <item.icon />
-                                            <span>{item.title}</span>
-                                        </Link>
-                                    </SidebarMenuButton>
-                                    {aantal > 0 && (
-                                        <SidebarMenuBadge
-                                            className="bg-rood text-white"
-                                            aria-label={`${aantal} open`}
-                                            data-test="teller"
+                                    <SidebarMenuItem key={item.title}>
+                                        <SidebarMenuButton
+                                            asChild
+                                            isActive={isActief(
+                                                item.href,
+                                                huidig,
+                                            )}
+                                            tooltip={{ children: item.title }}
                                         >
-                                            {tellerTekst(aantal)}
-                                        </SidebarMenuBadge>
-                                    )}
-                                </SidebarMenuItem>
+                                            <Link href={item.href}>
+                                                <item.icon />
+                                                <span>{item.title}</span>
+                                            </Link>
+                                        </SidebarMenuButton>
+                                        {aantal > 0 && (
+                                            <SidebarMenuBadge
+                                                className="bg-rood text-white"
+                                                aria-label={`${aantal} open`}
+                                                data-test="teller"
+                                            >
+                                                {tellerTekst(aantal)}
+                                            </SidebarMenuBadge>
+                                        )}
+                                    </SidebarMenuItem>
                                 );
                             })}
                         </SidebarMenu>

@@ -1,12 +1,12 @@
 /** Vormen zoals App\Services\Cijfers en de controllers van de module cijfers en geld ze leveren. */
 export type Metriek =
-    | "views"
-    | "reach"
-    | "likes"
-    | "comments"
-    | "shares"
-    | "saves";
-export type Bron = "handmatig" | "instagram" | "tiktok";
+    | 'views'
+    | 'reach'
+    | 'likes'
+    | 'comments'
+    | 'shares'
+    | 'saves';
+export type Bron = 'handmatig' | 'instagram' | 'tiktok';
 
 export type Meting = {
     id: number;
@@ -83,7 +83,7 @@ export type Maandrapport = {
             reason: string;
         }[];
     };
-    ongebruikt_tegoed: "meenemen" | "vervallen";
+    ongebruikt_tegoed: 'meenemen' | 'vervallen';
 };
 
 export type Maand = { value: string; label: string };

@@ -1,8 +1,8 @@
-import { Ban, Check, MapPin, Search } from "lucide-react";
-import { useState } from "react";
-import { MeerLijst } from "@/components/pagina";
-import { ProfielLink } from "@/components/social/profiel-link";
-import { cn } from "@/lib/utils";
+import { Ban, Check, MapPin, Search } from 'lucide-react';
+import { useState } from 'react';
+import { MeerLijst } from '@/components/pagina';
+import { ProfielLink } from '@/components/social/profiel-link';
+import { cn } from '@/lib/utils';
 
 /** Een creator zoals de ondernemer die mag zien (Matchlijst::voorOndernemer): openbaar profiel en prijs in punten. */
 export type KiesbareCreator = {
@@ -31,7 +31,7 @@ export function blokkade(
         return c.blocked;
     }
     if (alcohol && !c.vanaf_25) {
-        return "Bij alcohol in beeld alleen creators van 25 jaar of ouder";
+        return 'Bij alcohol in beeld alleen creators van 25 jaar of ouder';
     }
     if (c.points > beschikbaar) {
         return `Kost ${c.points} punten, je hebt er ${beschikbaar}`;
@@ -59,14 +59,14 @@ export function CreatorKiezen({
     stad: string | null;
     beschikbaar: number;
 }) {
-    const [zoek, setZoek] = useState("");
+    const [zoek, setZoek] = useState('');
     const term = zoek.trim().toLowerCase();
     const lijst = creators
         .filter(
             (c) =>
                 !term ||
-                [c.name, c.city ?? "", c.level, ...c.niches]
-                    .join(" ")
+                [c.name, c.city ?? '', c.level, ...c.niches]
+                    .join(' ')
                     .toLowerCase()
                     .includes(term),
         )
@@ -125,15 +125,15 @@ export function CreatorKiezen({
                                 <label
                                     data-test="kies-creator"
                                     className={cn(
-                                        "flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+                                        'flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
                                         reden &&
-                                            "cursor-not-allowed bg-muted/50 text-muted-foreground",
+                                            'cursor-not-allowed bg-muted/50 text-muted-foreground',
                                         actief
-                                            ? "border-violet bg-violet/5"
-                                            : "border-border",
+                                            ? 'border-violet bg-violet/5'
+                                            : 'border-border',
                                         !reden &&
                                             !actief &&
-                                            "hover:border-violet/50",
+                                            'hover:border-violet/50',
                                     )}
                                 >
                                     <input
@@ -148,20 +148,20 @@ export function CreatorKiezen({
                                     <span
                                         aria-hidden
                                         className={cn(
-                                            "grid size-10 shrink-0 place-items-center rounded-full font-heading text-sm font-bold",
+                                            'grid size-10 shrink-0 place-items-center rounded-full font-heading text-sm font-bold',
                                             reden
-                                                ? "bg-muted"
-                                                : "bg-brand-gradient text-white",
+                                                ? 'bg-muted'
+                                                : 'bg-brand-gradient text-white',
                                         )}
                                     >
                                         {actief ? (
                                             <Check className="size-5" />
                                         ) : (
                                             c.name
-                                                .split(" ")
+                                                .split(' ')
                                                 .map((w) => w[0])
                                                 .slice(0, 2)
-                                                .join("")
+                                                .join('')
                                         )}
                                     </span>
                                     <span className="min-w-48 flex-1 text-sm">
@@ -187,7 +187,7 @@ export function CreatorKiezen({
                                                 <span>
                                                     {c.niches
                                                         .slice(0, 3)
-                                                        .join(", ")}
+                                                        .join(', ')}
                                                 </span>
                                             )}
                                         </span>

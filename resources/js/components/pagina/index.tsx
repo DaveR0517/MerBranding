@@ -3,11 +3,11 @@
  * Eén breedte, één kop, één ritme van ruimte. Gebruik deze onderdelen in plaats van eigen opmaak,
  * zodat alle omgevingen (team, ondernemer, creator, academy) strak en gelijk uitgelijnd zijn.
  */
-import { ChevronDown } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Children, useState } from "react";
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { ChevronDown } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Children, useState } from 'react';
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 /**
  * Paginacontainer. Standaard de vaste brede maat; `smal` voor formulieren en lezen (inhoud max 768 px).
@@ -25,8 +25,8 @@ export function Pagina({
     return (
         <div
             className={cn(
-                "mx-auto w-full max-w-7xl space-y-5 px-4 py-5 md:space-y-6 md:px-6 md:py-6",
-                smal && "*:max-w-3xl",
+                'mx-auto w-full max-w-7xl space-y-5 px-4 py-5 md:space-y-6 md:px-6 md:py-6',
+                smal && '*:max-w-3xl',
                 className,
             )}
         >
@@ -95,7 +95,7 @@ export function Sectie({
     className?: string;
 }) {
     return (
-        <section className={cn("space-y-3", className)}>
+        <section className={cn('space-y-3', className)}>
             {(titel || actie) && (
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div className="min-w-0">
@@ -137,11 +137,11 @@ export function Kaart({
         <div
             id={id}
             className={cn(
-                "rounded-xl border",
-                compact ? "p-3 md:p-4" : "p-4 md:p-5",
+                'rounded-xl border',
+                compact ? 'p-3 md:p-4' : 'p-4 md:p-5',
                 nadruk
-                    ? "border-transparent bg-aubergine text-white"
-                    : "bg-card",
+                    ? 'border-transparent bg-aubergine text-white'
+                    : 'bg-card',
                 className,
             )}
         >
@@ -161,15 +161,15 @@ export function KaartRaster({
     className?: string;
 }) {
     const lg = {
-        2: "lg:grid-cols-2",
-        3: "lg:grid-cols-3",
-        4: "lg:grid-cols-4",
+        2: 'lg:grid-cols-2',
+        3: 'lg:grid-cols-3',
+        4: 'lg:grid-cols-4',
     }[kolommen];
 
     return (
         <div
             className={cn(
-                "grid grid-cols-1 gap-3 *:min-w-0 sm:grid-cols-2 md:gap-4",
+                'grid grid-cols-1 gap-3 *:min-w-0 sm:grid-cols-2 md:gap-4',
                 lg,
                 className,
             )}
@@ -197,8 +197,8 @@ export function Kerncijfer({
         <Kaart nadruk={nadruk} compact>
             <p
                 className={cn(
-                    "flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase",
-                    nadruk ? "text-white/75" : "text-muted-foreground",
+                    'flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase',
+                    nadruk ? 'text-white/75' : 'text-muted-foreground',
                 )}
             >
                 {Icoon && <Icoon className="size-3.5" aria-hidden />}
@@ -210,8 +210,8 @@ export function Kerncijfer({
             {toelichting && (
                 <p
                     className={cn(
-                        "mt-0.5 text-xs",
-                        nadruk ? "text-white/75" : "text-muted-foreground",
+                        'mt-0.5 text-xs',
+                        nadruk ? 'text-white/75' : 'text-muted-foreground',
                     )}
                 >
                     {toelichting}
@@ -252,7 +252,7 @@ export function MeerLijst({
     children,
     eerst = 8,
     className,
-    label = "Toon meer",
+    label = 'Toon meer',
 }: {
     children: ReactNode;
     eerst?: number;
@@ -265,7 +265,7 @@ export function MeerLijst({
 
     return (
         <div className="space-y-2">
-            <ul className={cn("space-y-2", className)}>{zichtbaar}</ul>
+            <ul className={cn('space-y-2', className)}>{zichtbaar}</ul>
             {items.length > eerst && (
                 <button
                     type="button"
@@ -273,7 +273,7 @@ export function MeerLijst({
                     className="w-full rounded-lg border bg-card py-2 text-sm font-semibold text-violet hover:border-violet"
                 >
                     {alles
-                        ? "Toon minder"
+                        ? 'Toon minder'
                         : `${label} (${items.length - eerst})`}
                 </button>
             )}
@@ -298,7 +298,7 @@ export function Rij({
     return (
         <div
             className={cn(
-                "flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 md:px-4",
+                'flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 md:px-4',
                 className,
             )}
         >
@@ -344,8 +344,8 @@ export function Uitklap({
                 {rechts}
                 <ChevronDown
                     className={cn(
-                        "size-4 shrink-0 transition",
-                        isOpen && "rotate-180",
+                        'size-4 shrink-0 transition',
+                        isOpen && 'rotate-180',
                     )}
                     aria-hidden
                 />
@@ -378,10 +378,10 @@ export function Tabs<T extends string>({
                     aria-selected={t.waarde === actief}
                     onClick={() => onKies(t.waarde)}
                     className={cn(
-                        "-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-semibold whitespace-nowrap",
+                        '-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-semibold whitespace-nowrap',
                         t.waarde === actief
-                            ? "border-violet text-violet"
-                            : "border-transparent text-muted-foreground hover:text-foreground",
+                            ? 'border-violet text-violet'
+                            : 'border-transparent text-muted-foreground hover:text-foreground',
                     )}
                 >
                     {t.label}

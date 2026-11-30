@@ -158,7 +158,10 @@
 }
 
 @layer base {
-    h1, h2, h3, .font-heading {
+    h1,
+    h2,
+    h3,
+    .font-heading {
         font-family: var(--font-heading);
     }
 }
@@ -170,7 +173,12 @@
     @supports not selector(::-webkit-scrollbar) {
         * {
             scrollbar-width: thin;
-            scrollbar-color: color-mix(in oklab, var(--color-lila) 55%, transparent) transparent;
+            scrollbar-color: color-mix(
+                    in oklab,
+                    var(--color-lila) 55%,
+                    transparent
+                )
+                transparent;
         }
 
         [data-sidebar='sidebar'],
@@ -193,7 +201,11 @@
         border: 2px solid transparent;
         border-radius: 9999px;
         background-clip: padding-box;
-        background-color: color-mix(in oklab, var(--color-lila) 55%, transparent);
+        background-color: color-mix(
+            in oklab,
+            var(--color-lila) 55%,
+            transparent
+        );
     }
 
     *::-webkit-scrollbar-thumb:hover {
@@ -216,7 +228,16 @@
 }
 
 /* Kaart (Leaflet): popups en links in de huisstijl. */
-.mb-kaart { font-family: var(--font-sans); }
-.mb-kaart .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 12px 30px rgb(46 43 72 / 0.25); }
-.mb-kaart .leaflet-popup-content { margin: 12px 14px; }
-.mb-kaart a { color: var(--color-violet); }
+.mb-kaart {
+    font-family: var(--font-sans);
+}
+.mb-kaart .leaflet-popup-content-wrapper {
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgb(46 43 72 / 0.25);
+}
+.mb-kaart .leaflet-popup-content {
+    margin: 12px 14px;
+}
+.mb-kaart a {
+    color: var(--color-violet);
+}

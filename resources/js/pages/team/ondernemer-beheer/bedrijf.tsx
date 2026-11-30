@@ -1,12 +1,12 @@
-import { Head, Link, router, useForm } from "@inertiajs/react";
-import { ArrowLeft, Check } from "lucide-react";
-import type { FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { datum, euro } from "@/lib/datum";
-import { GebruikersBeheer } from "@/pages/ondernemer/beheer/_onderdelen/gebruikers-beheer";
-import { Grootboek } from "@/pages/ondernemer/beheer/_onderdelen/grootboek";
-import { BedrijfsInstellingen } from "@/pages/ondernemer/beheer/_onderdelen/instellingen";
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { ArrowLeft, Check } from 'lucide-react';
+import type { FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
+import { datum, euro } from '@/lib/datum';
+import { GebruikersBeheer } from '@/pages/ondernemer/beheer/_onderdelen/gebruikers-beheer';
+import { Grootboek } from '@/pages/ondernemer/beheer/_onderdelen/grootboek';
+import { BedrijfsInstellingen } from '@/pages/ondernemer/beheer/_onderdelen/instellingen';
 import type {
     Abonnement,
     Boeking,
@@ -14,13 +14,13 @@ import type {
     Instellingen,
     Verzoek,
     Vestiging,
-} from "@/pages/ondernemer/beheer/_onderdelen/types";
-import { VestigingenBeheer } from "@/pages/ondernemer/beheer/_onderdelen/vestigingen-beheer";
-import { Voorstel } from "@/pages/ondernemer/beheer/_onderdelen/voorstel";
-import * as team from "@/routes/team";
-import bb from "@/routes/team/bedrijfsbeheer";
-import { Pagina, PaginaKop, Tabs } from "@/components/pagina";
-import { Paneel, Veld, invoer, useTab } from "../_onderdelen/basis";
+} from '@/pages/ondernemer/beheer/_onderdelen/types';
+import { VestigingenBeheer } from '@/pages/ondernemer/beheer/_onderdelen/vestigingen-beheer';
+import { Voorstel } from '@/pages/ondernemer/beheer/_onderdelen/voorstel';
+import * as team from '@/routes/team';
+import bb from '@/routes/team/bedrijfsbeheer';
+import { Pagina, PaginaKop, Tabs } from '@/components/pagina';
+import { Paneel, Veld, invoer, useTab } from '../_onderdelen/basis';
 
 type Bedrijf = {
     id: number;
@@ -31,7 +31,7 @@ type Bedrijf = {
     phone: string | null;
     account_manager_id: number | null;
     available_points: number;
-        unlimited_credit: boolean;
+    unlimited_credit: boolean;
     reserved_points: number;
 } & Instellingen;
 
@@ -57,10 +57,10 @@ export default function Bedrijf({
     can,
 }: Props) {
     const id = company.id;
-    const [tab, setTab] = useTab(`bedrijf-${company.id}`, "gegevens", [
-        "gegevens",
-        "vestigingen",
-        "gebruikers",
+    const [tab, setTab] = useTab(`bedrijf-${company.id}`, 'gegevens', [
+        'gegevens',
+        'vestigingen',
+        'gebruikers',
     ] as const);
 
     return (
@@ -83,17 +83,17 @@ export default function Bedrijf({
                             {subscription ? (
                                 <>
                                     {subscription.name} (
-                                    {euro(subscription.price_cents)} p/m,{" "}
-                                    {subscription.points_per_month} punten){" "}
+                                    {euro(subscription.price_cents)} p/m,{' '}
+                                    {subscription.points_per_month} punten){' '}
                                     {subscription.is_proposal && <Voorstel />}
                                 </>
                             ) : (
-                                "Geen abonnement"
-                            )}{" "}
-                            ·{" "}
+                                'Geen abonnement'
+                            )}{' '}
+                            ·{' '}
                             {company.unlimited_credit
                                 ? `onbeperkt tegoed (verbruik ${-company.available_points} punten),`
-                                : `${company.available_points} punten beschikbaar,`}{" "}
+                                : `${company.available_points} punten beschikbaar,`}{' '}
                             {company.reserved_points} gereserveerd
                         </>
                     }
@@ -144,15 +144,15 @@ export default function Bedrijf({
 
                 <Tabs
                     tabs={[
-                        { waarde: "gegevens", label: "Gegevens en tegoed" },
+                        { waarde: 'gegevens', label: 'Gegevens en tegoed' },
                         {
-                            waarde: "vestigingen",
-                            label: "Vestigingen",
+                            waarde: 'vestigingen',
+                            label: 'Vestigingen',
                             aantal: locations.length,
                         },
                         {
-                            waarde: "gebruikers",
-                            label: "Gebruikers",
+                            waarde: 'gebruikers',
+                            label: 'Gebruikers',
                             aantal: users.length,
                         },
                     ]}
@@ -160,7 +160,7 @@ export default function Bedrijf({
                     onKies={setTab}
                 />
 
-                {tab === "gegevens" && (
+                {tab === 'gegevens' && (
                     <div className="grid gap-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)] @4xl:items-start">
                         <Gegevens
                             company={company}
@@ -175,7 +175,7 @@ export default function Bedrijf({
                     </div>
                 )}
 
-                {tab === "vestigingen" && (
+                {tab === 'vestigingen' && (
                     <section
                         className="space-y-3"
                         aria-label="Vestigingen en bezoektijden"
@@ -201,7 +201,7 @@ export default function Bedrijf({
                     </section>
                 )}
 
-                {tab === "gebruikers" && (
+                {tab === 'gebruikers' && (
                     <section className="space-y-3" aria-label="Gebruikers">
                         <GebruikersBeheer
                             users={users}
@@ -236,18 +236,18 @@ function Gegevens({
     kan,
 }: {
     company: Bedrijf;
-    managers: Props["managers"];
+    managers: Props['managers'];
     kan: boolean;
 }) {
     const form = useForm({
         name: company.name,
-        kvk: company.kvk ?? "",
-        branche: company.branche ?? "",
-        email: company.email ?? "",
-        phone: company.phone ?? "",
+        kvk: company.kvk ?? '',
+        branche: company.branche ?? '',
+        email: company.email ?? '',
+        phone: company.phone ?? '',
         account_manager_id: company.account_manager_id
             ? String(company.account_manager_id)
-            : "",
+            : '',
     });
     const { data, setData, errors, processing } = form;
 
@@ -261,9 +261,9 @@ function Gegevens({
     }
 
     const veld = (
-        naam: Exclude<keyof typeof data, "account_manager_id">,
+        naam: Exclude<keyof typeof data, 'account_manager_id'>,
         label: string,
-        type = "text",
+        type = 'text',
     ) => (
         <Veld label={label} htmlFor={`g-${naam}`} fout={errors[naam]}>
             <input
@@ -286,11 +286,11 @@ function Gegevens({
                 data-test="gegevens"
             >
                 <fieldset disabled={!kan} className="grid gap-4 sm:grid-cols-2">
-                    <div className="sm:col-span-2">{veld("name", "Naam")}</div>
-                    {veld("kvk", "KvK-nummer (optioneel)")}
-                    {veld("branche", "Branche (optioneel)")}
-                    {veld("email", "E-mailadres (optioneel)", "email")}
-                    {veld("phone", "Telefoon (optioneel)", "tel")}
+                    <div className="sm:col-span-2">{veld('name', 'Naam')}</div>
+                    {veld('kvk', 'KvK-nummer (optioneel)')}
+                    {veld('branche', 'Branche (optioneel)')}
+                    {veld('email', 'E-mailadres (optioneel)', 'email')}
+                    {veld('phone', 'Telefoon (optioneel)', 'tel')}
                     <Veld
                         label="Accountmanager"
                         htmlFor="g-am"
@@ -301,7 +301,7 @@ function Gegevens({
                             id="g-am"
                             value={data.account_manager_id}
                             onChange={(e) =>
-                                setData("account_manager_id", e.target.value)
+                                setData('account_manager_id', e.target.value)
                             }
                             className={invoer}
                         >
@@ -338,7 +338,7 @@ function Tegoed({
     ledger: Boeking[];
     kan: boolean;
 }) {
-    const form = useForm({ points: "", reason: "" });
+    const form = useForm({ points: '', reason: '' });
     const { data, setData, errors, processing } = form;
 
     function boeken(e: FormEvent) {
@@ -352,7 +352,11 @@ function Tegoed({
     return (
         <Paneel
             titel="Tegoed"
-            sub={company.unlimited_credit ? `Onbeperkt tegoed: eigen zaak, geen abonnement. Saldo ${company.available_points} punten, de som van alle boekingen.` : `Saldo ${company.available_points} punten. Het saldo is de som van alle boekingen.`}
+            sub={
+                company.unlimited_credit
+                    ? `Onbeperkt tegoed: eigen zaak, geen abonnement. Saldo ${company.available_points} punten, de som van alle boekingen.`
+                    : `Saldo ${company.available_points} punten. Het saldo is de som van alle boekingen.`
+            }
         >
             {kan && (
                 <form
@@ -377,7 +381,7 @@ function Tegoed({
                                 step={1}
                                 value={data.points}
                                 onChange={(e) =>
-                                    setData("points", e.target.value)
+                                    setData('points', e.target.value)
                                 }
                                 className={invoer}
                             />
@@ -392,7 +396,7 @@ function Tegoed({
                                 id="c-reason"
                                 value={data.reason}
                                 onChange={(e) =>
-                                    setData("reason", e.target.value)
+                                    setData('reason', e.target.value)
                                 }
                                 className={invoer}
                             />

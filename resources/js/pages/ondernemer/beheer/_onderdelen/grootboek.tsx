@@ -1,20 +1,20 @@
-import { cn } from "@/lib/utils";
-import type { Boeking } from "./types";
+import { cn } from '@/lib/utils';
+import type { Boeking } from './types';
 
 const SOORTEN: Record<string, string> = {
-    toekennen: "Toegekend",
-    reserveren: "Gereserveerd",
-    verbruiken: "Verbruikt",
-    vrijgeven: "Teruggegeven",
-    correctie: "Correctie",
+    toekennen: 'Toegekend',
+    reserveren: 'Gereserveerd',
+    verbruiken: 'Verbruikt',
+    vrijgeven: 'Teruggegeven',
+    correctie: 'Correctie',
 };
 
 function dag(iso: string): string {
-    return new Date(iso).toLocaleDateString("nl-NL", {
-        timeZone: "Europe/Amsterdam",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
+    return new Date(iso).toLocaleDateString('nl-NL', {
+        timeZone: 'Europe/Amsterdam',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
     });
 }
 
@@ -40,12 +40,12 @@ export function Grootboek({ ledger }: { ledger: Boeking[] }) {
                     const punten = (
                         <span
                             className={cn(
-                                "font-heading font-bold tabular-nums",
+                                'font-heading font-bold tabular-nums',
                                 r.points > 0
-                                    ? "text-emerald-700 dark:text-emerald-400"
+                                    ? 'text-emerald-700 dark:text-emerald-400'
                                     : r.points < 0
-                                      ? "text-rood"
-                                      : "",
+                                      ? 'text-rood'
+                                      : '',
                             )}
                         >
                             {r.points > 0 ? `+${r.points}` : r.points}
@@ -56,7 +56,7 @@ export function Grootboek({ ledger }: { ledger: Boeking[] }) {
                             {r.reason}
                             {r.collaboration && (
                                 <span className="text-muted-foreground">
-                                    {" "}
+                                    {' '}
                                     · {r.collaboration}
                                 </span>
                             )}
@@ -68,7 +68,7 @@ export function Grootboek({ ledger }: { ledger: Boeking[] }) {
                             <div className="flex items-start justify-between gap-3 @xl:hidden">
                                 <div className="min-w-0">
                                     <p className="font-semibold">
-                                        {SOORTEN[r.kind] ?? r.kind}{" "}
+                                        {SOORTEN[r.kind] ?? r.kind}{' '}
                                         <span className="font-normal text-muted-foreground">
                                             · {dag(r.date)}
                                         </span>

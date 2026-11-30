@@ -31,7 +31,12 @@ export function Paneel({
 }) {
     const kaart = (
         <Kaart className={className}>
-            <Sectie titel={titel} omschrijving={sub} actie={acties} className="[&>div:first-child]:flex-wrap">
+            <Sectie
+                titel={titel}
+                omschrijving={sub}
+                actie={acties}
+                className="[&>div:first-child]:flex-wrap"
+            >
                 {children}
             </Sectie>
         </Kaart>
@@ -50,10 +55,16 @@ export function Paneel({
  * Gekozen tabblad dat blijft staan na opslaan. Een formulier laadt de pagina opnieuw (de staat begint dan
  * opnieuw); daarom onthouden we het tabblad per scherm in de sessie van de browser.
  */
-export function useTab<T extends string>(sleutel: string, standaard: T, geldig: readonly T[]): [T, (t: T) => void] {
+export function useTab<T extends string>(
+    sleutel: string,
+    standaard: T,
+    geldig: readonly T[],
+): [T, (t: T) => void] {
     const [tab, zet] = useState<T>(() => {
         try {
-            const bewaard = window.sessionStorage.getItem(`tab:${sleutel}`) as T | null;
+            const bewaard = window.sessionStorage.getItem(
+                `tab:${sleutel}`,
+            ) as T | null;
 
             return bewaard && geldig.includes(bewaard) ? bewaard : standaard;
         } catch {
@@ -131,15 +142,22 @@ export const invoer =
 
 /** Foutmeldingen van de server die bij geen veld horen (bijvoorbeeld uit de keten). */
 export function Fouten({ negeer = [] }: { negeer?: string[] }) {
-    const { errors } = usePage().props as unknown as { errors: Record<string, string> };
-    const lijst = Object.entries(errors ?? {}).filter(([k]) => !negeer.includes(k));
+    const { errors } = usePage().props as unknown as {
+        errors: Record<string, string>;
+    };
+    const lijst = Object.entries(errors ?? {}).filter(
+        ([k]) => !negeer.includes(k),
+    );
 
     if (lijst.length === 0) {
         return null;
     }
 
     return (
-        <div role="alert" className="rounded-xl border border-rood/30 bg-rood/5 p-3 text-sm text-rood">
+        <div
+            role="alert"
+            className="rounded-xl border border-rood/30 bg-rood/5 p-3 text-sm text-rood"
+        >
             {lijst.map(([k, v]) => (
                 <p key={k}>{v}</p>
             ))}
@@ -171,7 +189,9 @@ export function morgen(): string {
 }
 
 export function vandaag(): string {
-    return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+    return new Date().toLocaleDateString('sv-SE', {
+        timeZone: 'Europe/Amsterdam',
+    });
 }
 
 export function initialen(naam: string): string {
@@ -184,7 +204,13 @@ export function initialen(naam: string): string {
 }
 
 /** Alleen voor de Super Admin: kijk mee als deze gebruiker. */
-export function InloggenAls({ userId, naam }: { userId: number; naam: string }) {
+export function InloggenAls({
+    userId,
+    naam,
+}: {
+    userId: number;
+    naam: string;
+}) {
     const { auth } = usePage().props as unknown as { auth: Auth };
 
     if (!auth.is_super_admin) {

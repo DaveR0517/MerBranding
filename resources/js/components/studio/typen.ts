@@ -8,7 +8,10 @@ import mediatheek from '@/routes/team/studio/mediatheek';
 export type Soort = 'tekst' | 'foto' | 'video' | 'vorm' | 'logo' | 'verloop';
 
 /** Waar een foto, video of logo vandaan komt. Opgeslagen als verwijzing, nooit als vaste url. */
-export type Bron = { soort: 'media'; id: number } | { soort: 'creator'; id: number } | { soort: 'logo'; naam: string };
+export type Bron =
+    | { soort: 'media'; id: number }
+    | { soort: 'creator'; id: number }
+    | { soort: 'logo'; naam: string };
 
 export type Laag = {
     id: string;
@@ -94,7 +97,13 @@ export type Media = {
     maker: string | null;
 };
 
-export type Gebruiksrecht = { kind: string; starts_on: string | null; ends_on: string | null; status: string; is_proposal: boolean };
+export type Gebruiksrecht = {
+    kind: string;
+    starts_on: string | null;
+    ends_on: string | null;
+    status: string;
+    is_proposal: boolean;
+};
 
 export type CreatorVideo = {
     id: number;
@@ -122,7 +131,14 @@ export type Export = {
 
 export type StijlSleutel = 'kop' | 'subkop' | 'tekst' | 'label' | 'cijfer';
 
-export type Stijl = { naam: string; lettertype: string; grootte: number; gewicht: number; regelafstand: number; hoofdletters: boolean };
+export type Stijl = {
+    naam: string;
+    lettertype: string;
+    grootte: number;
+    gewicht: number;
+    regelafstand: number;
+    hoofdletters: boolean;
+};
 
 /** De merkkit uit App\Services\Studio\Merkkit: de ene bron voor de huisstijl. */
 export type Merkkit = {
@@ -131,7 +147,15 @@ export type Merkkit = {
     lettertypes: string[];
     stijlen: Record<StijlSleutel, Stijl>;
     logos: { wit: string; aubergine: string; verloop: string };
-    formaten: Record<string, Formaat & { marge: number; veilig_boven: number; veilig_onder: number; schaal: number }>;
+    formaten: Record<
+        string,
+        Formaat & {
+            marge: number;
+            veilig_boven: number;
+            veilig_onder: number;
+            schaal: number;
+        }
+    >;
     raster: number;
     controle: {
         min_tekst: number;
@@ -145,9 +169,20 @@ export type Merkkit = {
     basissen: Record<string, string>;
 };
 
-export const STIJLEN: StijlSleutel[] = ['kop', 'subkop', 'tekst', 'label', 'cijfer'];
+export const STIJLEN: StijlSleutel[] = [
+    'kop',
+    'subkop',
+    'tekst',
+    'label',
+    'cijfer',
+];
 
-export const STATUS_LABEL: Record<string, string> = { concept: 'Concept', klaar: 'Klaar', ingepland: 'Ingepland', geplaatst: 'Geplaatst' };
+export const STATUS_LABEL: Record<string, string> = {
+    concept: 'Concept',
+    klaar: 'Klaar',
+    ingepland: 'Ingepland',
+    geplaatst: 'Geplaatst',
+};
 
 /** Url van een bron. Logo's staan openbaar in /brand; de rest via beveiligde routes. */
 export function bronUrl(bron: Bron | null | undefined): string | null {
@@ -174,7 +209,11 @@ export function nieuwId(soort: string): string {
 }
 
 /** Waarden van een tekststijl in een formaat (zelfde rekensom als Merkkit::stijl op de server). */
-export function stijlWaarden(merk: Merkkit, stijl: StijlSleutel, formaat: string): Partial<Laag> {
+export function stijlWaarden(
+    merk: Merkkit,
+    stijl: StijlSleutel,
+    formaat: string,
+): Partial<Laag> {
     const s = merk.stijlen[stijl];
 
     return {
@@ -187,23 +226,83 @@ export function stijlWaarden(merk: Merkkit, stijl: StijlSleutel, formaat: string
 }
 
 /** Nieuwe laag in het midden van het canvas, in de huisstijl van de merkkit. */
-export function nieuweLaag(soort: Soort, W: number, H: number, merk: Merkkit, formaat: string, extra: Partial<Laag> = {}): Laag {
-    const basis = { id: nieuwId(soort), soort, rotatie: 0, zichtbaar: true, vergrendeld: false };
-    const midden = (b: number, h: number) => ({ x: Math.round((W - b) / 2), y: Math.round((H - h) / 2), breedte: b, hoogte: h });
+export function nieuweLaag(
+    soort: Soort,
+    W: number,
+    H: number,
+    merk: Merkkit,
+    formaat: string,
+    extra: Partial<Laag> = {},
+): Laag {
+    const basis = {
+        id: nieuwId(soort),
+        soort,
+        rotatie: 0,
+        zichtbaar: true,
+        vergrendeld: false,
+    };
+    const midden = (b: number, h: number) => ({
+        x: Math.round((W - b) / 2),
+        y: Math.round((H - h) / 2),
+        breedte: b,
+        hoogte: h,
+    });
     const marge = merk.formaten[formaat]?.marge ?? 60;
 
     switch (soort) {
         case 'tekst':
-            return { ...basis, naam: 'Tekst', ...midden(W - 2 * marge, 96), tekst: 'Jouw tekst', stijl: 'tekst', ...stijlWaarden(merk, 'tekst', formaat), kleur: '#3A3659', uitlijning: 'left', ...extra };
+            return {
+                ...basis,
+                naam: 'Tekst',
+                ...midden(W - 2 * marge, 96),
+                tekst: 'Jouw tekst',
+                stijl: 'tekst',
+                ...stijlWaarden(merk, 'tekst', formaat),
+                kleur: '#3A3659',
+                uitlijning: 'left',
+                ...extra,
+            };
         case 'foto':
         case 'video':
-            return { ...basis, naam: soort === 'foto' ? 'Foto' : 'Video', ...midden(W * 0.7, H * 0.5), bron: null, uitsnede: { x: 0.5, y: 0.5, zoom: 1 }, hoekafronding: 24, ...extra };
+            return {
+                ...basis,
+                naam: soort === 'foto' ? 'Foto' : 'Video',
+                ...midden(W * 0.7, H * 0.5),
+                bron: null,
+                uitsnede: { x: 0.5, y: 0.5, zoom: 1 },
+                hoekafronding: 24,
+                ...extra,
+            };
         case 'vorm':
-            return { ...basis, naam: extra.vorm === 'cirkel' ? 'Cirkel' : 'Rechthoek', ...midden(W * 0.4, W * 0.4), vorm: 'rechthoek', vulling: merk.palet[3]?.kleur ?? '#614ED9', hoekafronding: 0, dekking: 1, ...extra };
+            return {
+                ...basis,
+                naam: extra.vorm === 'cirkel' ? 'Cirkel' : 'Rechthoek',
+                ...midden(W * 0.4, W * 0.4),
+                vorm: 'rechthoek',
+                vulling: merk.palet[3]?.kleur ?? '#614ED9',
+                hoekafronding: 0,
+                dekking: 1,
+                ...extra,
+            };
         case 'verloop':
-            return { ...basis, naam: 'Merkverloop', ...midden(W, H), x: 0, y: 0, ...merk.verloop, hoekafronding: 0, ...extra };
+            return {
+                ...basis,
+                naam: 'Merkverloop',
+                ...midden(W, H),
+                x: 0,
+                y: 0,
+                ...merk.verloop,
+                hoekafronding: 0,
+                ...extra,
+            };
         case 'logo':
-            return { ...basis, naam: 'Logo', ...midden(280 * (W / 1080), (280 * (W / 1080)) / 6.274), bron: { soort: 'logo', naam: merk.logos.wit }, ...extra };
+            return {
+                ...basis,
+                naam: 'Logo',
+                ...midden(280 * (W / 1080), (280 * (W / 1080)) / 6.274),
+                bron: { soort: 'logo', naam: merk.logos.wit },
+                ...extra,
+            };
     }
 }
 
@@ -213,8 +312,16 @@ export function telHashtags(tekst: string): number {
 }
 
 /** Fetch met de sessie en CSRF van Laravel; geeft JSON terug of gooit een leesbare fout. */
-export async function verstuur<T>(url: string, opties: { method?: string; json?: unknown; formulier?: FormData } = {}): Promise<T> {
-    const xsrf = decodeURIComponent(document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='))?.split('=')[1] ?? '');
+export async function verstuur<T>(
+    url: string,
+    opties: { method?: string; json?: unknown; formulier?: FormData } = {},
+): Promise<T> {
+    const xsrf = decodeURIComponent(
+        document.cookie
+            .split('; ')
+            .find((c) => c.startsWith('XSRF-TOKEN='))
+            ?.split('=')[1] ?? '',
+    );
     const antwoord = await fetch(url, {
         method: opties.method ?? 'POST',
         credentials: 'same-origin',
@@ -222,20 +329,32 @@ export async function verstuur<T>(url: string, opties: { method?: string; json?:
             Accept: 'application/json',
             'X-Requested-With': 'XMLHttpRequest',
             'X-XSRF-TOKEN': xsrf,
-            ...(opties.json !== undefined ? { 'Content-Type': 'application/json' } : {}),
+            ...(opties.json !== undefined
+                ? { 'Content-Type': 'application/json' }
+                : {}),
         },
-        body: opties.formulier ?? (opties.json !== undefined ? JSON.stringify(opties.json) : undefined),
+        body:
+            opties.formulier ??
+            (opties.json !== undefined
+                ? JSON.stringify(opties.json)
+                : undefined),
     });
 
     if (!antwoord.ok) {
         const data = await antwoord.json().catch(() => null);
-        const eerste = data?.errors ? Object.values(data.errors as Record<string, string[]>)[0]?.[0] : null;
-        throw new Error(eerste ?? data?.message ?? `Er ging iets mis (${antwoord.status}).`);
+        const eerste = data?.errors
+            ? Object.values(data.errors as Record<string, string[]>)[0]?.[0]
+            : null;
+        throw new Error(
+            eerste ?? data?.message ?? `Er ging iets mis (${antwoord.status}).`,
+        );
     }
 
     return antwoord.json() as Promise<T>;
 }
 
 export function bestandsgrootte(bytes: number): string {
-    return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(bytes / 1024))} kB`;
+    return bytes > 1024 * 1024
+        ? `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`
+        : `${Math.max(1, Math.round(bytes / 1024))} kB`;
 }

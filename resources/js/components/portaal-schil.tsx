@@ -1,14 +1,14 @@
-import { Link, router, usePage } from "@inertiajs/react";
-import { Copy, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { isActief, navigatie, tellerTekst, tellerVan } from "@/lib/portaal";
-import { terug } from "@/routes";
-import type { Auth } from "@/types/auth";
+import { Link, router, usePage } from '@inertiajs/react';
+import { Copy, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { isActief, navigatie, tellerTekst, tellerVan } from '@/lib/portaal';
+import { terug } from '@/routes';
+import type { Auth } from '@/types/auth';
 
 /** Lange woorden in de onderbalk breken op een vast punt af in plaats van afgekapt te worden. */
 const AFBREKEN: Record<string, string> = {
-    Samenwerkingen: "Samen\u00ADwerkingen",
-    Werkvoorraad: "Werk\u00ADvoorraad",
+    Samenwerkingen: 'Samen\u00ADwerkingen',
+    Werkvoorraad: 'Werk\u00ADvoorraad',
 };
 
 function afbreekbaar(titel: string): string {
@@ -40,8 +40,8 @@ export function OnderBalk() {
                     <Link
                         key={item.title}
                         href={item.href}
-                        aria-current={actief ? "page" : undefined}
-                        className={`relative flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[11px] font-semibold ${actief ? "text-white" : "text-white/65"}`}
+                        aria-current={actief ? 'page' : undefined}
+                        className={`relative flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[11px] font-semibold ${actief ? 'text-white' : 'text-white/65'}`}
                     >
                         <item.icon className="size-5" />
                         <span className="max-w-full px-1 text-center leading-tight [hyphens:manual]">
@@ -135,7 +135,7 @@ export function UitnodigingsBalk() {
                     <p className="text-sm text-muted-foreground">
                         Er is nog geen maildienst, dus {u.email} krijgt geen
                         mail. Stuur de link zelf, bijvoorbeeld via WhatsApp.
-                        Daarmee kiest {u.naam.split(" ")[0]} een wachtwoord en
+                        Daarmee kiest {u.naam.split(' ')[0]} een wachtwoord en
                         logt in. De link werkt 7 dagen en wordt niet bewaard.
                     </p>
                 </div>
@@ -162,7 +162,7 @@ export function UitnodigingsBalk() {
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-aubergine px-4 text-sm font-semibold text-white hover:bg-aubergine-dark"
                 >
                     <Copy className="size-4" aria-hidden />
-                    {gekopieerd ? "Gekopieerd" : "Kopieer link"}
+                    {gekopieerd ? 'Gekopieerd' : 'Kopieer link'}
                 </button>
             </div>
         </section>

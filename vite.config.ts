@@ -9,7 +9,12 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
-            input: ['resources/css/app.css', 'resources/css/site.css', 'resources/js/app.tsx', 'resources/js/site.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/css/site.css',
+                'resources/js/app.tsx',
+                'resources/js/site.js',
+            ],
             refresh: true,
         }),
         inertia(),
@@ -38,6 +43,7 @@ export default defineConfig({
             'vendor/**',
             'node_modules/**',
             'public/**',
+            'demo/**',
             'bootstrap/ssr/**',
             'tailwind.config.js',
             'resources/js/actions/**',
@@ -59,6 +65,8 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            'demo/**',
+            'database/data/**',
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
