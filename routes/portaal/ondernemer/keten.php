@@ -12,4 +12,5 @@ Route::get('samenwerkingen/{samenwerking}', [OndernemerController::class, 'samen
 Route::post('samenwerkingen/{samenwerking}/uitnodigen', [OndernemerController::class, 'uitnodigen'])->name('uitnodigen');
 Route::post('samenwerkingen/{samenwerking}/opmerking', [OndernemerController::class, 'opmerking'])->name('opmerking');
 Route::post('samenwerkingen/{samenwerking}/annuleren', [OndernemerController::class, 'annuleren'])->name('annuleren');
+Route::post('samenwerkingen/{samenwerking}/verzetten', [OndernemerController::class, 'verzetten'])->name('verzetten');
 Route::post('samenwerkingen/{samenwerking}/beoordelen', [OndernemerController::class, 'beoordelen'])->name('beoordelen');

@@ -64,9 +64,16 @@ return [
 
     /*
     | Drempels voor teamsignalen. VOORSTEL.
+    | feedback_rondes: zoveel feedbackrondes per samenwerking. Bij de start van de laatste krijgt de ondernemer
+    | o-laatste-ronde, is het maximum bereikt dan de accountmanager t-max-rondes (VOORSTEL: 3).
+    | juridisch_dagen: na zoveel dagen zonder handtekening onder de geldende raamovereenkomst t-juridisch (VOORSTEL: 14,
+    | zoals het sjabloon zegt). sync_pogingen: zoveel mislukte synchronisaties op rij geven t-sync (sjabloon: 3).
     */
     'drempels' => [
         'oordeel_laag' => 3, // VOORSTEL: t-oordeel-laag bij een beoordeling van minder dan dit aantal sterren (1 tot 5)
+        'feedback_rondes' => 3, // VOORSTEL
+        'juridisch_dagen' => 14, // VOORSTEL
+        'sync_pogingen' => 3,
     ],
 
     /*

@@ -65,7 +65,7 @@ class Maandrapport
             'maand_label' => $van->translatedFormat('F Y'),
             'lopend' => $tot->isFuture(),
             'bedrijf' => ['id' => $bedrijf->id, 'name' => $bedrijf->name],
-            'pakket' => $bedrijf->subscriptions()->with('planVersion.plan')->latest('starts_on')->first()?->planVersion->plan->name,
+            'pakket' => $bedrijf->subscriptions()->with('planVersion.plan')->where('status', 'actief')->whereDate('starts_on', '<=', $eindeMaand->toDateString())->latest('starts_on')->first()?->planVersion->plan->name,
             'tellingen' => [
                 'aangevraagd' => $samenwerkingen->filter(fn ($c) => $c->created_at->gte($van) && $c->created_at->lt($tot))->count(),
                 'live' => $samenwerkingen->filter(fn ($c) => $c->live_at?->gte($van) && $c->live_at->lt($tot))->count(),

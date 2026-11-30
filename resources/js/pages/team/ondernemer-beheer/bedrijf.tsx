@@ -35,6 +35,128 @@ type Bedrijf = {
     reserved_points: number;
 } & Instellingen;
 
+type Pakket = {
+    id: number;
+    name: string;
+    price_cents: number | null;
+    points_per_month: number | null;
+};
+
+/** Volgende maanden als keuze voor de ingangsdatum (altijd de 1e van de maand). */
+function komendeMaanden(aantal = 6): { waarde: string; label: string }[] {
+    const nu = new Date();
+
+    return Array.from({ length: aantal }, (_, i) => {
+        const d = new Date(nu.getFullYear(), nu.getMonth() + 1 + i, 1);
+
+        return {
+            waarde: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+            label: `1 ${d.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })}`,
+        };
+    });
+}
+
+/**
+ * Het team wijzigt of beëindigt het abonnement per de 1e van een maand. De eigenaren krijgen bericht (o-abonnement),
+ * bij opzeggen of een goedkoper pakket ook de accountmanager en de Super Admins (t-opgezegd).
+ */
+function AbonnementWijzigen({
+    bedrijf,
+    huidig,
+    plans,
+}: {
+    bedrijf: number;
+    huidig: Abonnement;
+    plans: Pakket[];
+}) {
+    const maanden = komendeMaanden();
+    const form = useForm<{ plan_id: string; per: string }>({
+        plan_id: '',
+        per: maanden[0].waarde,
+    });
+    const opzeggen = form.data.plan_id === 'opzeggen';
+
+    function versturen(e: FormEvent) {
+        e.preventDefault();
+        if (
+            opzeggen &&
+            !window.confirm(
+                `Abonnement ${huidig.name} opzeggen per ${maanden.find((m) => m.waarde === form.data.per)?.label}?`,
+            )
+        ) {
+            return;
+        }
+        form.transform((d) => ({
+            per: d.per,
+            plan_id: d.plan_id === 'opzeggen' ? null : Number(d.plan_id),
+        }));
+        form.post(bb.abonnement.url(bedrijf), { preserveScroll: true });
+    }
+
+    return (
+        <Paneel
+            titel="Abonnement wijzigen of opzeggen"
+            sub={`Nu: ${huidig.name}${huidig.cancels_on ? `, loopt tot ${datum(huidig.cancels_on)}` : ''}. Gaat in op de 1e van de gekozen maand; de ondernemer krijgt bericht.`}
+        >
+            <form
+                onSubmit={versturen}
+                className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+            >
+                <Veld
+                    label="Nieuw pakket"
+                    htmlFor="abo-plan"
+                    fout={form.errors.plan_id}
+                >
+                    <select
+                        id="abo-plan"
+                        className={invoer}
+                        required
+                        value={form.data.plan_id}
+                        onChange={(e) =>
+                            form.setData('plan_id', e.target.value)
+                        }
+                    >
+                        <option value="" disabled>
+                            Kies…
+                        </option>
+                        {plans
+                            .filter((p) => p.id !== huidig.plan_id)
+                            .map((p) => (
+                                <option key={p.id} value={p.id}>
+                                    {p.name}
+                                    {p.price_cents !== null &&
+                                        ` (${euro(p.price_cents)} p/m, ${p.points_per_month} punten)`}
+                                </option>
+                            ))}
+                        <option value="opzeggen">Opzeggen</option>
+                    </select>
+                </Veld>
+                <Veld label="Per" htmlFor="abo-per" fout={form.errors.per}>
+                    <select
+                        id="abo-per"
+                        className={invoer}
+                        value={form.data.per}
+                        onChange={(e) => form.setData('per', e.target.value)}
+                    >
+                        {maanden.map((m) => (
+                            <option key={m.waarde} value={m.waarde}>
+                                {m.label}
+                            </option>
+                        ))}
+                    </select>
+                </Veld>
+                <Button
+                    type="submit"
+                    variant={opzeggen ? 'destructive' : 'default'}
+                    disabled={!form.data.plan_id || form.processing}
+                >
+                    {opzeggen ? 'Opzeggen' : 'Wijzigen'}
+                </Button>
+            </form>
+        </Paneel>
+    );
+}
+
 type Props = {
     company: Bedrijf;
     locations: Vestiging[];
@@ -42,6 +164,7 @@ type Props = {
     ledger: Boeking[];
     subscription: Abonnement | null;
     requests: Verzoek[];
+    plans: Pakket[];
     managers: { id: number; name: string }[];
     can: { beheren: boolean; corrigeren: boolean };
 };
@@ -53,6 +176,7 @@ export default function Bedrijf({
     ledger,
     subscription,
     requests,
+    plans,
     managers,
     can,
 }: Props) {
@@ -102,7 +226,7 @@ export default function Bedrijf({
                 {requests.length > 0 && (
                     <Paneel
                         titel="Open verzoeken over het abonnement"
-                        sub="Het abonnement wijzigen doe je bij Pakketten en prijzen of handmatig; vink het verzoek daarna af."
+                        sub="Wijzig of beëindig het abonnement hieronder en vink het verzoek daarna af."
                     >
                         <ul className="divide-y" data-test="verzoeken">
                             {requests.map((r) => (
@@ -141,6 +265,19 @@ export default function Bedrijf({
                         </ul>
                     </Paneel>
                 )}
+
+                {can.beheren &&
+                    subscription &&
+                    !company.unlimited_credit &&
+                    (!subscription.cancels_on ||
+                        subscription.cancels_on >=
+                            new Date().toISOString().slice(0, 10)) && (
+                        <AbonnementWijzigen
+                            bedrijf={id}
+                            huidig={subscription}
+                            plans={plans}
+                        />
+                    )}
 
                 <Tabs
                     tabs={[

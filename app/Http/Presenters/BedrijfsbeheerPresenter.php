@@ -69,7 +69,9 @@ class BedrijfsbeheerPresenter
     public static function abonnement(Company $b): ?array
     {
         /** @var Subscription|null $s */
-        $s = $b->subscriptions()->with('planVersion.plan')->latest('starts_on')->latest('id')->first();
+        // Het abonnement dat nu loopt; een ingeplande wijziging staat pas vanaf de ingangsdatum hier (tot dan: "loopt tot").
+        $lijst = $b->subscriptions()->with('planVersion.plan')->where('status', '!=', 'vervallen')->latest('starts_on')->latest('id');
+        $s = (clone $lijst)->whereDate('starts_on', '<=', today()->toDateString())->first() ?? $lijst->first();
         if (! $s) {
             return null;
         }

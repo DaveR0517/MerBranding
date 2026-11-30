@@ -81,6 +81,14 @@ class CreatorController extends Controller
         return back()->with('melding', 'Je bezoek staat vast.');
     }
 
+    public function verzetten(Request $request, Collaboration $samenwerking): RedirectResponse
+    {
+        $data = $request->validate(['moment' => ['required', 'date'], 'reason' => ['nullable', 'string', 'max:500']]);
+        $this->dienst->bezoekVerzetten($samenwerking, $request->user(), CarbonImmutable::parse($data['moment'], config('app.timezone')), 'creator', $data['reason'] ?? null);
+
+        return back()->with('melding', 'Je bezoek is verzet. De zaak en het team krijgen bericht.');
+    }
+
     public function inchecken(Request $request, Collaboration $samenwerking): RedirectResponse
     {
         $this->dienst->inchecken($samenwerking, $request->user());

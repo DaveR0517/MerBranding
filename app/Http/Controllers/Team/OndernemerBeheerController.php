@@ -8,9 +8,11 @@ use App\Http\Requests\OndernemerBeheer\UitnodigingRequest;
 use App\Http\Requests\OndernemerBeheer\VestigingRequest;
 use App\Models\Company;
 use App\Models\Location;
+use App\Models\Plan;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\Bedrijfsbeheer;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -36,6 +38,7 @@ class OndernemerBeheerController extends Controller
             'ledger' => P::grootboek($bedrijf),
             'subscription' => P::abonnement($bedrijf),
             'requests' => P::openVerzoeken($bedrijf),
+            'plans' => P::pakketten(),
             'managers' => $this->teamleden()->map(fn (User $u) => ['id' => $u->id, 'name' => $u->name])->values(),
             'can' => ['beheren' => Gate::allows('bedrijven.beheren'), 'corrigeren' => Gate::allows('tegoed.corrigeren')],
         ]);
@@ -130,6 +133,19 @@ class OndernemerBeheerController extends Controller
         $this->beheer->tegoedCorrigeren($bedrijf, (int) $data['points'], $data['reason'], $request->user());
 
         return back()->with('melding', 'Correctie geboekt in het grootboek.');
+    }
+
+    public function abonnement(Request $request, Company $bedrijf): RedirectResponse
+    {
+        Gate::authorize('bedrijven.beheren');
+        $data = $request->validate([
+            'plan_id' => ['nullable', 'integer', 'exists:plans,id'],
+            'per' => ['required', 'date_format:Y-m', 'after:'.now()->format('Y-m')],
+        ], ['per.after' => 'Kies een maand na deze maand.']);
+        $plan = isset($data['plan_id']) ? Plan::findOrFail($data['plan_id']) : null;
+        $this->beheer->abonnementWijzigen($bedrijf, $request->user(), $plan, CarbonImmutable::createFromFormat('!Y-m', $data['per']));
+
+        return back()->with('melding', $plan ? "Abonnement gewijzigd naar {$plan->name}." : 'Abonnement opgezegd.');
     }
 
     public function verzoekAfhandelen(Request $request, Company $bedrijf, Task $taak): RedirectResponse

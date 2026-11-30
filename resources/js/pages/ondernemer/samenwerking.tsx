@@ -17,6 +17,7 @@ import {
     Sectie,
     TweeKolommen,
 } from '@/components/pagina';
+import { BezoekVerzetten } from '@/components/samenwerking/bezoek-verzetten';
 import { StatusBadge } from '@/components/samenwerking/status-badge';
 import { Tijdlijn } from '@/components/samenwerking/tijdlijn';
 import { Snelkoppelingen } from '@/components/samenwerking/snelkoppelingen';
@@ -43,6 +44,7 @@ import { datum, datumTijd } from '@/lib/datum';
 import { cn } from '@/lib/utils';
 import {
     annuleren,
+    verzetten,
     beoordelen,
     opmerking,
     overzicht,
@@ -505,6 +507,22 @@ export default function Samenwerking({
                                     </dl>
                                 </Kaart>
                             </Sectie>
+
+                            {status === 'bezoek_gepland' && (
+                                <Sectie titel="Bezoek verzetten">
+                                    <Kaart>
+                                        <p className="mb-3 text-sm text-muted-foreground">
+                                            Kan het niet op{' '}
+                                            {datumTijd(c.visit_at)}? Kies een
+                                            ander moment binnen de bezoektijden.
+                                        </p>
+                                        <BezoekVerzetten
+                                            url={verzetten.url(c.id)}
+                                            visitAt={c.visit_at}
+                                        />
+                                    </Kaart>
+                                </Sectie>
+                            )}
 
                             {can_cancel && annuleerbaar.includes(status) && (
                                 <Annuleren id={c.id} visitAt={c.visit_at} />

@@ -8,8 +8,10 @@ use App\Models\CompanyOnboarding;
 use App\Models\CreditLedger;
 use App\Models\Location;
 use App\Models\Plan;
+use App\Models\Subscription;
 use App\Models\Task;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -23,7 +25,7 @@ class Bedrijfsbeheer
 {
     public const ROLLEN = ['eigenaar' => 'Ondernemer Eigenaar', 'lid' => 'Ondernemer Lid'];
 
-    public function __construct(private Uitnodiging $uitnodiging) {}
+    public function __construct(private Uitnodiging $uitnodiging, private Melder $melder) {}
 
     /**
      * Vestiging aanmaken of bijwerken, met de bezoektijden per weekdag (de oude tijden worden vervangen).
@@ -153,6 +155,64 @@ class Bedrijfsbeheer
         ]));
 
         return $taak;
+    }
+
+    /**
+     * Het team wijzigt of beëindigt het abonnement, altijd per de 1e van een maand (zo blijft het per maand één factuur).
+     * Het lopende abonnement stopt de dag ervoor; bij een wijziging begint het nieuwe pakket op de 1e.
+     * De eigenaren en de accountmanager krijgen o-abonnement; bij opzeggen of een goedkoper pakket krijgen de accountmanager
+     * en de Super Admins t-opgezegd.
+     */
+    public function abonnementWijzigen(Company $bedrijf, User $door, ?Plan $plan, CarbonImmutable $per): void
+    {
+        $per = $per->startOfMonth();
+        /** @var Subscription|null $huidig */
+        // Het abonnement dat loopt op de dag vóór de ingangsdatum. Een eerder ingeplande wijziging (die op of na $per begint) vervalt hieronder.
+        $huidig = $bedrijf->subscriptions()->with('planVersion.plan')->where('status', 'actief')
+            ->whereDate('starts_on', '<', $per->toDateString())
+            ->where(fn ($q) => $q->whereNull('cancels_on')->orWhereDate('cancels_on', '>=', $per->subDay()->toDateString()))
+            ->latest('starts_on')->latest('id')->first();
+
+        if (! $huidig) {
+            throw ValidationException::withMessages(['plan_id' => 'Dit bedrijf heeft geen lopend abonnement.']);
+        }
+        if (! $per->isFuture()) {
+            throw ValidationException::withMessages(['per' => 'Kies een maand na deze maand.']);
+        }
+        $versie = $plan?->currentVersion();
+        if ($plan && ! $versie) {
+            throw ValidationException::withMessages(['plan_id' => 'Dit pakket heeft geen geldige prijs.']);
+        }
+        if ($plan && $plan->id === $huidig->planVersion->plan_id) {
+            throw ValidationException::withMessages(['plan_id' => 'Dit is al het huidige pakket.']);
+        }
+
+        DB::transaction(function () use ($bedrijf, $door, $plan, $versie, $per, $huidig) {
+            $oud = $huidig->planVersion->plan->name;
+            $huidig->update(['cancels_on' => $per->subDay()->toDateString()]);
+            // Een eerder ingeplande wijziging na deze datum vervalt.
+            $bedrijf->subscriptions()->whereKeyNot($huidig->id)->where('status', 'actief')->whereDate('starts_on', '>=', $per->toDateString())->update(['status' => 'vervallen']);
+            if ($versie) {
+                $bedrijf->subscriptions()->create(['plan_version_id' => $versie->id, 'starts_on' => $per->toDateString()]);
+            }
+            $nieuw = $plan?->name ?? 'Opgezegd';
+            $this->log($door, $bedrijf, $plan ? 'abonnement_gewijzigd' : 'abonnement_opgezegd', null, ['oud' => $oud, 'nieuw' => $nieuw, 'per' => $per->toDateString()]);
+
+            $datum = $per->translatedFormat('l j F Y');
+            $vars = ['oud' => $oud, 'nieuw' => $nieuw, 'datum' => $datum, 'zaak' => $bedrijf->name];
+            $eigenaren = $bedrijf->owners()->get();
+            $this->melder->stuur('o-abonnement', $eigenaren, $vars, route('ondernemer.beheer.abonnement'));
+            // De accountmanager krijgt hetzelfde bericht, met een link naar het bedrijf in het teamportaal.
+            if ($bedrijf->accountManager && ! $eigenaren->contains('id', $bedrijf->accountManager->id)) {
+                $this->melder->stuur('o-abonnement', $bedrijf->accountManager, $vars, route('team.bedrijfsbeheer.toon', $bedrijf));
+            }
+
+            $oudePrijs = $huidig->planVersion->plan->currentVersion()?->price_cents ?? $huidig->planVersion->price_cents;
+            if (! $versie || $versie->price_cents < $oudePrijs) {
+                $team = $this->melder->admins()->push($bedrijf->accountManager)->filter()->unique('id');
+                $this->melder->stuur('t-opgezegd', $team, ['zaak' => $bedrijf->name, 'pakket' => $oud, 'datum' => $datum], route('team.bedrijfsbeheer.toon', $bedrijf));
+            }
+        });
     }
 
     public function verzoekAfhandelen(Task $taak, User $door): void

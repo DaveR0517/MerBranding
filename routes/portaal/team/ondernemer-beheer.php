@@ -17,4 +17,5 @@ Route::prefix('bedrijven/{bedrijf}')->name('bedrijfsbeheer.')->whereNumber('bedr
     Route::delete('gebruikers/{gebruiker}', [C::class, 'verwijderen'])->name('gebruikers.verwijderen');
     Route::post('tegoed', [C::class, 'correctie'])->name('tegoed');
     Route::post('verzoeken/{taak}', [C::class, 'verzoekAfhandelen'])->name('verzoek');
+    Route::post('abonnement', [C::class, 'abonnement'])->name('abonnement');
 });

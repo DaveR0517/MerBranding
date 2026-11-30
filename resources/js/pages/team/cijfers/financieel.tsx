@@ -400,6 +400,7 @@ function RunBlok({
                     <UitbetalingLijst
                         items={r.payouts}
                         beheer={beheer && r.status !== 'uitbetaald'}
+                        mislukt={beheer && r.status === 'uitbetaald'}
                     />
                 )}
                 {beheer &&
@@ -439,12 +440,63 @@ function RunBlok({
     );
 }
 
+/** Melden dat de bank een uitbetaling terugstuurde: met reden, de creator krijgt bericht (c-uitbetaling-mislukt). */
+function MisluktKnop({ p }: { p: Uitbetaling }) {
+    const [open, setOpen] = useState(false);
+    const [reden, setReden] = useState('');
+
+    return open ? (
+        <form
+            className="flex basis-full flex-wrap items-center gap-2"
+            onSubmit={(e) => {
+                e.preventDefault();
+                router.post(
+                    geld.mislukt.url(p.id),
+                    { reason: reden },
+                    { preserveScroll: true, onSuccess: () => setOpen(false) },
+                );
+            }}
+        >
+            <input
+                className="h-9 min-w-48 flex-1 rounded-md border bg-transparent px-3 text-sm"
+                placeholder="Reden, bijv. rekeningnummer onbekend"
+                maxLength={190}
+                required
+                value={reden}
+                onChange={(e) => setReden(e.target.value)}
+                aria-label="Reden"
+            />
+            <Button type="submit" size="sm" variant="destructive">
+                Melden
+            </Button>
+            <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setOpen(false)}
+            >
+                Terug
+            </Button>
+        </form>
+    ) : (
+        <button
+            type="button"
+            className="text-sm font-semibold text-rood"
+            onClick={() => setOpen(true)}
+        >
+            Mislukt
+        </button>
+    );
+}
+
 function UitbetalingLijst({
     items,
     beheer,
+    mislukt = false,
 }: {
     items: Uitbetaling[];
     beheer: boolean;
+    mislukt?: boolean;
 }) {
     return (
         <ul className="divide-y rounded-lg border">
@@ -486,6 +538,9 @@ function UitbetalingLijst({
                         >
                             Uit run
                         </button>
+                    )}
+                    {mislukt && p.status === 'uitbetaald' && (
+                        <MisluktKnop p={p} />
                     )}
                 </li>
             ))}

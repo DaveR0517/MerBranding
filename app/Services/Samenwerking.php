@@ -223,6 +223,51 @@ class Samenwerking
         $this->melder->stuur('c-bezoek-vast', $door, $this->vars($c), $this->urlCreator($c));
     }
 
+    /**
+     * Bezoek verzetten (status 4) door de creator, de vestiging (ondernemer) of het team. Creator en ondernemer kiezen binnen
+     * de bezoektijden van de vestiging; het team mag elk moment in de toekomst kiezen. De andere partijen krijgen bericht
+     * (c-/o-bezoek-gewijzigd), de accountmanager t-bezoek-gewijzigd als het niet door het team kwam. De herinneringen voor
+     * het bezoek (morgen, nog niet bevestigd) gaan opnieuw voor het nieuwe moment.
+     *
+     * @param  'creator'|'ondernemer'|'team'  $wie
+     */
+    public function bezoekVerzetten(Collaboration $c, User $door, CarbonImmutable $moment, string $wie, ?string $reden = null): void
+    {
+        if ($wie === 'creator') {
+            $this->vereisCreator($c, $door);
+        }
+        $this->vereisStatus($c, [Status::BezoekGepland]);
+
+        $binnenTijden = $c->location->visitWindows->contains(fn ($w) => $w->weekday === $moment->dayOfWeekIso
+            && $moment->format('H:i') >= substr($w->starts_at, 0, 5)
+            && $moment->format('H:i') < substr($w->ends_at, 0, 5));
+        if ($moment->isPast() || ($wie !== 'team' && ! $binnenTijden)) {
+            throw ValidationException::withMessages(['moment' => 'Kies een moment in de toekomst binnen de tijden van de vestiging.']);
+        }
+        if ($c->visit_at?->equalTo($moment)) {
+            throw ValidationException::withMessages(['moment' => 'Dit is al het moment van het bezoek.']);
+        }
+
+        DB::transaction(function () use ($c, $door, $moment, $wie, $reden) {
+            $oud = $c->visit_at;
+            $herinneringen = collect($c->herinneringen ?? [])->except(['bezoek-morgen', 'bezoek-onbevestigd'])->all();
+            $c->forceFill(['visit_at' => $moment, 'herinneringen' => $herinneringen ?: null])->save();
+            $this->logboek($c, $door, 'bezoek_verzet', null, null, $reden, ['van' => $oud?->toIso8601String(), 'naar' => $moment->toIso8601String(), 'door' => $wie]);
+
+            $vars = $this->vars($c);
+            if ($wie !== 'creator') {
+                $this->melder->stuur('c-bezoek-gewijzigd', $c->creator?->user, $vars, $this->urlCreator($c));
+            }
+            if ($wie !== 'ondernemer') {
+                $this->melder->stuur('o-bezoek-gewijzigd', $this->ondernemers($c), $vars, $this->urlOndernemer($c));
+            }
+            if ($wie !== 'team') {
+                $vars['wie'] = $wie === 'creator' ? ($c->creator?->user->name ?? 'de creator') : 'de vestiging';
+                $this->melder->stuur('t-bezoek-gewijzigd', $this->accountmanager($c), $vars, $this->urlTeam($c));
+            }
+        });
+    }
+
     /* ----------------------------------------------------------------- 5. Bezoek geweest: punten verbruikt */
 
     public function inchecken(Collaboration $c, User $door): void
@@ -358,7 +403,29 @@ class Samenwerking
             $this->melder->stuur('c-feedback', $c->creator->user, array_merge($this->vars($c), [
                 'aantal' => count($punten), 'datum' => $c->content_deadline_at?->translatedFormat('l j F') ?? 'de deadline',
             ]), $this->urlCreator($c));
+            $this->feedbackRondes($c);
         });
+    }
+
+    /**
+     * Grens aan het aantal feedbackrondes (config mebranding.drempels.feedback_rondes). Na de voorlaatste ronde begint de laatste:
+     * de ondernemer en de accountmanager krijgen o-laatste-ronde. Is het maximum bereikt, dan beslist een medewerker (t-max-rondes).
+     * Er wordt niets geblokkeerd; elk bericht gaat één keer per samenwerking.
+     */
+    private function feedbackRondes(Collaboration $c): void
+    {
+        $max = (int) config('mebranding.drempels.feedback_rondes', 3);
+        $rondes = $c->versions()->where('outcome', 'feedback')->count();
+        if ($max < 1) {
+            return;
+        }
+
+        if ($rondes === $max - 1 && $c->markeerHerinnering('laatste-ronde')) {
+            $this->melder->stuur('o-laatste-ronde', $this->eigenaren($c)->merge($this->accountmanager($c)), $this->vars($c), $this->urlOndernemer($c));
+        }
+        if ($rondes >= $max && $c->markeerHerinnering('max-rondes')) {
+            $this->melder->stuur('t-max-rondes', $this->accountmanager($c), $this->vars($c), $this->urlTeam($c));
+        }
     }
 
     /** De ondernemer kijkt mee en plaatst een opmerking op tijdcode. Het team beslist (W3 optie B); de creator ziet hem niet direct. */

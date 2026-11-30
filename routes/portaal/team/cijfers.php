@@ -22,6 +22,7 @@ Route::post('financieel/betaalruns', [FinancieelController::class, 'samenstellen
 Route::get('financieel/betaalruns/{run}/export', [FinancieelController::class, 'export'])->name('financieel.export');
 Route::post('financieel/betaalruns/{run}/uitbetaald', [FinancieelController::class, 'uitbetaald'])->name('financieel.uitbetaald');
 Route::post('financieel/vergoedingen/{payout}/uit-run', [FinancieelController::class, 'uitRun'])->name('financieel.uit-run');
+Route::post('financieel/vergoedingen/{payout}/mislukt', [FinancieelController::class, 'mislukt'])->name('financieel.mislukt');
 Route::post('financieel/maandfacturen', [FinancieelController::class, 'maandfacturen'])->name('financieel.maandfacturen');
 Route::get('financieel/facturen/{factuur}', [FinancieelController::class, 'factuur'])->name('financieel.factuur');
 Route::post('financieel/facturen/{factuur}/betaald', [FinancieelController::class, 'betaald'])->name('financieel.betaald');

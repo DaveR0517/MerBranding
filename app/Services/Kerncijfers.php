@@ -49,7 +49,9 @@ class Kerncijfers
         $actieveBedrijven = Subscription::where('status', 'actief')->whereDate('starts_on', '<=', $nu->toDateString())
             ->where(fn ($q) => $q->whereNull('cancels_on')->orWhereDate('cancels_on', '>=', $nu->toDateString()))
             ->distinct('company_id')->count('company_id');
-        $nieuweBedrijven = Subscription::where('starts_on', '>=', $maand->toDateString())->distinct('company_id')->count('company_id');
+        // Nieuw: het eerste abonnement van het bedrijf begon deze maand (een pakketwissel telt niet mee).
+        $nieuweBedrijven = Subscription::where('status', '!=', 'vervallen')->groupBy('company_id')
+            ->havingRaw('min(starts_on) >= ? and min(starts_on) <= ?', [$maand->toDateString(), $nu->toDateString()])->pluck('company_id')->count();
 
         $tegoed = fn ($van, $tot) => [
             'toegekend' => (int) CreditLedger::where('kind', CreditLedger::TOEKENNEN)->where('created_at', '>=', $van)->where('created_at', '<', $tot)->sum('points'),

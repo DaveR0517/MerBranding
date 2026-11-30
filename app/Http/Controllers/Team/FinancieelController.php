@@ -79,6 +79,15 @@ class FinancieelController extends Controller
         return back()->with('melding', 'Vergoeding uit de betaalrun gehaald. Hij blijft opeisbaar.');
     }
 
+    public function mislukt(Request $request, Payout $payout): RedirectResponse
+    {
+        Gate::authorize('financieel.beheren');
+        $data = $request->validate(['reason' => ['required', 'string', 'max:190']]);
+        $this->geld->mislukt($payout, $data['reason'], $request->user());
+
+        return back()->with('melding', 'Uitbetaling als mislukt gemeld. De creator krijgt bericht en de vergoeding gaat mee in de volgende betaalrun.');
+    }
+
     public function export(PayoutRun $run)
     {
         Gate::authorize('financieel.beheren');

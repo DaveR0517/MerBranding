@@ -51,6 +51,7 @@ class SocialAccount extends Model
             'expires_at' => 'datetime',
             'token_expires_at' => 'datetime',
             'last_synced_at' => 'datetime',
+            'sync_fouten' => 'integer',
             'consent_at' => 'datetime',
         ];
     }

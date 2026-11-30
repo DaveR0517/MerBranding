@@ -156,7 +156,7 @@ class EigenKanalen
             KanaalMeting::zet($account->id, today()->toDateString(), 'video_weergaven_totaal', (int) collect($media->data['items'])->sum(fn ($i) => $i['cijfers']['views'] ?? 0));
         }
 
-        $account->forceFill(['last_synced_at' => now(), 'last_error' => null])->save();
+        $account->forceFill(['last_synced_at' => now(), 'last_error' => null, 'sync_fouten' => 0])->save();
 
         return Resultaat::gelukt([], "{$platform->naam()} is bijgewerkt.");
     }
@@ -360,7 +360,16 @@ class EigenKanalen
     {
         $ongeldig = (bool) ($r->data['token_ongeldig'] ?? false);
         $van = $account->status;
-        $account->forceFill(['last_error' => Str::limit($r->melding, 250), 'status' => $ongeldig ? 'fout' : $account->status])->save();
+        $account->forceFill([
+            'last_error' => Str::limit($r->melding, 250), 'status' => $ongeldig ? 'fout' : $account->status, 'sync_fouten' => $account->sync_fouten + 1,
+        ])->save();
+
+        // Een ongeldig token krijgt hieronder zijn eigen melding; anders na het ingestelde aantal mislukte rondes op rij t-sync, één keer per reeks.
+        if (! $ongeldig && $account->sync_fouten === (int) config('mebranding.drempels.sync_pogingen', 3)) {
+            $platformNaam = $this->platform($account->platform)->naam();
+            $aantal = SocialAccount::eigen()->where('platform', $account->platform)->where('sync_fouten', '>=', $account->sync_fouten)->count();
+            $this->melder->stuur('t-sync', $this->melder->team('kanalen.beheren'), ['platform' => $platformNaam, 'aantal' => $aantal], route('team.kanalen.index'));
+        }
 
         if ($ongeldig && $van !== 'fout') {
             $this->koppelingen->log($account, null, 'koppeling_fout', $van, ['melding' => $r->melding]);

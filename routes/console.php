@@ -70,7 +70,8 @@ Schedule::call(function () {
 /* Geld, koppelingen en academy (App\Services\Bewaking): elk bericht maar één keer per ding. Tijden: VOORSTEL, 's nachts geen meldingen. */
 
 // Ochtendronde: maandoverzicht en maandscore (alleen op de eerste werkdag), koppelingen die verlopen of weg zijn,
-// cursusdagen over 7 dagen en morgen, cursusdagen onder het minimum en tegoed dat aan het eind van de maand over is.
+// cursusdagen over 7 dagen en morgen, cursusdagen onder het minimum, tegoed dat aan het eind van de maand over is en
+// creators die de raamovereenkomst te lang niet tekenden.
 Schedule::call(function () {
     $b = app(Bewaking::class);
     $b->maandoverzicht();
@@ -79,6 +80,7 @@ Schedule::call(function () {
     $b->cursusdagHerinnering();
     $b->academyMinimum();
     $b->tegoedNietBenut();
+    $b->juridisch();
 })->name('bewaking-ochtend')->dailyAt('08:13')->timezone('Europe/Amsterdam')->withoutOverlapping();
 
 // Overdag elk uur: tegoed bijna op en een samengestelde betaalrun die klaarstaat voor vrijgave.
