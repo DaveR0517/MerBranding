@@ -1,7 +1,7 @@
-import { Head, Link, router, useForm } from "@inertiajs/react";
-import { Check, Minus, ShieldCheck, ShieldOff } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Check, Minus, ShieldCheck, ShieldOff } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -9,14 +9,14 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
-import * as team from "@/routes/team";
-import * as beheer from "@/routes/team/beheer";
+} from '@/components/ui/dialog';
+import * as team from '@/routes/team';
+import * as beheer from '@/routes/team/beheer';
 import {
     deactiveren,
     rollen as rollenRoute,
     uitnodigen,
-} from "@/routes/team/beheer/medewerkers";
+} from '@/routes/team/beheer/medewerkers';
 import {
     KaartRaster,
     Kerncijfer,
@@ -25,7 +25,7 @@ import {
     PaginaKop,
     TweeKolommen,
     Uitklap,
-} from "@/components/pagina";
+} from '@/components/pagina';
 import {
     Fouten,
     Label,
@@ -33,8 +33,8 @@ import {
     Veld,
     initialen,
     invoer,
-} from "../_onderdelen/basis";
-import { Aandacht, Keuzes } from "./_onderdelen/beheer";
+} from '../_onderdelen/basis';
+import { Aandacht, Keuzes } from './_onderdelen/beheer';
 
 type Medewerker = {
     id: number;
@@ -57,7 +57,7 @@ type Props = {
     tweestaps_verplicht: boolean;
 };
 
-const SUPER_ADMIN = "Super Admin";
+const SUPER_ADMIN = 'Super Admin';
 
 export default function Team({
     medewerkers,
@@ -82,7 +82,7 @@ export default function Team({
     const metTweestaps = medewerkers.filter((m) => m.tweestaps).length;
     const beheerders = medewerkers.filter((m) => m.is_super_admin).length;
 
-    const form = useForm({ name: "", email: "", rollen: [] as string[] });
+    const form = useForm({ name: '', email: '', rollen: [] as string[] });
     const verstuur = (e: React.FormEvent) => {
         e.preventDefault();
         form.post(uitnodigen.url(), {
@@ -107,8 +107,8 @@ export default function Team({
                                 className="bg-violet text-white hover:bg-violet/90"
                                 onClick={() =>
                                     document
-                                        .getElementById("uitnodigen")
-                                        ?.scrollIntoView({ behavior: "smooth" })
+                                        .getElementById('uitnodigen')
+                                        ?.scrollIntoView({ behavior: 'smooth' })
                                 }
                             >
                                 + Medewerker uitnodigen
@@ -117,7 +117,7 @@ export default function Team({
                     }
                 />
 
-                <Fouten negeer={["name", "email", "rollen"]} />
+                <Fouten negeer={['name', 'email', 'rollen']} />
 
                 <KaartRaster kolommen={4} className="grid-cols-2">
                     <Kerncijfer
@@ -126,7 +126,7 @@ export default function Team({
                         toelichting={
                             gedeactiveerd.length
                                 ? `${gedeactiveerd.length} gedeactiveerd`
-                                : "Allemaal actief"
+                                : 'Allemaal actief'
                         }
                     />
                     <Kerncijfer
@@ -145,8 +145,8 @@ export default function Team({
                                 }
                             >
                                 {tweestaps_verplicht
-                                    ? "Verplicht voor het team"
-                                    : "Nu niet verplicht (instelling)"}
+                                    ? 'Verplicht voor het team'
+                                    : 'Nu niet verplicht (instelling)'}
                             </Aandacht>
                         }
                     />
@@ -174,7 +174,7 @@ export default function Team({
                                         actief={filter === null}
                                         onClick={() => setFilter(null)}
                                     >
-                                        Alle{" "}
+                                        Alle{' '}
                                         <span className="opacity-70">
                                             {medewerkers.length}
                                         </span>
@@ -189,7 +189,7 @@ export default function Team({
                                                     setFilter(s.name)
                                                 }
                                             >
-                                                {s.name}{" "}
+                                                {s.name}{' '}
                                                 <span className="opacity-70">
                                                     {s.aantal}
                                                 </span>
@@ -217,7 +217,7 @@ export default function Team({
                                                 </span>
                                                 <div className="min-w-0 flex-1 text-sm">
                                                     <p className="font-semibold">
-                                                        {m.name}{" "}
+                                                        {m.name}{' '}
                                                         {m.is_ik && (
                                                             <span className="font-normal text-muted-foreground">
                                                                 (jij)
@@ -234,8 +234,8 @@ export default function Team({
                                                                 kleur={
                                                                     r ===
                                                                     SUPER_ADMIN
-                                                                        ? "rood"
-                                                                        : "violet"
+                                                                        ? 'rood'
+                                                                        : 'violet'
                                                                 }
                                                             >
                                                                 {r}
@@ -251,7 +251,7 @@ export default function Team({
                                                 </div>
                                                 <div className="flex w-full items-center justify-between gap-3 pl-13 md:w-auto md:pl-0">
                                                     <span
-                                                        className={`inline-flex items-center gap-1 text-xs font-semibold ${m.tweestaps ? "text-emerald-700" : "text-rood"}`}
+                                                        className={`inline-flex items-center gap-1 text-xs font-semibold ${m.tweestaps ? 'text-emerald-700' : 'text-rood'}`}
                                                     >
                                                         {m.tweestaps ? (
                                                             <ShieldCheck
@@ -264,10 +264,10 @@ export default function Team({
                                                                 aria-hidden
                                                             />
                                                         )}
-                                                        Tweestaps{" "}
+                                                        Tweestaps{' '}
                                                         {m.tweestaps
-                                                            ? "aan"
-                                                            : "uit"}
+                                                            ? 'aan'
+                                                            : 'uit'}
                                                     </span>
                                                     {!m.is_ik &&
                                                         (kan_super_admin ||
@@ -325,7 +325,7 @@ export default function Team({
                                             value={form.data.name}
                                             onChange={(e) =>
                                                 form.setData(
-                                                    "name",
+                                                    'name',
                                                     e.target.value,
                                                 )
                                             }
@@ -344,7 +344,7 @@ export default function Team({
                                             value={form.data.email}
                                             onChange={(e) =>
                                                 form.setData(
-                                                    "email",
+                                                    'email',
                                                     e.target.value,
                                                 )
                                             }
@@ -360,7 +360,7 @@ export default function Team({
                                             opties={keuzes}
                                             gekozen={form.data.rollen}
                                             onChange={(r) =>
-                                                form.setData("rollen", r)
+                                                form.setData('rollen', r)
                                             }
                                             uit={
                                                 kan_super_admin
@@ -369,8 +369,8 @@ export default function Team({
                                             }
                                             uitleg={{
                                                 [SUPER_ADMIN]: kan_super_admin
-                                                    ? "Mag alles, ook rechten en instellingen"
-                                                    : "Alleen een Super Admin geeft deze rol",
+                                                    ? 'Mag alles, ook rechten en instellingen'
+                                                    : 'Alleen een Super Admin geeft deze rol',
                                             }}
                                         />
                                         {form.errors.rollen && (
@@ -385,8 +385,8 @@ export default function Team({
                                         disabled={form.processing}
                                     >
                                         {form.processing
-                                            ? "Bezig..."
-                                            : "Uitnodiging sturen"}
+                                            ? 'Bezig...'
+                                            : 'Uitnodiging sturen'}
                                     </Button>
                                 </form>
                             </Paneel>
@@ -461,7 +461,7 @@ function FilterKnop({
             type="button"
             aria-pressed={actief}
             onClick={onClick}
-            className={`rounded-full border px-3 py-1 text-sm font-semibold ${actief ? "border-violet bg-violet text-white" : "bg-background hover:border-violet"}`}
+            className={`rounded-full border px-3 py-1 text-sm font-semibold ${actief ? 'border-violet bg-violet text-white' : 'bg-background hover:border-violet'}`}
         >
             {children}
         </button>
@@ -515,7 +515,7 @@ function Bewerken({
                             naam={`r-${medewerker.id}`}
                             opties={keuzes}
                             gekozen={form.data.rollen}
-                            onChange={(r) => form.setData("rollen", r)}
+                            onChange={(r) => form.setData('rollen', r)}
                             uit={kanSuperAdmin ? [] : [SUPER_ADMIN]}
                         />
                     </fieldset>
@@ -592,7 +592,7 @@ function RechtenMatrix({
                 {sjablonen.map((s) => (
                     <details key={s.name} className="rounded-xl border p-3">
                         <summary className="cursor-pointer text-sm font-semibold">
-                            {s.name}{" "}
+                            {s.name}{' '}
                             <span className="font-normal text-muted-foreground">
                                 ({s.rechten.length} rechten)
                             </span>
@@ -603,7 +603,7 @@ function RechtenMatrix({
                                     <Check
                                         className="size-4 text-violet"
                                         aria-hidden
-                                    />{" "}
+                                    />{' '}
                                     {label(r)}
                                 </li>
                             ))}
@@ -664,5 +664,5 @@ function RechtenMatrix({
 }
 
 Team.layout = {
-    breadcrumbs: [{ title: "Team en rechten", href: beheer.medewerkers.url() }],
+    breadcrumbs: [{ title: 'Team en rechten', href: beheer.medewerkers.url() }],
 };

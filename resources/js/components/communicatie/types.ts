@@ -77,6 +77,13 @@ export type VraagKort = {
 export type Vraag = VraagKort & {
     assigned_to: number | null;
     collaboration: { id: number; number: string; title: string } | null;
-    replies: { id: number; body: string; internal: boolean; author: string; mine_side: boolean; at: string }[];
+    replies: {
+        id: number;
+        body: string;
+        internal: boolean;
+        author: string;
+        mine_side: boolean;
+        at: string;
+    }[];
     respond_before?: string;
 };

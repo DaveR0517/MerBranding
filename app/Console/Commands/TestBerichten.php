@@ -44,7 +44,10 @@ class TestBerichten extends Command
         if ($metPush) {
             $this->line("Apparaten met pushmeldingen: {$apparaten}");
             if ($apparaten === 0) {
-                $this->warn('Push wordt overgeslagen: zet eerst in de webapp de meldingen aan (Instellingen, Meldingen) op de telefoon van deze gebruiker.');
+                $this->warn('Push wordt overgeslagen: deze gebruiker heeft nog geen apparaat aangemeld. Creator: Profiel, Account, "Meldingen aanzetten" (op de iPhone eerst de app op het beginscherm zetten en vanaf daar openen). Team en ondernemer: Instellingen, Profiel.');
+                if (! $metMail) {
+                    return self::FAILURE;
+                }
                 $metPush = false;
             }
         }

@@ -17,8 +17,8 @@ Status (besluit Dave, 24 nov): fase 1, de kaart voor team en eigenaren, staat li
 - Creator opent de kaart in de webapp en ziet open klussen in de buurt: zaak, wat er te doen is, beloning, afstand.
 - Plek van de creator: alleen op het moment dat de kaart open is, na toestemming van de telefoon. Niet opgeslagen als spoor.
 - Eerlijk over "altijd de locatie zichtbaar": een webapp kan de locatie niet op de achtergrond volgen (iPhone en Android staan dat niet toe), en voor de AVG is permanent volgen zwaar te verantwoorden. Alternatief dat hetzelfde doel haalt:
-  - knop **"Ik ben beschikbaar"**: de creator deelt een paar uur lang de plek, zichtbaar voor het team en voor het matchen van snelle klussen; daarna vervalt het vanzelf;
-  - anders telt de woonplaats met de reisafstand uit het profiel (`radius_km` bestaat al).
+    - knop **"Ik ben beschikbaar"**: de creator deelt een paar uur lang de plek, zichtbaar voor het team en voor het matchen van snelle klussen; daarna vervalt het vanzelf;
+    - anders telt de woonplaats met de reisafstand uit het profiel (`radius_km` bestaat al).
 - Pushmelding "Snelle klus bij jou in de buurt" naar creators binnen de straal (webapp-meldingen bestaan al).
 
 ## Fase 3: snelle klus (spoedopdracht)

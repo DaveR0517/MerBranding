@@ -16,7 +16,7 @@ export type Gebruiker = {
     id: number;
     name: string;
     email: string;
-    role: "eigenaar" | "lid";
+    role: 'eigenaar' | 'lid';
     two_factor: boolean;
     invited_until: string | null;
 };
@@ -25,12 +25,12 @@ export type Boeking = {
     id: number;
     date: string;
     kind:
-        | "toekennen"
-        | "reserveren"
-        | "verbruiken"
-        | "vrijgeven"
-        | "correctie"
-        | string;
+        | 'toekennen'
+        | 'reserveren'
+        | 'verbruiken'
+        | 'vrijgeven'
+        | 'correctie'
+        | (string & {});
     points: number;
     reason: string;
     collaboration: string | null;
@@ -58,15 +58,15 @@ export type Verzoek = { id: number; title: string; created_at: string };
 /** Een route uit Wayfinder: url en methode. */
 export type Actie = {
     url: string;
-    method: "get" | "post" | "put" | "patch" | "delete";
+    method: 'get' | 'post' | 'put' | 'patch' | 'delete';
 };
 
 export const DAGEN = [
-    "maandag",
-    "dinsdag",
-    "woensdag",
-    "donderdag",
-    "vrijdag",
-    "zaterdag",
-    "zondag",
+    'maandag',
+    'dinsdag',
+    'woensdag',
+    'donderdag',
+    'vrijdag',
+    'zaterdag',
+    'zondag',
 ];

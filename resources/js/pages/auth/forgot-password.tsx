@@ -65,5 +65,6 @@ export default function ForgotPassword({ status }: { status?: string }) {
 
 ForgotPassword.layout = {
     title: 'Wachtwoord vergeten',
-    description: 'Vul je e-mailadres in, dan sturen we je een link om een nieuw wachtwoord in te stellen',
+    description:
+        'Vul je e-mailadres in, dan sturen we je een link om een nieuw wachtwoord in te stellen',
 };

@@ -1,15 +1,23 @@
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 /** Bouwstenen voor de beheerschermen (team, instellingen, pakketten, berichtsjablonen). */
 
 /** Toelichting bij een Kerncijfer die rood wordt als er iets aandacht vraagt. */
-export function Aandacht({ aan, children }: { aan: boolean; children: ReactNode }) {
-    return <span className={cn(aan && "font-semibold text-rood")}>{children}</span>;
+export function Aandacht({
+    aan,
+    children,
+}: {
+    aan: boolean;
+    children: ReactNode;
+}) {
+    return (
+        <span className={cn(aan && 'font-semibold text-rood')}>{children}</span>
+    );
 }
 
 /** Label VOORSTEL: deze waarde is nog niet besloten (CLAUDE.md 13). */
-export function Voorstel({ children = "Voorstel" }: { children?: ReactNode }) {
+export function Voorstel({ children = 'Voorstel' }: { children?: ReactNode }) {
     return (
         <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-amber-800">
             {children}
@@ -36,7 +44,7 @@ export function Keuzes({
     return (
         <div className="grid gap-2 sm:grid-cols-2">
             {opties.map((o) => {
-                const id = `${naam}-${o.replace(/\s+/g, "-").toLowerCase()}`;
+                const id = `${naam}-${o.replace(/\s+/g, '-').toLowerCase()}`;
                 const dicht = uit.includes(o);
 
                 return (
@@ -44,11 +52,11 @@ export function Keuzes({
                         key={o}
                         htmlFor={id}
                         className={cn(
-                            "flex min-h-11 items-start gap-2 rounded-xl border p-2.5 text-sm",
-                            gekozen.includes(o) && "border-violet bg-violet/5",
+                            'flex min-h-11 items-start gap-2 rounded-xl border p-2.5 text-sm',
+                            gekozen.includes(o) && 'border-violet bg-violet/5',
                             dicht
-                                ? "cursor-not-allowed opacity-60"
-                                : "cursor-pointer hover:border-violet",
+                                ? 'cursor-not-allowed opacity-60'
+                                : 'cursor-pointer hover:border-violet',
                         )}
                     >
                         <input
@@ -84,5 +92,5 @@ export function Keuzes({
 export function naarEuro(centen: number): string {
     return centen % 100 === 0
         ? String(centen / 100)
-        : (centen / 100).toFixed(2).replace(".", ",");
+        : (centen / 100).toFixed(2).replace('.', ',');
 }

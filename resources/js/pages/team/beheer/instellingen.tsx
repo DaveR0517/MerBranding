@@ -1,20 +1,20 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import { RotateCcw } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { datumTijd } from "@/lib/datum";
-import * as team from "@/routes/team";
-import * as beheer from "@/routes/team/beheer";
-import { opslaan } from "@/routes/team/beheer/instellingen";
-import { Pagina, PaginaKop, Tabs } from "@/components/pagina";
-import { Paneel, invoer, useTab } from "../_onderdelen/basis";
-import { Voorstel, naarEuro } from "./_onderdelen/beheer";
+import { Head, Link, useForm } from '@inertiajs/react';
+import { RotateCcw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { datumTijd } from '@/lib/datum';
+import * as team from '@/routes/team';
+import * as beheer from '@/routes/team/beheer';
+import { opslaan } from '@/routes/team/beheer/instellingen';
+import { Pagina, PaginaKop, Tabs } from '@/components/pagina';
+import { Paneel, invoer, useTab } from '../_onderdelen/basis';
+import { Voorstel, naarEuro } from './_onderdelen/beheer';
 
 type Waarde = number | string | boolean;
 type Instelling = {
     key: string;
     groep: string;
     label: string;
-    type: "getal" | "bedrag" | "tijd" | "aan_uit";
+    type: 'getal' | 'bedrag' | 'tijd' | 'aan_uit';
     eenheid: string | null;
     uitleg: string;
     voorstel: boolean;
@@ -27,21 +27,21 @@ type Instelling = {
 
 /** Waarde uit de config naar wat in het invoerveld staat. */
 function naarInvoer(i: Instelling, w: Waarde): string | boolean {
-    if (i.type === "aan_uit") {
+    if (i.type === 'aan_uit') {
         return Boolean(w);
     }
 
-    return i.type === "bedrag" ? naarEuro(Number(w)) : String(w);
+    return i.type === 'bedrag' ? naarEuro(Number(w)) : String(w);
 }
 
 function leesbaar(i: Instelling, w: Waarde): string {
-    if (i.type === "aan_uit") {
-        return w ? "aan" : "uit";
+    if (i.type === 'aan_uit') {
+        return w ? 'aan' : 'uit';
     }
 
-    return i.type === "bedrag"
+    return i.type === 'bedrag'
         ? `€ ${naarEuro(Number(w))}`
-        : `${w}${i.eenheid && i.eenheid !== "tijd" ? ` ${i.eenheid}` : ""}`;
+        : `${w}${i.eenheid && i.eenheid !== 'tijd' ? ` ${i.eenheid}` : ''}`;
 }
 
 export default function Instellingen({
@@ -60,16 +60,16 @@ export default function Instellingen({
         ) as Record<string, boolean>,
     });
     const groepen = [...new Set(instellingen.map((i) => i.groep))];
-    const [groep, setGroep] = useTab("instellingen", groepen[0] ?? "", groepen);
+    const [groep, setGroep] = useTab('instellingen', groepen[0] ?? '', groepen);
     const errors = form.errors as Record<string, string>;
     const aantalVoorstel = Object.values(form.data.voorstel).filter(
         Boolean,
     ).length;
 
     const zetWaarde = (key: string, w: string | boolean) =>
-        form.setData("waarden", { ...form.data.waarden, [key]: w });
+        form.setData('waarden', { ...form.data.waarden, [key]: w });
     const zetVoorstel = (key: string, v: boolean) =>
-        form.setData("voorstel", { ...form.data.voorstel, [key]: v });
+        form.setData('voorstel', { ...form.data.voorstel, [key]: v });
 
     const verstuur = (e: React.FormEvent) => {
         e.preventDefault();
@@ -99,7 +99,7 @@ export default function Instellingen({
                     <strong>
                         {aantalVoorstel} van de {instellingen.length} waarden
                         zijn nog een voorstel.
-                    </strong>{" "}
+                    </strong>{' '}
                     Ze werken al, maar zijn niet besloten. Haal het vinkje weg
                     zodra een waarde vaststaat.
                 </p>
@@ -131,8 +131,8 @@ export default function Instellingen({
                                 key={g}
                                 titel={g}
                                 sub={
-                                    g === "Niveaus creators"
-                                        ? "Alleen Platinum en Elite krijgen geld (besloten 18-11-2026). De andere niveaus krijgen een gratis bezoek."
+                                    g === 'Niveaus creators'
+                                        ? 'Alleen Platinum en Elite krijgen geld (besloten 18-11-2026). De andere niveaus krijgen een gratis bezoek.'
                                         : undefined
                                 }
                             >
@@ -140,7 +140,7 @@ export default function Instellingen({
                                     {instellingen
                                         .filter((i) => i.groep === g)
                                         .map((i) => {
-                                            const id = `i-${i.key.replaceAll(".", "-")}`;
+                                            const id = `i-${i.key.replaceAll('.', '-')}`;
                                             const dicht =
                                                 i.alleen_super_admin &&
                                                 !is_super_admin;
@@ -170,19 +170,19 @@ export default function Instellingen({
                                                             {i.uitleg}
                                                         </p>
                                                         <p className="mt-1 text-xs text-muted-foreground">
-                                                            Standaard{" "}
+                                                            Standaard{' '}
                                                             {leesbaar(
                                                                 i,
                                                                 i.standaard,
                                                             )}
                                                             {i.gewijzigd?.op &&
-                                                                ` · gewijzigd ${datumTijd(i.gewijzigd.op)}${i.gewijzigd.door ? ` door ${i.gewijzigd.door}` : ""}`}
+                                                                ` · gewijzigd ${datumTijd(i.gewijzigd.op)}${i.gewijzigd.door ? ` door ${i.gewijzigd.door}` : ''}`}
                                                         </p>
                                                     </div>
                                                     <div className="space-y-2">
                                                         <div className="flex items-center gap-2">
                                                             {i.type ===
-                                                            "aan_uit" ? (
+                                                            'aan_uit' ? (
                                                                 <label className="flex min-h-10 items-center gap-2 text-sm font-semibold">
                                                                     <input
                                                                         id={id}
@@ -206,13 +206,13 @@ export default function Instellingen({
                                                                         }
                                                                     />
                                                                     {w
-                                                                        ? "Aan"
-                                                                        : "Uit"}
+                                                                        ? 'Aan'
+                                                                        : 'Uit'}
                                                                 </label>
                                                             ) : (
                                                                 <>
                                                                     {i.type ===
-                                                                        "bedrag" && (
+                                                                        'bedrag' && (
                                                                         <span className="text-sm text-muted-foreground">
                                                                             €
                                                                         </span>
@@ -221,17 +221,17 @@ export default function Instellingen({
                                                                         id={id}
                                                                         type={
                                                                             i.type ===
-                                                                            "tijd"
-                                                                                ? "time"
-                                                                                : "text"
+                                                                            'tijd'
+                                                                                ? 'time'
+                                                                                : 'text'
                                                                         }
                                                                         inputMode={
                                                                             i.type ===
-                                                                            "getal"
-                                                                                ? "numeric"
+                                                                            'getal'
+                                                                                ? 'numeric'
                                                                                 : i.type ===
-                                                                                    "bedrag"
-                                                                                  ? "decimal"
+                                                                                    'bedrag'
+                                                                                  ? 'decimal'
                                                                                   : undefined
                                                                         }
                                                                         required
@@ -255,8 +255,8 @@ export default function Instellingen({
                                                                     />
                                                                     {i.eenheid &&
                                                                         ![
-                                                                            "tijd",
-                                                                            "euro",
+                                                                            'tijd',
+                                                                            'euro',
                                                                         ].includes(
                                                                             i.eenheid,
                                                                         ) && (
@@ -287,7 +287,7 @@ export default function Instellingen({
                                                                         <RotateCcw
                                                                             className="size-3.5"
                                                                             aria-hidden
-                                                                        />{" "}
+                                                                        />{' '}
                                                                         Standaard
                                                                     </button>
                                                                 )}
@@ -352,8 +352,8 @@ export default function Instellingen({
                     <div className="sticky bottom-20 z-10 flex flex-wrap items-center justify-end gap-3 rounded-xl border bg-card/95 p-3 shadow-sm backdrop-blur md:bottom-4">
                         <p className="mr-auto text-xs text-muted-foreground">
                             {form.isDirty
-                                ? "Niet opgeslagen wijzigingen."
-                                : "Alles is opgeslagen."}
+                                ? 'Niet opgeslagen wijzigingen.'
+                                : 'Alles is opgeslagen.'}
                         </p>
                         <Button
                             type="submit"
@@ -361,8 +361,8 @@ export default function Instellingen({
                             disabled={form.processing || !form.isDirty}
                         >
                             {form.processing
-                                ? "Bezig..."
-                                : "Wijzigingen opslaan"}
+                                ? 'Bezig...'
+                                : 'Wijzigingen opslaan'}
                         </Button>
                     </div>
                 </form>
@@ -372,5 +372,5 @@ export default function Instellingen({
 }
 
 Instellingen.layout = {
-    breadcrumbs: [{ title: "Instellingen", href: beheer.instellingen.url() }],
+    breadcrumbs: [{ title: 'Instellingen', href: beheer.instellingen.url() }],
 };

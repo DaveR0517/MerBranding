@@ -1,16 +1,28 @@
-import { Head, router, useForm } from "@inertiajs/react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { euro } from "@/lib/datum";
-import * as beheer from "@/routes/team/beheer";
+import { Head, router, useForm } from '@inertiajs/react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { euro } from '@/lib/datum';
+import * as beheer from '@/routes/team/beheer';
 import {
     intrekken,
     toevoegen,
     versie as versieRoute,
-} from "@/routes/team/beheer/pakketten";
-import { Kerncijfer, KaartRaster, Pagina, PaginaKop } from "@/components/pagina";
-import { Fouten, Label, Paneel, Veld, invoer, morgen } from "../_onderdelen/basis";
-import { Voorstel, naarEuro } from "./_onderdelen/beheer";
+} from '@/routes/team/beheer/pakketten';
+import {
+    Kerncijfer,
+    KaartRaster,
+    Pagina,
+    PaginaKop,
+} from '@/components/pagina';
+import {
+    Fouten,
+    Label,
+    Paneel,
+    Veld,
+    invoer,
+    morgen,
+} from '../_onderdelen/basis';
+import { Voorstel, naarEuro } from './_onderdelen/beheer';
 
 type Versie = {
     id: number;
@@ -19,7 +31,7 @@ type Versie = {
     points_per_month: number;
     valid_from: string;
     is_proposal: boolean;
-    status: "geldt" | "gepland" | "vervangen";
+    status: 'geldt' | 'gepland' | 'vervangen';
     klanten: number;
 };
 type Pakket = {
@@ -31,16 +43,16 @@ type Pakket = {
 };
 
 const dag = (iso: string) =>
-    new Date(`${iso}T12:00:00`).toLocaleDateString("nl-NL", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
+    new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
     });
 
 /** Eerste dag van de maand, over n maanden, als JJJJ-MM-DD. */
 function eersteVan(vandaag: string, n: number): string {
-    const [j, m] = vandaag.split("-").map(Number);
+    const [j, m] = vandaag.split('-').map(Number);
     const d = new Date(Date.UTC(j, m - 1 + n, 1));
 
     return d.toISOString().slice(0, 10);
@@ -57,7 +69,7 @@ export default function Pakketten({
     const klanten = pakketten.reduce((s, p) => s + p.klanten, 0);
     const gepland = pakketten
         .flatMap((p) => p.versies)
-        .filter((v) => v.status === "gepland").length;
+        .filter((v) => v.status === 'gepland').length;
 
     return (
         <>
@@ -84,29 +96,29 @@ export default function Pakketten({
                 </p>
 
                 <Fouten
-                    negeer={["name", "price", "points_per_month", "valid_from"]}
+                    negeer={['name', 'price', 'points_per_month', 'valid_from']}
                 />
 
                 <KaartRaster kolommen={3} className="grid-cols-2">
                     <Kerncijfer
                         label="Pakketten"
                         waarde={pakketten.length}
-                        toelichting={`${pakketten.filter((p) => p.versies.some((v) => v.status === "geldt" && v.is_proposal)).length} met een voorstelprijs`}
+                        toelichting={`${pakketten.filter((p) => p.versies.some((v) => v.status === 'geldt' && v.is_proposal)).length} met een voorstelprijs`}
                     />
                     <Kerncijfer
                         label="Klanten op een pakket"
                         waarde={klanten}
                         toelichting={pakketten
                             .map((p) => `${p.name} ${p.klanten}`)
-                            .join(", ")}
+                            .join(', ')}
                     />
                     <Kerncijfer
                         label="Geplande wijzigingen"
                         waarde={gepland}
                         toelichting={
                             gepland
-                                ? "Gaan vanzelf in op de ingangsdatum"
-                                : "Nog niets ingepland"
+                                ? 'Gaan vanzelf in op de ingangsdatum'
+                                : 'Nog niets ingepland'
                         }
                     />
                 </KaartRaster>
@@ -143,12 +155,12 @@ function PakketKaart({ pakket, vandaag }: { pakket: Pakket; vandaag: string }) {
             sub={
                 huidig
                     ? `Abonnement · ${euro(huidig.price_cents)} per maand, excl. btw · ${huidig.points_per_month} punten per maand`
-                    : "Nog geen geldende versie"
+                    : 'Nog geen geldende versie'
             }
             acties={
                 <Label kleur="grijs">
                     {pakket.klanten === 1
-                        ? "1 klant"
+                        ? '1 klant'
                         : `${pakket.klanten} klanten`}
                 </Label>
             }
@@ -176,22 +188,22 @@ function PakketKaart({ pakket, vandaag }: { pakket: Pakket; vandaag: string }) {
                         </span>
                         <span className="ml-auto flex items-center gap-2">
                             {v.is_proposal && <Voorstel />}
-                            {v.status === "geldt" && (
+                            {v.status === 'geldt' && (
                                 <Label kleur="groen">Geldt nu</Label>
                             )}
-                            {v.status === "gepland" && (
+                            {v.status === 'gepland' && (
                                 <Label kleur="violet">Gepland</Label>
                             )}
-                            {v.status === "vervangen" && (
+                            {v.status === 'vervangen' && (
                                 <Label kleur="grijs">Vervangen</Label>
                             )}
                             {v.klanten > 0 && (
                                 <span className="text-xs text-muted-foreground">
                                     {v.klanten} klant
-                                    {v.klanten === 1 ? "" : "en"}
+                                    {v.klanten === 1 ? '' : 'en'}
                                 </span>
                             )}
-                            {v.status === "gepland" && v.klanten === 0 && (
+                            {v.status === 'gepland' && v.klanten === 0 && (
                                 <button
                                     type="button"
                                     className="text-xs font-semibold text-rood underline"
@@ -241,8 +253,8 @@ function Wijziging({
     sluit: () => void;
 }) {
     const form = useForm({
-        price: huidig ? naarEuro(huidig.price_cents) : "",
-        points_per_month: huidig ? String(huidig.points_per_month) : "",
+        price: huidig ? naarEuro(huidig.price_cents) : '',
+        points_per_month: huidig ? String(huidig.points_per_month) : '',
         valid_from: eersteVan(vandaag, 1),
         is_proposal: true,
     });
@@ -253,7 +265,7 @@ function Wijziging({
         e.preventDefault();
         form.transform((d) => ({
             ...d,
-            price: String(d.price).replace(",", "."),
+            price: String(d.price).replace(',', '.'),
         }));
         form.post(versieRoute.url(pakket.id), {
             preserveScroll: true,
@@ -279,7 +291,7 @@ function Wijziging({
                         inputMode="decimal"
                         required
                         value={form.data.price}
-                        onChange={(e) => form.setData("price", e.target.value)}
+                        onChange={(e) => form.setData('price', e.target.value)}
                         className={invoer}
                     />
                 </Veld>
@@ -294,7 +306,7 @@ function Wijziging({
                         required
                         value={form.data.points_per_month}
                         onChange={(e) =>
-                            form.setData("points_per_month", e.target.value)
+                            form.setData('points_per_month', e.target.value)
                         }
                         className={invoer}
                     />
@@ -308,8 +320,8 @@ function Wijziging({
                             key={o}
                             type="button"
                             aria-pressed={form.data.valid_from === o}
-                            onClick={() => form.setData("valid_from", o)}
-                            className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${form.data.valid_from === o ? "border-violet bg-violet text-white" : "bg-background"}`}
+                            onClick={() => form.setData('valid_from', o)}
+                            className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${form.data.valid_from === o ? 'border-violet bg-violet text-white' : 'bg-background'}`}
                         >
                             {dag(o)}
                         </button>
@@ -323,7 +335,7 @@ function Wijziging({
                         min={morgen()}
                         value={form.data.valid_from}
                         onChange={(e) =>
-                            form.setData("valid_from", e.target.value)
+                            form.setData('valid_from', e.target.value)
                         }
                         className={`${invoer} w-auto`}
                     />
@@ -338,17 +350,17 @@ function Wijziging({
                 {pakket.klanten > 0 ? (
                     <>
                         <strong>
-                            {pakket.klanten}{" "}
+                            {pakket.klanten}{' '}
                             {pakket.klanten === 1
-                                ? "klant heeft"
-                                : "klanten hebben"}
-                        </strong>{" "}
+                                ? 'klant heeft'
+                                : 'klanten hebben'}
+                        </strong>{' '}
                         nu {pakket.name}. Zij houden hun huidige versie; de
                         nieuwe prijs geldt voor nieuwe abonnementen en perioden
                         vanaf de ingangsdatum.
                     </>
                 ) : (
-                    "Nog geen klanten op dit pakket."
+                    'Nog geen klanten op dit pakket.'
                 )}
             </p>
             <label className="flex items-center gap-2 text-sm">
@@ -357,7 +369,7 @@ function Wijziging({
                     className="size-4 accent-violet"
                     checked={form.data.is_proposal}
                     onChange={(e) =>
-                        form.setData("is_proposal", e.target.checked)
+                        form.setData('is_proposal', e.target.checked)
                     }
                 />
                 Nog een voorstel
@@ -386,9 +398,9 @@ function NieuwPakket({
     sluit: () => void;
 }) {
     const form = useForm({
-        name: "",
-        price: "",
-        points_per_month: "",
+        name: '',
+        price: '',
+        points_per_month: '',
         valid_from: vandaag,
         is_proposal: true,
     });
@@ -397,7 +409,7 @@ function NieuwPakket({
         e.preventDefault();
         form.transform((d) => ({
             ...d,
-            price: String(d.price).replace(",", "."),
+            price: String(d.price).replace(',', '.'),
         }));
         form.post(toevoegen.url(), { preserveScroll: true, onSuccess: sluit });
     };
@@ -417,7 +429,7 @@ function NieuwPakket({
                         id="p-naam"
                         required
                         value={form.data.name}
-                        onChange={(e) => form.setData("name", e.target.value)}
+                        onChange={(e) => form.setData('name', e.target.value)}
                         className={invoer}
                     />
                 </Veld>
@@ -431,7 +443,7 @@ function NieuwPakket({
                         inputMode="decimal"
                         required
                         value={form.data.price}
-                        onChange={(e) => form.setData("price", e.target.value)}
+                        onChange={(e) => form.setData('price', e.target.value)}
                         className={invoer}
                     />
                 </Veld>
@@ -446,7 +458,7 @@ function NieuwPakket({
                         required
                         value={form.data.points_per_month}
                         onChange={(e) =>
-                            form.setData("points_per_month", e.target.value)
+                            form.setData('points_per_month', e.target.value)
                         }
                         className={invoer}
                     />
@@ -463,7 +475,7 @@ function NieuwPakket({
                         required
                         value={form.data.valid_from}
                         onChange={(e) =>
-                            form.setData("valid_from", e.target.value)
+                            form.setData('valid_from', e.target.value)
                         }
                         className={invoer}
                     />
@@ -474,7 +486,7 @@ function NieuwPakket({
                         className="size-4 accent-violet"
                         checked={form.data.is_proposal}
                         onChange={(e) =>
-                            form.setData("is_proposal", e.target.checked)
+                            form.setData('is_proposal', e.target.checked)
                         }
                     />
                     Nog een voorstel
@@ -498,6 +510,6 @@ function NieuwPakket({
 
 Pakketten.layout = {
     breadcrumbs: [
-        { title: "Pakketten en prijzen", href: beheer.pakketten.url() },
+        { title: 'Pakketten en prijzen', href: beheer.pakketten.url() },
     ],
 };

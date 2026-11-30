@@ -1,30 +1,30 @@
-import { Head, router, useForm } from "@inertiajs/react";
-import { Search } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { datumTijd, euro } from "@/lib/datum";
-import { cursusdagen } from "@/routes/team/academy";
-import { afsluiten, inschrijven } from "@/routes/team/academy/cursusdag";
-import { beoordelen } from "@/routes/team/academy/examen";
+import { Head, router, useForm } from '@inertiajs/react';
+import { Search } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { datumTijd, euro } from '@/lib/datum';
+import { cursusdagen } from '@/routes/team/academy';
+import { afsluiten, inschrijven } from '@/routes/team/academy/cursusdag';
+import { beoordelen } from '@/routes/team/academy/examen';
 import {
     afmelden,
     betaald,
     inchecken,
-} from "@/routes/team/academy/inschrijving";
+} from '@/routes/team/academy/inschrijving';
 import {
     Ingediend,
     Uitslag,
     dagDatum,
     gemiddeld,
-} from "../../academy/_onderdelen/onderdelen";
+} from '../../academy/_onderdelen/onderdelen';
 import type {
     Certificaat,
     Criterium,
     Dag,
     Examen,
     InschrijvingStatus,
-} from "../../academy/_onderdelen/types";
-import { Leeg, Pagina, PaginaKop } from "@/components/pagina";
+} from '../../academy/_onderdelen/types';
+import { Leeg, Pagina, PaginaKop } from '@/components/pagina';
 import {
     Fouten,
     InloggenAls,
@@ -32,9 +32,9 @@ import {
     Paneel,
     initialen,
     invoer,
-} from "../_onderdelen/basis";
-import { Beoordelen, DagStatus, Tabs } from "./_onderdelen/academy";
-import { DagFormulier } from "./_onderdelen/dag-formulier";
+} from '../_onderdelen/basis';
+import { Beoordelen, DagStatus, Tabs } from './_onderdelen/academy';
+import { DagFormulier } from './_onderdelen/dag-formulier';
 
 type Deelnemer = {
     id: number;
@@ -68,25 +68,25 @@ type Props = {
 
 const statusKleur: Record<
     InschrijvingStatus,
-    "violet" | "groen" | "grijs" | "rood" | "amber"
+    'violet' | 'groen' | 'grijs' | 'rood' | 'amber'
 > = {
-    ingeschreven: "violet",
-    wachtlijst: "amber",
-    aanwezig: "groen",
-    geslaagd: "groen",
-    afwezig: "rood",
-    afgemeld: "grijs",
+    ingeschreven: 'violet',
+    wachtlijst: 'amber',
+    aanwezig: 'groen',
+    geslaagd: 'groen',
+    afwezig: 'rood',
+    afgemeld: 'grijs',
 };
 
-const examenNaam: Record<Examen["status"], string> = {
-    open: "Nog niet ingeleverd",
-    ingeleverd: "Te beoordelen",
-    voldoende: "Voldoende",
-    verbeteren: "Herkansing",
-    onvoldoende: "Onvoldoende",
+const examenNaam: Record<Examen['status'], string> = {
+    open: 'Nog niet ingeleverd',
+    ingeleverd: 'Te beoordelen',
+    voldoende: 'Voldoende',
+    verbeteren: 'Herkansing',
+    onvoldoende: 'Onvoldoende',
 };
 
-const handle = (h: string | null) => (h ? `@${h.replace(/^@/, "")}` : null);
+const handle = (h: string | null) => (h ? `@${h.replace(/^@/, '')}` : null);
 
 function Betaald({ d }: { d: Deelnemer }) {
     return (
@@ -104,7 +104,7 @@ function Betaald({ d }: { d: Deelnemer }) {
                 }
                 aria-label={`${d.name} betaald`}
             />
-            {d.paid ? "Betaald" : "Nog te betalen"}
+            {d.paid ? 'Betaald' : 'Nog te betalen'}
         </label>
     );
 }
@@ -112,9 +112,9 @@ function Betaald({ d }: { d: Deelnemer }) {
 function Acties({ d, dag }: { d: Deelnemer; dag: Dag }) {
     const kanInchecken =
         dag.is_today &&
-        dag.status === "open" &&
+        dag.status === 'open' &&
         !d.checked_in_at &&
-        d.status === "ingeschreven";
+        d.status === 'ingeschreven';
 
     return (
         <div className="flex flex-wrap gap-1.5">
@@ -125,7 +125,7 @@ function Acties({ d, dag }: { d: Deelnemer; dag: Dag }) {
                     onClick={() => {
                         const reden = prompt(
                             `${d.name} handmatig inchecken. Reden (optioneel):`,
-                            "handmatig",
+                            'handmatig',
                         );
                         if (reden !== null) {
                             router.post(
@@ -139,7 +139,7 @@ function Acties({ d, dag }: { d: Deelnemer; dag: Dag }) {
                     Inchecken
                 </Button>
             )}
-            {dag.status === "open" && d.status === "ingeschreven" && (
+            {dag.status === 'open' && d.status === 'ingeschreven' && (
                 <Button
                     size="sm"
                     variant="outline"
@@ -167,9 +167,9 @@ function Toevoegen({
     students,
 }: {
     dag: Dag;
-    students: Props["students"];
+    students: Props['students'];
 }) {
-    const form = useForm({ user_id: "" });
+    const form = useForm({ user_id: '' });
 
     if (students.length === 0) {
         return (
@@ -202,7 +202,7 @@ function Toevoegen({
                     id="student"
                     required
                     value={form.data.user_id}
-                    onChange={(e) => form.setData("user_id", e.target.value)}
+                    onChange={(e) => form.setData('user_id', e.target.value)}
                     className={invoer}
                 >
                     <option value="">Kies een student</option>
@@ -218,7 +218,7 @@ function Toevoegen({
                 disabled={form.processing}
                 className="bg-violet hover:bg-violet/90"
             >
-                {dag.free > 0 ? "Inschrijven" : "Op de wachtlijst"}
+                {dag.free > 0 ? 'Inschrijven' : 'Op de wachtlijst'}
             </Button>
         </form>
     );
@@ -233,10 +233,10 @@ export default function Cursusdag({
     pass_average,
     students,
 }: Props) {
-    const [zoek, setZoek] = useState("");
+    const [zoek, setZoek] = useState('');
     const aanwezig = participants.filter((p) => p.checked_in_at).length;
     const gevonden = participants.filter((p) =>
-        `${p.name} ${p.handle ?? ""} ${p.email}`
+        `${p.name} ${p.handle ?? ''} ${p.email}`
             .toLowerCase()
             .includes(zoek.toLowerCase()),
     );
@@ -252,22 +252,22 @@ export default function Cursusdag({
                     omschrijving={
                         <span className="flex flex-wrap items-center gap-2">
                             <DagStatus dag={day} />
-                            {day.title}, {day.location_name}, {day.starts_at} -{" "}
+                            {day.title}, {day.location_name}, {day.starts_at} -{' '}
                             {day.ends_at}
                             {day.teacher_name
                                 ? `, docent ${day.teacher_name}`
-                                : ""}
+                                : ''}
                         </span>
                     }
                     acties={
-                        day.status === "open" && (
+                        day.status === 'open' && (
                             <Button
                                 variant="outline"
                                 onClick={() =>
                                     confirm(
                                         day.exam_required
-                                            ? "Dag afsluiten? Wie niet incheckte krijgt Niet verschenen. Daarna staat het praktijkexamen open."
-                                            : "Dag afsluiten? Wie niet incheckte krijgt Niet verschenen. Wie aanwezig was, krijgt direct het certificaat.",
+                                            ? 'Dag afsluiten? Wie niet incheckte krijgt Niet verschenen. Daarna staat het praktijkexamen open.'
+                                            : 'Dag afsluiten? Wie niet incheckte krijgt Niet verschenen. Wie aanwezig was, krijgt direct het certificaat.',
                                     ) &&
                                     router.post(
                                         afsluiten.url(day.id),
@@ -286,10 +286,10 @@ export default function Cursusdag({
 
                 <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {[
-                        ["Bezetting", `${day.taken}/${day.max_participants}`],
-                        ["Wachtlijst", String(waitlist.length)],
-                        ["Aanwezig", `${aanwezig} van ${participants.length}`],
-                        ["Gecertificeerd", String(gecertificeerd.length)],
+                        ['Bezetting', `${day.taken}/${day.max_participants}`],
+                        ['Wachtlijst', String(waitlist.length)],
+                        ['Aanwezig', `${aanwezig} van ${participants.length}`],
+                        ['Gecertificeerd', String(gecertificeerd.length)],
                     ].map(([k, v]) => (
                         <div key={k} className="rounded-xl border bg-card p-3">
                             <dt className="text-xs font-semibold text-muted-foreground uppercase">
@@ -307,9 +307,9 @@ export default function Cursusdag({
                         <Paneel
                             titel="Deelnemers en check-in"
                             sub={
-                                day.is_today && day.status === "open"
-                                    ? "Vandaag: scan de QR-code op het ticket met de camera van je telefoon, of check handmatig in met een reden."
-                                    : "Inchecken kan alleen op de dag zelf."
+                                day.is_today && day.status === 'open'
+                                    ? 'Vandaag: scan de QR-code op het ticket met de camera van je telefoon, of check handmatig in met een reden.'
+                                    : 'Inchecken kan alleen op de dag zelf.'
                             }
                         >
                             <div className="relative mb-3">
@@ -361,22 +361,22 @@ export default function Cursusdag({
                                                     >
                                                         {d.status_name}
                                                         {d.checked_in_at
-                                                            ? ` ${new Date(d.checked_in_at).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" })}`
-                                                            : ""}
+                                                            ? ` ${new Date(d.checked_in_at).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}`
+                                                            : ''}
                                                     </Label>
                                                 </p>
-                                                <p className="text-muted-foreground break-all">
+                                                <p className="break-all text-muted-foreground">
                                                     {[
                                                         handle(d.handle),
                                                         d.email,
                                                         d.phone,
                                                     ]
                                                         .filter(Boolean)
-                                                        .join(" · ")}
+                                                        .join(' · ')}
                                                 </p>
                                                 {d.checkin_reason && (
                                                     <p className="text-xs text-muted-foreground">
-                                                        Check-in:{" "}
+                                                        Check-in:{' '}
                                                         {d.checkin_reason}
                                                     </p>
                                                 )}
@@ -384,7 +384,7 @@ export default function Cursusdag({
                                                     !d.paid && (
                                                         <p className="text-xs text-amber-800 dark:text-amber-300">
                                                             Van de wachtlijst,
-                                                            betalen voor{" "}
+                                                            betalen voor{' '}
                                                             {datumTijd(
                                                                 d.offer_expires_at,
                                                             )}
@@ -399,7 +399,7 @@ export default function Cursusdag({
                                     ))}
                                 </ul>
                             )}
-                            {day.status === "open" && (
+                            {day.status === 'open' && (
                                 <div className="mt-4 border-t pt-4">
                                     <Toevoegen dag={day} students={students} />
                                 </div>
@@ -428,15 +428,15 @@ export default function Cursusdag({
                                                     <Label
                                                         kleur={
                                                             x.status ===
-                                                            "voldoende"
-                                                                ? "groen"
+                                                            'voldoende'
+                                                                ? 'groen'
                                                                 : x.status ===
-                                                                    "ingeleverd"
-                                                                  ? "violet"
+                                                                    'ingeleverd'
+                                                                  ? 'violet'
                                                                   : x.status ===
-                                                                      "onvoldoende"
-                                                                    ? "rood"
-                                                                    : "amber"
+                                                                      'onvoldoende'
+                                                                    ? 'rood'
+                                                                    : 'amber'
                                                         }
                                                     >
                                                         {examenNaam[x.status]}
@@ -446,11 +446,11 @@ export default function Cursusdag({
                                                             ? `Ingeleverd ${datumTijd(x.submitted_at)}`
                                                             : `Open tot ${datumTijd(x.due_at)}`}
                                                         {x.attempt > 1
-                                                            ? ", herkansing"
-                                                            : ""}
+                                                            ? ', herkansing'
+                                                            : ''}
                                                     </span>
                                                 </p>
-                                                {x.status === "ingeleverd" && (
+                                                {x.status === 'ingeleverd' && (
                                                     <div className="mt-3 space-y-3">
                                                         <div className="grid gap-2 sm:grid-cols-3">
                                                             {x.videos.map(
@@ -484,16 +484,16 @@ export default function Cursusdag({
                                                 )}
                                                 {x.scores &&
                                                     x.status !==
-                                                        "ingeleverd" && (
+                                                        'ingeleverd' && (
                                                         <div className="mt-3">
                                                             <p className="mb-2 text-sm">
-                                                                Gemiddeld{" "}
+                                                                Gemiddeld{' '}
                                                                 {gemiddeld(
                                                                     x.average,
                                                                 )}
                                                                 {x.assessor
                                                                     ? `, beoordeeld door ${x.assessor}`
-                                                                    : ""}
+                                                                    : ''}
                                                             </p>
                                                             <Uitslag
                                                                 criteria={
@@ -523,22 +523,22 @@ export default function Cursusdag({
                                             <span className="font-semibold">
                                                 {d.name}
                                             </span>
-                                            <span className="text-muted-foreground break-all">
+                                            <span className="break-all text-muted-foreground">
                                                 {d.certificate!.number}
                                             </span>
                                             <Label
                                                 kleur={
                                                     d.creator_status
-                                                        ? "groen"
-                                                        : "grijs"
+                                                        ? 'groen'
+                                                        : 'grijs'
                                                 }
                                             >
                                                 {d.creator_status ===
-                                                "screening"
-                                                    ? "In screening"
+                                                'screening'
+                                                    ? 'In screening'
                                                     : d.creator_status
                                                       ? `Creator, ${d.creator_status}`
-                                                      : "Word creator: niet gestart"}
+                                                      : 'Word creator: niet gestart'}
                                             </Label>
                                         </li>
                                     ))}
@@ -550,7 +550,7 @@ export default function Cursusdag({
                     <div className="space-y-5">
                         <Paneel
                             titel="Wachtlijst"
-                            sub={`${waitlist.length} ${waitlist.length === 1 ? "wachtende" : "wachtenden"}. Komt er een plek vrij, dan schuift de eerste automatisch door en heeft 24 uur om te betalen (voorstel).`}
+                            sub={`${waitlist.length} ${waitlist.length === 1 ? 'wachtende' : 'wachtenden'}. Komt er een plek vrij, dan schuift de eerste automatisch door en heeft 24 uur om te betalen (voorstel).`}
                         >
                             {waitlist.length === 0 ? (
                                 <p className="text-sm text-muted-foreground">
@@ -568,7 +568,7 @@ export default function Cursusdag({
                                                     {d.name}
                                                 </span>
                                                 <span className="block text-muted-foreground">
-                                                    Op de wachtlijst sinds{" "}
+                                                    Op de wachtlijst sinds{' '}
                                                     {datumTijd(d.enrolled_at)}
                                                 </span>
                                             </span>
@@ -583,8 +583,8 @@ export default function Cursusdag({
                             sub="De betaalpartij is nog niet gekozen. Zet een deelnemer handmatig op betaald."
                         >
                             <p className="text-sm">
-                                {participants.filter((p) => p.paid).length} van{" "}
-                                {participants.length} betaald, prijs{" "}
+                                {participants.filter((p) => p.paid).length} van{' '}
+                                {participants.length} betaald, prijs{' '}
                                 {euro(day.price_cents)} (voorstel).
                             </p>
                         </Paneel>
@@ -617,5 +617,5 @@ export default function Cursusdag({
 }
 
 Cursusdag.layout = {
-    breadcrumbs: [{ title: "Cursusdagen", href: cursusdagen.url() }],
+    breadcrumbs: [{ title: 'Cursusdagen', href: cursusdagen.url() }],
 };

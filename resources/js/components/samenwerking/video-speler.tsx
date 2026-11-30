@@ -2,7 +2,10 @@ import { useImperativeHandle, useRef } from 'react';
 import type { Ref } from 'react';
 import type { FeedbackPunt, Versie } from '@/types/samenwerking';
 
-export type VideoSpelerHandle = { tijd: () => number; naar: (s: number) => void };
+export type VideoSpelerHandle = {
+    tijd: () => number;
+    naar: (s: number) => void;
+};
 
 export function tijdcode(seconden: number | null): string {
     if (seconden === null) {
@@ -46,7 +49,9 @@ export function VideoSpeler({
                     playsInline
                     preload="metadata"
                     controlsList={versie.watermark ? 'nodownload' : undefined}
-                    onContextMenu={versie.watermark ? (e) => e.preventDefault() : undefined}
+                    onContextMenu={
+                        versie.watermark ? (e) => e.preventDefault() : undefined
+                    }
                     className="size-full object-contain"
                     data-test="video"
                 />
@@ -95,11 +100,16 @@ export function FeedbackLijst({
     return (
         <ul className="space-y-2">
             {punten.map((p) => (
-                <li key={p.id} className="rounded-lg border bg-card p-3 text-sm">
+                <li
+                    key={p.id}
+                    className="rounded-lg border bg-card p-3 text-sm"
+                >
                     <button
                         type="button"
                         disabled={p.timecode === null || !onKlik}
-                        onClick={() => p.timecode !== null && onKlik?.(p.timecode)}
+                        onClick={() =>
+                            p.timecode !== null && onKlik?.(p.timecode)
+                        }
                         className="mr-2 rounded bg-violet/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-violet"
                     >
                         {tijdcode(p.timecode)}
@@ -107,7 +117,9 @@ export function FeedbackLijst({
                     {p.body}
                     <span className="mt-1 block text-xs text-muted-foreground">
                         {p.author}
-                        {p.from_owner ? ' (ondernemer, alleen voor het team)' : ''}
+                        {p.from_owner
+                            ? ' (ondernemer, alleen voor het team)'
+                            : ''}
                     </span>
                 </li>
             ))}

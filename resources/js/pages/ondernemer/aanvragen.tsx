@@ -1,25 +1,25 @@
-import { Head, useForm } from "@inertiajs/react";
-import { Check, Sparkles, UserRoundCheck, Wine } from "lucide-react";
-import type { FormEvent } from "react";
-import InputError from "@/components/input-error";
-import { Kaart, Pagina, PaginaKop, TweeKolommen } from "@/components/pagina";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Head, useForm } from '@inertiajs/react';
+import { Check, Sparkles, UserRoundCheck, Wine } from 'lucide-react';
+import type { FormEvent } from 'react';
+import InputError from '@/components/input-error';
+import { Kaart, Pagina, PaginaKop, TweeKolommen } from '@/components/pagina';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
-import { aanvragen, opslaan, overzicht } from "@/routes/ondernemer";
-import { CreatorKiezen, blokkade } from "./_onderdelen/creator-kiezen";
-import type { KiesbareCreator } from "./_onderdelen/creator-kiezen";
-import { Tekstvak } from "./_onderdelen/opmaak";
-import { Tegoed } from "./_onderdelen/tegoed";
+} from '@/components/ui/select';
+import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
+import { aanvragen, opslaan, overzicht } from '@/routes/ondernemer';
+import { CreatorKiezen, blokkade } from './_onderdelen/creator-kiezen';
+import type { KiesbareCreator } from './_onderdelen/creator-kiezen';
+import { Tekstvak } from './_onderdelen/opmaak';
+import { Tegoed } from './_onderdelen/tegoed';
 
 type Niveau = { value: string; name: string; points: number; reward: string };
 
@@ -38,10 +38,10 @@ type Velden = {
     briefing: string;
     period_from: string;
     period_to: string;
-    alcohol: "" | "1" | "0";
+    alcohol: '' | '1' | '0';
     creator_level: string;
     /** team: MEBRANDING kiest de creator; zelf: de ondernemer kiest en de uitnodiging gaat direct. */
-    keuze: "team" | "zelf";
+    keuze: 'team' | 'zelf';
     creator_id: number | null;
 };
 
@@ -53,20 +53,20 @@ export default function Aanvragen({
     creators,
 }: Props) {
     const form = useForm<Velden>({
-        location_id: locations.length === 1 ? String(locations[0].id) : "",
-        title: "",
-        briefing: "",
-        period_from: "",
-        period_to: "",
-        alcohol: "",
-        creator_level: "",
-        keuze: "team",
+        location_id: locations.length === 1 ? String(locations[0].id) : '',
+        title: '',
+        briefing: '',
+        period_from: '',
+        period_to: '',
+        alcohol: '',
+        creator_level: '',
+        keuze: 'team',
         creator_id: null,
     });
     const { data, setData, errors, processing } = form;
     // Onbeperkt tegoed (eigen zaak): geen grens bij kiezen en versturen.
     const budget = unlimited_credit ? Infinity : available_points;
-    const zelf = data.keuze === "zelf";
+    const zelf = data.keuze === 'zelf';
     const creator = zelf
         ? creators.find((c) => c.id === data.creator_id)
         : undefined;
@@ -83,18 +83,18 @@ export default function Aanvragen({
     const fouten = errors as Partial<Record<string, string>>;
 
     // Verandert alcohol of tegoed waardoor de gekozen creator niet meer kan: keuze vervalt.
-    function zetAlcohol(waarde: "1" | "0") {
+    function zetAlcohol(waarde: '1' | '0') {
         setData((d) => ({
             ...d,
             alcohol: waarde,
             creator_id:
-                creator && blokkade(creator, waarde === "1", budget)
+                creator && blokkade(creator, waarde === '1', budget)
                     ? null
                     : d.creator_id,
         }));
     }
-    const vandaag = new Date().toLocaleDateString("sv-SE", {
-        timeZone: "Europe/Amsterdam",
+    const vandaag = new Date().toLocaleDateString('sv-SE', {
+        timeZone: 'Europe/Amsterdam',
     });
 
     function versturen(e: FormEvent) {
@@ -117,7 +117,7 @@ export default function Aanvragen({
                         </>
                     ) : (
                         <>
-                            Je hebt <strong>{available_points} punten</strong>{" "}
+                            Je hebt <strong>{available_points} punten</strong>{' '}
                             beschikbaar.
                         </>
                     )}
@@ -139,7 +139,7 @@ export default function Aanvragen({
                                         <Select
                                             value={data.location_id}
                                             onValueChange={(v) =>
-                                                setData("location_id", v)
+                                                setData('location_id', v)
                                             }
                                         >
                                             <SelectTrigger
@@ -160,7 +160,7 @@ export default function Aanvragen({
                                                         {l.name}
                                                         {l.city
                                                             ? `, ${l.city}`
-                                                            : ""}
+                                                            : ''}
                                                     </SelectItem>
                                                 ))}
                                             </SelectContent>
@@ -177,7 +177,7 @@ export default function Aanvragen({
                                             value={data.title}
                                             maxLength={120}
                                             onChange={(e) =>
-                                                setData("title", e.target.value)
+                                                setData('title', e.target.value)
                                             }
                                             placeholder="Bijvoorbeeld: Wintersoep en appeltaart"
                                             aria-invalid={!!errors.title}
@@ -196,7 +196,7 @@ export default function Aanvragen({
                                             rows={6}
                                             onChange={(e) =>
                                                 setData(
-                                                    "briefing",
+                                                    'briefing',
                                                     e.target.value,
                                                 )
                                             }
@@ -233,7 +233,7 @@ export default function Aanvragen({
                                                     value={data.period_from}
                                                     onChange={(e) =>
                                                         setData(
-                                                            "period_from",
+                                                            'period_from',
                                                             e.target.value,
                                                         )
                                                     }
@@ -262,7 +262,7 @@ export default function Aanvragen({
                                                     value={data.period_to}
                                                     onChange={(e) =>
                                                         setData(
-                                                            "period_to",
+                                                            'period_to',
                                                             e.target.value,
                                                         )
                                                     }
@@ -303,8 +303,8 @@ export default function Aanvragen({
                                         <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-sm">
                                             {(
                                                 [
-                                                    ["1", "Ja"],
-                                                    ["0", "Nee"],
+                                                    ['1', 'Ja'],
+                                                    ['0', 'Nee'],
                                                 ] as const
                                             ).map(([waarde, tekst]) => (
                                                 <Keuze
@@ -340,7 +340,7 @@ export default function Aanvragen({
                                                 onKies={() =>
                                                     setData((d) => ({
                                                         ...d,
-                                                        keuze: "team",
+                                                        keuze: 'team',
                                                         creator_id: null,
                                                     }))
                                                 }
@@ -366,8 +366,8 @@ export default function Aanvragen({
                                                 onKies={() =>
                                                     setData((d) => ({
                                                         ...d,
-                                                        keuze: "zelf",
-                                                        creator_level: "",
+                                                        keuze: 'zelf',
+                                                        creator_level: '',
                                                     }))
                                                 }
                                                 className="items-start"
@@ -395,9 +395,9 @@ export default function Aanvragen({
                                                 creators={creators}
                                                 gekozen={data.creator_id}
                                                 onKies={(id) =>
-                                                    setData("creator_id", id)
+                                                    setData('creator_id', id)
                                                 }
-                                                alcohol={data.alcohol === "1"}
+                                                alcohol={data.alcohol === '1'}
                                                 stad={stad}
                                                 beschikbaar={budget}
                                             />
@@ -439,7 +439,7 @@ export default function Aanvragen({
                                                             }
                                                             onKies={() =>
                                                                 setData(
-                                                                    "creator_level",
+                                                                    'creator_level',
                                                                     l.value,
                                                                 )
                                                             }
@@ -450,7 +450,7 @@ export default function Aanvragen({
                                                                     {l.name}
                                                                 </span>
                                                                 <span className="font-semibold whitespace-nowrap text-violet">
-                                                                    {l.points}{" "}
+                                                                    {l.points}{' '}
                                                                     punten
                                                                 </span>
                                                             </span>
@@ -489,8 +489,8 @@ export default function Aanvragen({
                                         {!gekozen && (
                                             <p>
                                                 {zelf
-                                                    ? "Kies een creator om te zien wat deze samenwerking kost."
-                                                    : "Kies een niveau om te zien wat deze samenwerking kost."}
+                                                    ? 'Kies een creator om te zien wat deze samenwerking kost.'
+                                                    : 'Kies een niveau om te zien wat deze samenwerking kost.'}
                                             </p>
                                         )}
                                         {gekozen && genoeg && (
@@ -499,16 +499,16 @@ export default function Aanvragen({
                                                     className="mr-1 inline size-4"
                                                     aria-hidden
                                                 />
-                                                {gekozen.name} kost{" "}
-                                                {gekozen.points} punten.{" "}
+                                                {gekozen.name} kost{' '}
+                                                {gekozen.points} punten.{' '}
                                                 {unlimited_credit
-                                                    ? "Je tegoed is onbeperkt, we houden het verbruik bij."
+                                                    ? 'Je tegoed is onbeperkt, we houden het verbruik bij.'
                                                     : `Na versturen heb je nog ${available_points - gekozen.points} beschikbaar.`}
                                             </p>
                                         )}
                                         {gekozen && !genoeg && (
                                             <p className="font-semibold">
-                                                {gekozen.name} kost{" "}
+                                                {gekozen.name} kost{' '}
                                                 {gekozen.points} punten, je hebt
                                                 er {available_points}. Kies een
                                                 lager niveau of neem contact op
@@ -526,8 +526,8 @@ export default function Aanvragen({
                                 >
                                     {processing && <Spinner />}
                                     {zelf && creator
-                                        ? `Versturen en ${creator.name.split(" ")[0]} uitnodigen`
-                                        : "Aanvraag versturen"}
+                                        ? `Versturen en ${creator.name.split(' ')[0]} uitnodigen`
+                                        : 'Aanvraag versturen'}
                                 </Button>
                                 <p className="text-center text-xs text-muted-foreground">
                                     Bij versturen zetten we de punten voor je
@@ -562,10 +562,10 @@ function Keuze({
     return (
         <label
             className={cn(
-                "relative flex cursor-pointer flex-col rounded-xl border-2 p-3 font-semibold transition has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+                'relative flex cursor-pointer flex-col rounded-xl border-2 p-3 font-semibold transition has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
                 gekozen
-                    ? "border-violet bg-violet/5"
-                    : "border-border hover:border-violet/50",
+                    ? 'border-violet bg-violet/5'
+                    : 'border-border hover:border-violet/50',
                 className,
             )}
         >
@@ -583,7 +583,7 @@ function Keuze({
 
 Aanvragen.layout = {
     breadcrumbs: [
-        { title: "Overzicht", href: overzicht() },
-        { title: "Samenwerking aanvragen", href: aanvragen() },
+        { title: 'Overzicht', href: overzicht() },
+        { title: 'Samenwerking aanvragen', href: aanvragen() },
     ],
 };

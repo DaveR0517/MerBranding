@@ -1,10 +1,10 @@
-import { Head, router } from "@inertiajs/react";
-import { MaandrapportWeergave } from "@/components/cijfers/maandrapport";
-import * as team from "@/routes/team";
-import { afdrukken } from "@/routes/team/maandrapport";
-import type { Maand, Maandrapport, Metrieken } from "@/types/cijfers";
-import { Pagina, PaginaKop } from "@/components/pagina";
-import { invoer } from "../_onderdelen/basis";
+import { Head, router } from '@inertiajs/react';
+import { MaandrapportWeergave } from '@/components/cijfers/maandrapport';
+import * as team from '@/routes/team';
+import { afdrukken } from '@/routes/team/maandrapport';
+import type { Maand, Maandrapport, Metrieken } from '@/types/cijfers';
+import { Pagina, PaginaKop } from '@/components/pagina';
+import { invoer } from '../_onderdelen/basis';
 
 type Props = {
     rapport: Maandrapport;
@@ -73,7 +73,7 @@ export default function TeamMaandrapport({
 
 TeamMaandrapport.layout = {
     breadcrumbs: [
-        { title: "Cijfers", href: team.cijfers() },
-        { title: "Maandrapport", href: "#" },
+        { title: 'Cijfers', href: team.cijfers() },
+        { title: 'Maandrapport', href: '#' },
     ],
 };

@@ -1,22 +1,22 @@
-import { Head, Link } from "@inertiajs/react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Minus } from "lucide-react";
-import type { ReactNode } from "react";
+import { Head, Link } from '@inertiajs/react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Minus } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
     Balk,
     getal,
     PlatformTegels,
     Staven,
-} from "@/components/cijfers/cijfers";
-import { datum, datumTijd, euro } from "@/lib/datum";
-import * as team from "@/routes/team";
-import type { Metrieken, PlatformTotaal } from "@/types/cijfers";
+} from '@/components/cijfers/cijfers';
+import { datum, datumTijd, euro } from '@/lib/datum';
+import * as team from '@/routes/team';
+import type { Metrieken, PlatformTotaal } from '@/types/cijfers';
 import {
     KaartRaster,
     Kerncijfer,
     Pagina,
     PaginaKop,
-} from "@/components/pagina";
-import { Paneel } from "../_onderdelen/basis";
+} from '@/components/pagina';
+import { Paneel } from '../_onderdelen/basis';
 
 type Vergelijk = { nu: number; vorige: number };
 
@@ -59,7 +59,7 @@ type Props = {
 function Trend({
     nu,
     vorige,
-    eenheid = "",
+    eenheid = '',
     omgekeerd = false,
 }: {
     nu: number | null;
@@ -81,11 +81,11 @@ function Trend({
 
     return (
         <span
-            className={`inline-flex items-center gap-0.5 text-xs font-semibold ${verschil === 0 ? "text-muted-foreground" : goed ? "text-emerald-700" : "text-rood"}`}
+            className={`inline-flex items-center gap-0.5 text-xs font-semibold ${verschil === 0 ? 'text-muted-foreground' : goed ? 'text-emerald-700' : 'text-rood'}`}
         >
             <Icoon className="size-3.5" aria-hidden />
-            {verschil > 0 ? "+" : ""}
-            {verschil.toLocaleString("nl-NL")}
+            {verschil > 0 ? '+' : ''}
+            {verschil.toLocaleString('nl-NL')}
             {eenheid} t.o.v. vorige
         </span>
     );
@@ -108,7 +108,9 @@ function Tegel({
     const cijfer = (
         <Kerncijfer
             label={label}
-            waarde={nadruk ? <span className="text-rood">{waarde}</span> : waarde}
+            waarde={
+                nadruk ? <span className="text-rood">{waarde}</span> : waarde
+            }
             toelichting={onder}
         />
     );
@@ -145,7 +147,7 @@ export default function Dashboard(p: Props) {
                     titel="Dashboard"
                     omschrijving={
                         <>
-                            Kerncijfers van het hele platform. Bijgewerkt{" "}
+                            Kerncijfers van het hele platform. Bijgewerkt{' '}
                             {datumTijd(p.bijgewerkt)}.
                         </>
                     }
@@ -157,7 +159,7 @@ export default function Dashboard(p: Props) {
                         waarde={k.aanvragen.nu}
                         onder={
                             <>
-                                Deze week ·{" "}
+                                Deze week ·{' '}
                                 <Trend
                                     nu={k.aanvragen.nu}
                                     vorige={k.aanvragen.vorige}
@@ -165,7 +167,7 @@ export default function Dashboard(p: Props) {
                             </>
                         }
                         href={team.samenwerkingen.url({
-                            query: { status: "nieuw" },
+                            query: { status: 'nieuw' },
                         })}
                     />
                     <Tegel
@@ -180,10 +182,10 @@ export default function Dashboard(p: Props) {
                         onder={
                             k.te_laat.controle > 0
                                 ? `${k.te_laat.controle} over de controletermijn`
-                                : "Binnen de termijn"
+                                : 'Binnen de termijn'
                         }
                         href={team.samenwerkingen.url({
-                            query: { status: "ter_controle" },
+                            query: { status: 'ter_controle' },
                         })}
                         nadruk={k.te_laat.controle > 0}
                     />
@@ -198,7 +200,7 @@ export default function Dashboard(p: Props) {
                         waarde={k.afgerond.nu}
                         onder={
                             <>
-                                Deze maand ·{" "}
+                                Deze maand ·{' '}
                                 <Trend
                                     nu={k.afgerond.nu}
                                     vorige={k.afgerond.vorige}
@@ -210,16 +212,16 @@ export default function Dashboard(p: Props) {
                         label="Klantoordeel"
                         waarde={
                             k.oordeel.nu === null
-                                ? "Nog geen"
-                                : k.oordeel.nu.toLocaleString("nl-NL")
+                                ? 'Nog geen'
+                                : k.oordeel.nu.toLocaleString('nl-NL')
                         }
                         onder={
                             <>
-                                {k.oordeel.aantal}{" "}
+                                {k.oordeel.aantal}{' '}
                                 {k.oordeel.aantal === 1
-                                    ? "beoordeling"
-                                    : "beoordelingen"}
-                                , 90 dagen ·{" "}
+                                    ? 'beoordeling'
+                                    : 'beoordelingen'}
+                                , 90 dagen ·{' '}
                                 <Trend
                                     nu={k.oordeel.nu}
                                     vorige={k.oordeel.vorige}
@@ -259,16 +261,16 @@ export default function Dashboard(p: Props) {
                                             <>
                                                 <span className="font-semibold text-violet">
                                                     {s.number}.
-                                                </span>{" "}
+                                                </span>{' '}
                                                 {s.label}
                                             </>
                                         }
                                         waarde={s.count}
                                         max={maxStatus}
                                         kleur={
-                                            s.value === "ter_controle"
-                                                ? "bg-amber-500"
-                                                : "bg-violet"
+                                            s.value === 'ter_controle'
+                                                ? 'bg-amber-500'
+                                                : 'bg-violet'
                                         }
                                     />
                                 </Link>
@@ -283,7 +285,7 @@ export default function Dashboard(p: Props) {
                                 href={team.financieel.url()}
                                 className="text-sm font-semibold text-violet"
                             >
-                                Financieel{" "}
+                                Financieel{' '}
                                 <ArrowRight
                                     className="inline size-3.5"
                                     aria-hidden
@@ -300,10 +302,10 @@ export default function Dashboard(p: Props) {
                                     {euro(k.opeisbaar.bedrag)}
                                 </dd>
                                 <dd className="text-xs text-muted-foreground">
-                                    {k.opeisbaar.aantal}{" "}
+                                    {k.opeisbaar.aantal}{' '}
                                     {k.opeisbaar.aantal === 1
-                                        ? "vergoeding"
-                                        : "vergoedingen"}
+                                        ? 'vergoeding'
+                                        : 'vergoedingen'}
                                     , betaalrun {datum(k.opeisbaar.vrijdag)}
                                 </dd>
                             </div>
@@ -312,9 +314,9 @@ export default function Dashboard(p: Props) {
                                     Tegoed deze maand
                                 </dt>
                                 <dd className="font-heading text-2xl font-extrabold">
-                                    {getal(k.tegoed.nu.verbruikt)}{" "}
+                                    {getal(k.tegoed.nu.verbruikt)}{' '}
                                     <span className="text-sm font-semibold text-muted-foreground">
-                                        van {getal(k.tegoed.nu.toegekend)}{" "}
+                                        van {getal(k.tegoed.nu.toegekend)}{' '}
                                         punten verbruikt
                                     </span>
                                 </dd>
@@ -387,5 +389,5 @@ export default function Dashboard(p: Props) {
 }
 
 Dashboard.layout = {
-    breadcrumbs: [{ title: "Dashboard", href: team.dashboard() }],
+    breadcrumbs: [{ title: 'Dashboard', href: team.dashboard() }],
 };

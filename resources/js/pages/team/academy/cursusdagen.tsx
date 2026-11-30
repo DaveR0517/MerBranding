@@ -13,20 +13,45 @@ type Props = {
     days: Rij[];
     open_exams: number;
     open_submissions: number;
-    defaults: { price_cents: number; max_participants: number; exam_required: boolean };
+    defaults: {
+        price_cents: number;
+        max_participants: number;
+        exam_required: boolean;
+    };
 };
 
-export default function Cursusdagen({ days, open_exams, open_submissions, defaults }: Props) {
+export default function Cursusdagen({
+    days,
+    open_exams,
+    open_submissions,
+    defaults,
+}: Props) {
     return (
         <>
             <Head title="Cursusdagen" />
             <Pagina>
-                <PaginaKop titel="Cursusdagen" omschrijving="MEBRANDING Academy: cursusdagen voor creators op locatie bij ondernemers." />
+                <PaginaKop
+                    titel="Cursusdagen"
+                    omschrijving="MEBRANDING Academy: cursusdagen voor creators op locatie bij ondernemers."
+                />
                 <Tabs />
                 {(open_exams > 0 || open_submissions > 0) && (
                     <p className="rounded-xl border border-violet/30 bg-violet/5 p-3 text-sm">
-                        Te beoordelen: {open_exams} {open_exams === 1 ? 'praktijkexamen' : 'praktijkexamens'} en {open_submissions} {open_submissions === 1 ? 'oefenopdracht' : 'oefenopdrachten'}.{' '}
-                        <Link href={inzendingen.url()} className="font-semibold text-violet underline">Naar beoordelen</Link>
+                        Te beoordelen: {open_exams}{' '}
+                        {open_exams === 1
+                            ? 'praktijkexamen'
+                            : 'praktijkexamens'}{' '}
+                        en {open_submissions}{' '}
+                        {open_submissions === 1
+                            ? 'oefenopdracht'
+                            : 'oefenopdrachten'}
+                        .{' '}
+                        <Link
+                            href={inzendingen.url()}
+                            className="font-semibold text-violet underline"
+                        >
+                            Naar beoordelen
+                        </Link>
                     </p>
                 )}
 
@@ -39,10 +64,24 @@ export default function Cursusdagen({ days, open_exams, open_submissions, defaul
                                 <ul className="space-y-2 md:hidden">
                                     {days.map((d) => (
                                         <li key={d.id}>
-                                            <Link href={cursusdag.url(d.id)} className="block rounded-xl border bg-card p-4 hover:border-violet">
-                                                <p className="flex flex-wrap items-center gap-2 font-semibold">{d.title} <DagStatus dag={d} /></p>
-                                                <p className="text-sm text-muted-foreground first-letter:uppercase">{dagDatum(d.date, false)}, {d.location_name}, {d.city}</p>
-                                                <p className="mt-1 text-sm">Bezetting {d.taken}/{d.max_participants} · wachtlijst {d.waitlist} · betaald {d.paid}</p>
+                                            <Link
+                                                href={cursusdag.url(d.id)}
+                                                className="block rounded-xl border bg-card p-4 hover:border-violet"
+                                            >
+                                                <p className="flex flex-wrap items-center gap-2 font-semibold">
+                                                    {d.title}{' '}
+                                                    <DagStatus dag={d} />
+                                                </p>
+                                                <p className="text-sm text-muted-foreground first-letter:uppercase">
+                                                    {dagDatum(d.date, false)},{' '}
+                                                    {d.location_name}, {d.city}
+                                                </p>
+                                                <p className="mt-1 text-sm">
+                                                    Bezetting {d.taken}/
+                                                    {d.max_participants} ·
+                                                    wachtlijst {d.waitlist} ·
+                                                    betaald {d.paid}
+                                                </p>
                                             </Link>
                                         </li>
                                     ))}
@@ -51,29 +90,80 @@ export default function Cursusdagen({ days, open_exams, open_submissions, defaul
                                     <table className="w-full text-sm">
                                         <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                             <tr>
-                                                <th className="px-4 py-3 font-semibold">Titel</th>
-                                                <th className="px-4 py-3 font-semibold">Datum</th>
-                                                <th className="px-4 py-3 font-semibold">Locatie</th>
-                                                <th className="px-4 py-3 font-semibold">Docent</th>
-                                                <th className="px-4 py-3 text-right font-semibold">Bezetting</th>
-                                                <th className="px-4 py-3 text-right font-semibold">Wachtlijst</th>
-                                                <th className="px-4 py-3 text-right font-semibold">Omzet</th>
-                                                <th className="px-4 py-3 font-semibold">Status</th>
+                                                <th className="px-4 py-3 font-semibold">
+                                                    Titel
+                                                </th>
+                                                <th className="px-4 py-3 font-semibold">
+                                                    Datum
+                                                </th>
+                                                <th className="px-4 py-3 font-semibold">
+                                                    Locatie
+                                                </th>
+                                                <th className="px-4 py-3 font-semibold">
+                                                    Docent
+                                                </th>
+                                                <th className="px-4 py-3 text-right font-semibold">
+                                                    Bezetting
+                                                </th>
+                                                <th className="px-4 py-3 text-right font-semibold">
+                                                    Wachtlijst
+                                                </th>
+                                                <th className="px-4 py-3 text-right font-semibold">
+                                                    Omzet
+                                                </th>
+                                                <th className="px-4 py-3 font-semibold">
+                                                    Status
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y">
                                             {days.map((d) => (
-                                                <tr key={d.id} className="hover:bg-muted/40">
+                                                <tr
+                                                    key={d.id}
+                                                    className="hover:bg-muted/40"
+                                                >
                                                     <td className="px-4 py-3">
-                                                        <Link href={cursusdag.url(d.id)} className="font-semibold text-violet hover:underline">{d.title}</Link>
+                                                        <Link
+                                                            href={cursusdag.url(
+                                                                d.id,
+                                                            )}
+                                                            className="font-semibold text-violet hover:underline"
+                                                        >
+                                                            {d.title}
+                                                        </Link>
                                                     </td>
-                                                    <td className="px-4 py-3 whitespace-nowrap first-letter:uppercase">{dagDatum(d.date, false)}</td>
-                                                    <td className="px-4 py-3">{d.location_name}, {d.city}</td>
-                                                    <td className="px-4 py-3">{d.teacher_name ?? '-'}</td>
-                                                    <td className="px-4 py-3 text-right">{d.taken}/{d.max_participants}</td>
-                                                    <td className="px-4 py-3 text-right">{d.waitlist}</td>
-                                                    <td className="px-4 py-3 text-right whitespace-nowrap" title="Betaalde inschrijvingen maal de prijs">{euro(d.paid * d.price_cents)}</td>
-                                                    <td className="px-4 py-3"><DagStatus dag={d} /></td>
+                                                    <td className="px-4 py-3 whitespace-nowrap first-letter:uppercase">
+                                                        {dagDatum(
+                                                            d.date,
+                                                            false,
+                                                        )}
+                                                    </td>
+                                                    <td className="px-4 py-3">
+                                                        {d.location_name},{' '}
+                                                        {d.city}
+                                                    </td>
+                                                    <td className="px-4 py-3">
+                                                        {d.teacher_name ?? '-'}
+                                                    </td>
+                                                    <td className="px-4 py-3 text-right">
+                                                        {d.taken}/
+                                                        {d.max_participants}
+                                                    </td>
+                                                    <td className="px-4 py-3 text-right">
+                                                        {d.waitlist}
+                                                    </td>
+                                                    <td
+                                                        className="px-4 py-3 text-right whitespace-nowrap"
+                                                        title="Betaalde inschrijvingen maal de prijs"
+                                                    >
+                                                        {euro(
+                                                            d.paid *
+                                                                d.price_cents,
+                                                        )}
+                                                    </td>
+                                                    <td className="px-4 py-3">
+                                                        <DagStatus dag={d} />
+                                                    </td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -91,4 +181,6 @@ export default function Cursusdagen({ days, open_exams, open_submissions, defaul
     );
 }
 
-Cursusdagen.layout = { breadcrumbs: [{ title: 'Cursusdagen', href: cursusdagen.url() }] };
+Cursusdagen.layout = {
+    breadcrumbs: [{ title: 'Cursusdagen', href: cursusdagen.url() }],
+};

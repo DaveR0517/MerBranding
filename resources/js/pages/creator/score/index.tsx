@@ -2,7 +2,6 @@ import { Head, Link } from '@inertiajs/react';
 import { BarChart3, Sparkles } from 'lucide-react';
 import {
     Kaart,
-    KaartRaster,
     MeerLijst,
     Pagina,
     PaginaKop,

@@ -3,7 +3,9 @@
  * Geen offline-cache: het portaal is altijd live, zodat niemand oude gegevens ziet.
  */
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) =>
+    event.waitUntil(self.clients.claim()),
+);
 
 // Nodig om als app te kunnen installeren; laat alle verzoeken gewoon door naar het netwerk.
 self.addEventListener('fetch', () => {});
@@ -32,14 +34,19 @@ self.addEventListener('notificationclick', (event) => {
     const url = event.notification.data?.url || self.registration.scope;
 
     event.waitUntil(
-        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((vensters) => {
-            for (const venster of vensters) {
-                if ('focus' in venster && venster.url.startsWith(self.registration.scope)) {
-                    venster.navigate(url);
-                    return venster.focus();
+        self.clients
+            .matchAll({ type: 'window', includeUncontrolled: true })
+            .then((vensters) => {
+                for (const venster of vensters) {
+                    if (
+                        'focus' in venster &&
+                        venster.url.startsWith(self.registration.scope)
+                    ) {
+                        venster.navigate(url);
+                        return venster.focus();
+                    }
                 }
-            }
-            return self.clients.openWindow(url);
-        }),
+                return self.clients.openWindow(url);
+            }),
     );
 });

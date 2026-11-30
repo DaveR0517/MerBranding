@@ -9,7 +9,13 @@ export type Deelscore = {
     uitleg: string;
 };
 
-export type Drempel = { value: string; name: string; score: number; jobs: number; quality: number | null };
+export type Drempel = {
+    value: string;
+    name: string;
+    score: number;
+    jobs: number;
+    quality: number | null;
+};
 
 /** Score met één decimaal, Nederlandse notatie. Gehele getallen zonder ",0". */
 export function getal(x: number | null | undefined): string {
@@ -26,10 +32,20 @@ export function scoreKleur(x: number | null): string {
         return 'text-muted-foreground';
     }
 
-    return x >= 85 ? 'text-emerald-700 dark:text-emerald-400' : x < 60 ? 'text-rood' : '';
+    return x >= 85
+        ? 'text-emerald-700 dark:text-emerald-400'
+        : x < 60
+          ? 'text-rood'
+          : '';
 }
 
-export function Balk({ waarde, label }: { waarde: number | null; label: string }) {
+export function Balk({
+    waarde,
+    label,
+}: {
+    waarde: number | null;
+    label: string;
+}) {
     return (
         <span
             role="progressbar"
@@ -48,9 +64,17 @@ export function Balk({ waarde, label }: { waarde: number | null; label: string }
 }
 
 /** Verloop van de totaalscore: één lijn, een punt per week, met tooltip per punt en een leesbare lijst ernaast. */
-export function Verloop({ punten }: { punten: { date: string; total: number }[] }) {
+export function Verloop({
+    punten,
+}: {
+    punten: { date: string; total: number }[];
+}) {
     if (punten.length < 2) {
-        return <p className="text-sm text-muted-foreground">Het verloop verschijnt zodra er een paar weken metingen zijn.</p>;
+        return (
+            <p className="text-sm text-muted-foreground">
+                Het verloop verschijnt zodra er een paar weken metingen zijn.
+            </p>
+        );
     }
 
     const w = 320;
@@ -60,16 +84,40 @@ export function Verloop({ punten }: { punten: { date: string; total: number }[] 
     const min = Math.max(0, Math.floor((Math.min(...waarden) - 5) / 10) * 10);
     const max = Math.min(100, Math.ceil((Math.max(...waarden) + 5) / 10) * 10);
     const x = (i: number) => pad + (i / (punten.length - 1)) * (w - 2 * pad);
-    const y = (v: number) => h - pad - ((v - min) / Math.max(1, max - min)) * (h - 2 * pad);
-    const kort = (d: string) => new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', timeZone: 'Europe/Amsterdam' });
+    const y = (v: number) =>
+        h - pad - ((v - min) / Math.max(1, max - min)) * (h - 2 * pad);
+    const kort = (d: string) =>
+        new Date(d).toLocaleDateString('nl-NL', {
+            day: 'numeric',
+            month: 'short',
+            timeZone: 'Europe/Amsterdam',
+        });
 
     return (
-        <figure className="space-y-1" aria-label={`Verloop van ${getal(waarden[0])} naar ${getal(waarden.at(-1))}`}>
+        <figure
+            className="space-y-1"
+            aria-label={`Verloop van ${getal(waarden[0])} naar ${getal(waarden.at(-1))}`}
+        >
             <div className="relative h-24 w-full">
-                <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
-                    <line x1={0} x2={w} y1={y(min)} y2={y(min)} className="stroke-border" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+                <svg
+                    viewBox={`0 0 ${w} ${h}`}
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 size-full"
+                    aria-hidden
+                >
+                    <line
+                        x1={0}
+                        x2={w}
+                        y1={y(min)}
+                        y2={y(min)}
+                        className="stroke-border"
+                        strokeWidth={1}
+                        vectorEffect="non-scaling-stroke"
+                    />
                     <polyline
-                        points={punten.map((p, i) => `${x(i)},${y(p.total)}`).join(' ')}
+                        points={punten
+                            .map((p, i) => `${x(i)},${y(p.total)}`)
+                            .join(' ')}
                         fill="none"
                         className="stroke-violet"
                         strokeWidth={2}
@@ -83,9 +131,14 @@ export function Verloop({ punten }: { punten: { date: string; total: number }[] 
                         key={p.date}
                         title={`${kort(p.date)}: ${getal(p.total)}`}
                         className="group absolute grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center"
-                        style={{ left: `${(x(i) / w) * 100}%`, top: `${(y(p.total) / h) * 100}%` }}
+                        style={{
+                            left: `${(x(i) / w) * 100}%`,
+                            top: `${(y(p.total) / h) * 100}%`,
+                        }}
                     >
-                        <span className={`block rounded-full border-2 border-card bg-violet transition-transform group-hover:scale-150 ${i === punten.length - 1 ? 'size-3' : 'size-2'}`} />
+                        <span
+                            className={`block rounded-full border-2 border-card bg-violet transition-transform group-hover:scale-150 ${i === punten.length - 1 ? 'size-3' : 'size-2'}`}
+                        />
                     </span>
                 ))}
             </div>

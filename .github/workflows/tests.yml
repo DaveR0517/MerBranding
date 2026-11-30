@@ -36,6 +36,10 @@ jobs:
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: ':memory:'
+          # Geen Redis in CI: cache, sessie en queue zonder server.
+          CACHE_STORE: array
+          SESSION_DRIVER: array
+          QUEUE_CONNECTION: sync
 
       - name: Run CI Checks
         run: composer ci:check

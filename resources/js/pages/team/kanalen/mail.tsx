@@ -57,12 +57,6 @@ type Props = {
     fout: string | null;
 };
 
-const SOORT: Record<Postvak['soort'], string> = {
-    eigen: 'Jouw postvak',
-    gedeeld: 'Gedeeld',
-    persoonlijk: 'Persoonlijk',
-};
-
 /** Dagelijks, Mail: de Gmail-postvakken van MEBRANDING. Mail wordt live bij Google opgehaald, niet bewaard. */
 export default function MailPagina({
     ingesteld,

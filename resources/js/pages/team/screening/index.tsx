@@ -1,17 +1,17 @@
-import { Head, Link } from "@inertiajs/react";
-import { AlertTriangle, ChevronRight } from "lucide-react";
-import { datumTijd } from "@/lib/datum";
-import * as screening from "@/routes/team/screening";
-import { Leeg, Pagina, PaginaKop } from "@/components/pagina";
-import { Label, initialen } from "../_onderdelen/basis";
-import type { Aanmelding } from "./_gedeeld";
-import { platformKort, soortNaam } from "./_gedeeld";
+import { Head, Link } from '@inertiajs/react';
+import { AlertTriangle, ChevronRight } from 'lucide-react';
+import { datumTijd } from '@/lib/datum';
+import * as screening from '@/routes/team/screening';
+import { Leeg, Pagina, PaginaKop } from '@/components/pagina';
+import { Label, initialen } from '../_onderdelen/basis';
+import type { Aanmelding } from './_gedeeld';
+import { platformKort, soortNaam } from './_gedeeld';
 
 const filters: { key: string; naam: string }[] = [
-    { key: "nieuw", naam: "Nieuw" },
-    { key: "aanvulling", naam: "Aanvulling gevraagd" },
-    { key: "creator", naam: "Goedgekeurd" },
-    { key: "afgewezen", naam: "Afgewezen" },
+    { key: 'nieuw', naam: 'Nieuw' },
+    { key: 'aanvulling', naam: 'Aanvulling gevraagd' },
+    { key: 'creator', naam: 'Goedgekeurd' },
+    { key: 'afgewezen', naam: 'Afgewezen' },
 ];
 
 /** Nieuwe aanmeldingen als creator, oudste eerst (ontwerp AdminCreators, tab Aanmeldingen). */
@@ -43,12 +43,12 @@ export default function Index({
                             href={screening.index.url({
                                 query: { status: f.key },
                             })}
-                            aria-current={filter === f.key ? "page" : undefined}
-                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${filter === f.key ? "border-aubergine bg-aubergine text-white" : "bg-card hover:border-violet"}`}
+                            aria-current={filter === f.key ? 'page' : undefined}
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${filter === f.key ? 'border-aubergine bg-aubergine text-white' : 'bg-card hover:border-violet'}`}
                         >
                             {f.naam}
                             <span
-                                className={`rounded-full px-1.5 text-xs ${filter === f.key ? "bg-white/20" : "bg-muted"}`}
+                                className={`rounded-full px-1.5 text-xs ${filter === f.key ? 'bg-white/20' : 'bg-muted'}`}
                             >
                                 {counts[f.key] ?? 0}
                             </span>
@@ -57,16 +57,22 @@ export default function Index({
                 </nav>
 
                 {leads.length === 0 ? (
-                    <Leeg titel={<>{filter === "nieuw"
-                            ? "Geen nieuwe aanmeldingen. Alles is bij."
-                            : "Geen aanmeldingen in dit filter."}</>} />
+                    <Leeg
+                        titel={
+                            <>
+                                {filter === 'nieuw'
+                                    ? 'Geen nieuwe aanmeldingen. Alles is bij.'
+                                    : 'Geen aanmeldingen in dit filter.'}
+                            </>
+                        }
+                    />
                 ) : (
                     <ul className="space-y-2" data-test="aanmeldingen">
                         {leads.map((l) => (
                             <li key={l.id}>
                                 <Link
                                     href={screening.toon.url(l.id)}
-                                    className={`flex items-start gap-3 rounded-xl border bg-card p-4 transition hover:border-violet ${l.overdue ? "border-rood/40" : ""}`}
+                                    className={`flex items-start gap-3 rounded-xl border bg-card p-4 transition hover:border-violet ${l.overdue ? 'border-rood/40' : ''}`}
                                 >
                                     <span
                                         className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-gradient font-heading text-sm font-bold text-white"
@@ -89,7 +95,7 @@ export default function Index({
                                         <span className="mt-0.5 block text-muted-foreground">
                                             {[l.city, l.email]
                                                 .filter(Boolean)
-                                                .join(" · ")}
+                                                .join(' · ')}
                                         </span>
                                         <span className="mt-1 flex flex-wrap gap-1.5">
                                             {l.channels.length === 0 && (
@@ -102,21 +108,21 @@ export default function Index({
                                                     key={k.platform}
                                                     kleur={
                                                         k.business
-                                                            ? "groen"
-                                                            : "grijs"
+                                                            ? 'groen'
+                                                            : 'grijs'
                                                     }
                                                 >
                                                     {platformKort[k.platform] ??
-                                                        k.platform}{" "}
+                                                        k.platform}{' '}
                                                     {k.followers ?? k.handle}
                                                     {k.business
-                                                        ? ", zakelijk"
-                                                        : ""}
+                                                        ? ', zakelijk'
+                                                        : ''}
                                                 </Label>
                                             ))}
                                         </span>
                                         <span
-                                            className={`mt-1 flex items-center gap-1 ${l.overdue ? "font-semibold text-rood" : "text-muted-foreground"}`}
+                                            className={`mt-1 flex items-center gap-1 ${l.overdue ? 'font-semibold text-rood' : 'text-muted-foreground'}`}
                                         >
                                             {l.overdue && (
                                                 <AlertTriangle
@@ -126,7 +132,7 @@ export default function Index({
                                             )}
                                             Aangemeld {datumTijd(l.created_at)}
                                             {l.due_at &&
-                                                `, ${l.overdue ? "termijn was" : "reageren voor"} ${datumTijd(l.due_at)}`}
+                                                `, ${l.overdue ? 'termijn was' : 'reageren voor'} ${datumTijd(l.due_at)}`}
                                         </span>
                                     </span>
                                     <ChevronRight
@@ -144,5 +150,5 @@ export default function Index({
 }
 
 Index.layout = {
-    breadcrumbs: [{ title: "Screening", href: screening.index.url() }],
+    breadcrumbs: [{ title: 'Screening', href: screening.index.url() }],
 };

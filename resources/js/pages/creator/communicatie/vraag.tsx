@@ -7,7 +7,11 @@ export default function Vraag({ ticket }: { ticket: VraagType }) {
     return (
         <>
             <Head title={`Vraag ${ticket.number}`} />
-            <VraagScherm ticket={ticket} helpUrl={communicatie.help.url()} reagerenUrl={communicatie.help.reageren.url(ticket.id)} />
+            <VraagScherm
+                ticket={ticket}
+                helpUrl={communicatie.help.url()}
+                reagerenUrl={communicatie.help.reageren.url(ticket.id)}
+            />
         </>
     );
 }

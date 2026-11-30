@@ -2,7 +2,14 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { AttributionControl, MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import {
+    AttributionControl,
+    MapContainer,
+    Marker,
+    Popup,
+    TileLayer,
+    useMap,
+} from 'react-leaflet';
 
 /** Een punt op de kaart: kleur en teller bepaalt de pagina, de inhoud van de popup ook. */
 export type KaartPunt = {
@@ -37,7 +44,13 @@ function icoon(p: KaartPunt): L.DivIcon {
 }
 
 /** Zoom zo dat alle punten in beeld zijn; bij een gekozen punt daarheen vliegen. */
-function Beeld({ punten, focus }: { punten: KaartPunt[]; focus: KaartPunt | null }) {
+function Beeld({
+    punten,
+    focus,
+}: {
+    punten: KaartPunt[];
+    focus: KaartPunt | null;
+}) {
     const kaart = useMap();
     const sleutel = punten.map((p) => p.sleutel).join(',');
 
@@ -45,7 +58,10 @@ function Beeld({ punten, focus }: { punten: KaartPunt[]; focus: KaartPunt | null
         if (punten.length === 1) {
             kaart.setView([punten[0].lat, punten[0].lng], 13);
         } else if (punten.length > 1) {
-            kaart.fitBounds(L.latLngBounds(punten.map((p) => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 13 });
+            kaart.fitBounds(L.latLngBounds(punten.map((p) => [p.lat, p.lng])), {
+                padding: [40, 40],
+                maxZoom: 13,
+            });
         }
         // Alleen opnieuw passen als de verzameling punten verandert (filters), niet bij elke render.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,7 +69,9 @@ function Beeld({ punten, focus }: { punten: KaartPunt[]; focus: KaartPunt | null
 
     useEffect(() => {
         if (focus) {
-            kaart.flyTo([focus.lat, focus.lng], Math.max(kaart.getZoom(), 14), { duration: 0.6 });
+            kaart.flyTo([focus.lat, focus.lng], Math.max(kaart.getZoom(), 14), {
+                duration: 0.6,
+            });
         }
     }, [focus, kaart]);
 
@@ -61,9 +79,22 @@ function Beeld({ punten, focus }: { punten: KaartPunt[]; focus: KaartPunt | null
 }
 
 /** De kaart zelf (Leaflet met de pastelkaart van PDOK/Kadaster). Alleen in de browser geladen. */
-export default function KaartWeergave({ punten, focus }: { punten: KaartPunt[]; focus: KaartPunt | null }) {
+export default function KaartWeergave({
+    punten,
+    focus,
+}: {
+    punten: KaartPunt[];
+    focus: KaartPunt | null;
+}) {
     return (
-        <MapContainer center={[52.6, 5.6]} zoom={8} scrollWheelZoom attributionControl={false} className="mb-kaart h-full w-full rounded-2xl" data-test="kaart">
+        <MapContainer
+            center={[52.6, 5.6]}
+            zoom={8}
+            scrollWheelZoom
+            attributionControl={false}
+            className="mb-kaart h-full w-full rounded-2xl"
+            data-test="kaart"
+        >
             <AttributionControl prefix={false} />
             <TileLayer
                 url="https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/pastel/EPSG:3857/{z}/{x}/{y}.png"
@@ -71,7 +102,12 @@ export default function KaartWeergave({ punten, focus }: { punten: KaartPunt[]; 
                 maxZoom={19}
             />
             {punten.map((p) => (
-                <Marker key={p.sleutel} position={[p.lat, p.lng]} icon={icoon(p)} title={p.titel}>
+                <Marker
+                    key={p.sleutel}
+                    position={[p.lat, p.lng]}
+                    icon={icoon(p)}
+                    title={p.titel}
+                >
                     <Popup>{p.popup}</Popup>
                 </Marker>
             ))}

@@ -52,9 +52,20 @@ export type Examen = {
     videos: Inzending[];
 };
 
-export type Certificaat = { id: number; number: string; issued_at: string; check_url: string };
+export type Certificaat = {
+    id: number;
+    number: string;
+    issued_at: string;
+    check_url: string;
+};
 
-export type InschrijvingStatus = 'ingeschreven' | 'wachtlijst' | 'aanwezig' | 'afwezig' | 'geslaagd' | 'afgemeld';
+export type InschrijvingStatus =
+    | 'ingeschreven'
+    | 'wachtlijst'
+    | 'aanwezig'
+    | 'afwezig'
+    | 'geslaagd'
+    | 'afgemeld';
 
 export type Inschrijving = {
     id: number;

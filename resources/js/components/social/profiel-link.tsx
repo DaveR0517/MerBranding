@@ -164,7 +164,7 @@ export function ProfielLink({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex ${compact ? '' : 'min-h-10'} items-center gap-2 align-middle rounded-lg font-semibold text-foreground hover:text-violet hover:underline ${className}`}
+            className={`inline-flex ${compact ? '' : 'min-h-10'} items-center gap-2 rounded-lg align-middle font-semibold text-foreground hover:text-violet hover:underline ${className}`}
             aria-label={`${NAMEN[platform]}-profiel @${naam} openen (nieuw tabblad)`}
         >
             {icoon}

@@ -68,3 +68,13 @@ test('de testmail vult alle gegevens in, ook het e-mailadres', function () {
             && ! preg_match('/\{\w+\}/', strip_tags($html));
     });
 });
+
+test('alleen push zonder aangemeld apparaat stopt meteen met een fout', function () {
+    Notification::fake();
+
+    $this->artisan('mebranding:testberichten', ['email' => 'davey@example.test', '--kanaal' => 'push', '--pauze' => 0])
+        ->expectsOutputToContain('Profiel, Account')
+        ->assertFailed();
+
+    Notification::assertNothingSent();
+});

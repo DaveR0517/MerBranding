@@ -1,25 +1,25 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router } from '@inertiajs/react';
 import {
     CheckCircle2,
     Download,
     FileText,
     Play,
     RefreshCw,
-} from "lucide-react";
-import { useState } from "react";
-import { bedrag } from "@/components/cijfers/cijfers";
-import { Button } from "@/components/ui/button";
-import { datum, datumTijd } from "@/lib/datum";
-import * as team from "@/routes/team";
-import * as geld from "@/routes/team/financieel";
+} from 'lucide-react';
+import { useState } from 'react';
+import { bedrag } from '@/components/cijfers/cijfers';
+import { Button } from '@/components/ui/button';
+import { datum, datumTijd } from '@/lib/datum';
+import * as team from '@/routes/team';
+import * as geld from '@/routes/team/financieel';
 import {
     KaartRaster,
     Kerncijfer,
     Leeg,
     Pagina,
     PaginaKop,
-} from "@/components/pagina";
-import { Fouten, Label, Paneel } from "../_onderdelen/basis";
+} from '@/components/pagina';
+import { Fouten, Label, Paneel } from '../_onderdelen/basis';
 
 type Uitbetaling = {
     id: number;
@@ -39,7 +39,7 @@ type Uitbetaling = {
 type Run = {
     id: number;
     run_on: string;
-    status: "samengesteld" | "uitbetaald";
+    status: 'samengesteld' | 'uitbetaald';
     total_cents: number;
     exported_at: string | null;
     paid_at: string | null;
@@ -56,7 +56,7 @@ type Factuur = {
     paid_at: string | null;
     total_cents: number;
     subtotal_cents: number;
-    status: "concept" | "openstaand" | "te_laat" | "betaald";
+    status: 'concept' | 'openstaand' | 'te_laat' | 'betaald';
     reminders_sent: number;
 };
 
@@ -76,7 +76,7 @@ type Props = {
     claimable: Uitbetaling[];
     invoices: Factuur[];
     settings: {
-        unused_credit: "meenemen" | "vervallen";
+        unused_credit: 'meenemen' | 'vervallen';
         unused_credit_is_proposal: boolean;
         vat_rate: number;
         payment_days: number;
@@ -85,13 +85,13 @@ type Props = {
 };
 
 const factuurLabel: Record<
-    Factuur["status"],
-    { tekst: string; kleur: "groen" | "rood" | "amber" | "grijs" }
+    Factuur['status'],
+    { tekst: string; kleur: 'groen' | 'rood' | 'amber' | 'grijs' }
 > = {
-    betaald: { tekst: "Betaald", kleur: "groen" },
-    te_laat: { tekst: "Te laat", kleur: "rood" },
-    openstaand: { tekst: "Openstaand", kleur: "amber" },
-    concept: { tekst: "Concept", kleur: "grijs" },
+    betaald: { tekst: 'Betaald', kleur: 'groen' },
+    te_laat: { tekst: 'Te laat', kleur: 'rood' },
+    openstaand: { tekst: 'Openstaand', kleur: 'amber' },
+    concept: { tekst: 'Concept', kleur: 'grijs' },
 };
 
 const opties = { preserveScroll: true };
@@ -105,10 +105,10 @@ export default function Financieel({
     invoices,
     settings,
 }: Props) {
-    const [filter, setFilter] = useState<"alle" | Factuur["status"]>("alle");
-    const lopend = runs.find((r) => r.status === "samengesteld");
+    const [filter, setFilter] = useState<'alle' | Factuur['status']>('alle');
+    const lopend = runs.find((r) => r.status === 'samengesteld');
     const zichtbaar = invoices.filter(
-        (f) => filter === "alle" || f.status === filter,
+        (f) => filter === 'alle' || f.status === filter,
     );
 
     return (
@@ -125,7 +125,7 @@ export default function Financieel({
                     <Kerncijfer
                         label="Opeisbaar"
                         waarde={bedrag(totals.opeisbaar)}
-                        toelichting={`${totals.opeisbaar_creators} ${totals.opeisbaar_creators === 1 ? "creator" : "creators"}, run ${datum(next_friday)}`}
+                        toelichting={`${totals.opeisbaar_creators} ${totals.opeisbaar_creators === 1 ? 'creator' : 'creators'}, run ${datum(next_friday)}`}
                     />
                     <Kerncijfer
                         label="Uitbetaald"
@@ -136,12 +136,14 @@ export default function Financieel({
                         label="Openstaand"
                         waarde={
                             totals.te_laat_aantal > 0 ? (
-                                <span className="text-rood">{bedrag(totals.openstaand)}</span>
+                                <span className="text-rood">
+                                    {bedrag(totals.openstaand)}
+                                </span>
                             ) : (
                                 bedrag(totals.openstaand)
                             )
                         }
-                        toelichting={`${totals.openstaand_aantal} ${totals.openstaand_aantal === 1 ? "factuur" : "facturen"}, ${totals.te_laat_aantal} te laat`}
+                        toelichting={`${totals.openstaand_aantal} ${totals.openstaand_aantal === 1 ? 'factuur' : 'facturen'}, ${totals.te_laat_aantal} te laat`}
                     />
                     <Kerncijfer
                         label="Abonnementen"
@@ -165,7 +167,7 @@ export default function Financieel({
                                 }
                                 data-test="run-samenstellen"
                             >
-                                <RefreshCw /> Run {datum(next_friday)}{" "}
+                                <RefreshCw /> Run {datum(next_friday)}{' '}
                                 samenstellen
                             </Button>
                         )
@@ -200,7 +202,7 @@ export default function Financieel({
 
                 <Paneel
                     titel="Facturen"
-                    sub={`Abonnementen worden op de 1e van de maand gefactureerd, betaaltermijn ${settings.payment_days} dagen, btw ${settings.vat_rate}%. Herinnering na ${settings.reminder_days.join(" en ")} dagen.`}
+                    sub={`Abonnementen worden op de 1e van de maand gefactureerd, betaaltermijn ${settings.payment_days} dagen, btw ${settings.vat_rate}%. Herinnering na ${settings.reminder_days.join(' en ')} dagen.`}
                     acties={
                         can_manage && (
                             <Button
@@ -226,10 +228,10 @@ export default function Financieel({
                     >
                         {(
                             [
-                                "alle",
-                                "openstaand",
-                                "te_laat",
-                                "betaald",
+                                'alle',
+                                'openstaand',
+                                'te_laat',
+                                'betaald',
                             ] as const
                         ).map((f) => (
                             <button
@@ -237,11 +239,11 @@ export default function Financieel({
                                 type="button"
                                 onClick={() => setFilter(f)}
                                 aria-pressed={filter === f}
-                                className={`rounded-full border px-3 py-1 text-sm font-semibold ${filter === f ? "border-violet bg-violet text-white" : "hover:border-violet"}`}
+                                className={`rounded-full border px-3 py-1 text-sm font-semibold ${filter === f ? 'border-violet bg-violet text-white' : 'hover:border-violet'}`}
                             >
-                                {f === "alle" ? "Alle" : factuurLabel[f].tekst}{" "}
+                                {f === 'alle' ? 'Alle' : factuurLabel[f].tekst}{' '}
                                 (
-                                {f === "alle"
+                                {f === 'alle'
                                     ? invoices.length
                                     : invoices.filter((x) => x.status === f)
                                           .length}
@@ -270,12 +272,12 @@ export default function Financieel({
                                         {bedrag(f.total_cents)}
                                     </span>
                                     <span className="text-sm text-muted-foreground md:order-2">
-                                        {datum(f.issued_on)} ·{" "}
-                                        {f.status === "betaald" && f.paid_at
+                                        {datum(f.issued_on)} ·{' '}
+                                        {f.status === 'betaald' && f.paid_at
                                             ? `betaald ${datum(f.paid_at)}`
                                             : `vervalt ${datum(f.due_on)}`}
                                         {f.reminders_sent > 0 &&
-                                            `, ${f.reminders_sent} herinnering${f.reminders_sent > 1 ? "en" : ""}`}
+                                            `, ${f.reminders_sent} herinnering${f.reminders_sent > 1 ? 'en' : ''}`}
                                     </span>
                                     <span className="md:order-4">
                                         <Label
@@ -299,7 +301,7 @@ export default function Financieel({
                                             </a>
                                         </Button>
                                         {can_manage &&
-                                            f.status !== "betaald" && (
+                                            f.status !== 'betaald' && (
                                                 <Button
                                                     size="sm"
                                                     variant="outline"
@@ -330,15 +332,15 @@ export default function Financieel({
                     <dl className="grid gap-3 sm:grid-cols-2">
                         <div className="rounded-xl bg-muted/50 p-3">
                             <dt className="text-sm font-semibold">
-                                Ongebruikt tegoed einde maand{" "}
+                                Ongebruikt tegoed einde maand{' '}
                                 {settings.unused_credit_is_proposal && (
                                     <Label kleur="amber">VOORSTEL</Label>
                                 )}
                             </dt>
                             <dd className="mt-1 text-sm text-muted-foreground">
-                                {settings.unused_credit === "vervallen"
-                                    ? "Vervalt op de 1e van de maand."
-                                    : "Gaat mee naar de volgende maand."}{" "}
+                                {settings.unused_credit === 'vervallen'
+                                    ? 'Vervalt op de 1e van de maand.'
+                                    : 'Gaat mee naar de volgende maand.'}{' '}
                                 Nog niet besloten; instelbaar met
                                 MEBRANDING_ONGEBRUIKT_TEGOED (meenemen of
                                 vervallen).
@@ -375,12 +377,12 @@ function RunBlok({
                 <span className="font-heading font-bold">
                     Run {datum(r.run_on)}
                 </span>
-                <Label kleur={r.status === "uitbetaald" ? "groen" : "violet"}>
-                    {r.status === "uitbetaald" ? "Uitbetaald" : "Samengesteld"}
+                <Label kleur={r.status === 'uitbetaald' ? 'groen' : 'violet'}>
+                    {r.status === 'uitbetaald' ? 'Uitbetaald' : 'Samengesteld'}
                 </Label>
                 <span className="text-sm text-muted-foreground">
-                    {r.payouts.length}{" "}
-                    {r.payouts.length === 1 ? "vergoeding" : "vergoedingen"} ·{" "}
+                    {r.payouts.length}{' '}
+                    {r.payouts.length === 1 ? 'vergoeding' : 'vergoedingen'} ·{' '}
                     {bedrag(r.total_cents)}
                 </span>
                 {r.exported_at && (
@@ -397,11 +399,11 @@ function RunBlok({
                 ) : (
                     <UitbetalingLijst
                         items={r.payouts}
-                        beheer={beheer && r.status !== "uitbetaald"}
+                        beheer={beheer && r.status !== 'uitbetaald'}
                     />
                 )}
                 {beheer &&
-                    r.status === "samengesteld" &&
+                    r.status === 'samengesteld' &&
                     r.payouts.length > 0 && (
                         <div className="flex flex-wrap gap-2">
                             <Button asChild variant="outline">
@@ -451,7 +453,7 @@ function UitbetalingLijst({
                     key={p.id}
                     className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5"
                 >
-                    <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+                    <span className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
                         <span className="block truncate font-semibold">
                             {p.creator}
                         </span>
@@ -464,7 +466,7 @@ function UitbetalingLijst({
                         </Link>
                     </span>
                     <span className="text-xs text-muted-foreground">
-                        Btw: {p.vat_status ?? "niet opgegeven"}
+                        Btw: {p.vat_status ?? 'niet opgegeven'}
                     </span>
                     {!p.has_details && (
                         <Label kleur="rood">
@@ -492,5 +494,5 @@ function UitbetalingLijst({
 }
 
 Financieel.layout = {
-    breadcrumbs: [{ title: "Financieel", href: team.financieel() }],
+    breadcrumbs: [{ title: 'Financieel', href: team.financieel() }],
 };

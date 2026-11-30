@@ -45,7 +45,10 @@ export type Platform = 'ios' | 'android' | 'anders';
 export function platform(): Platform {
     const ua = navigator.userAgent;
     // iPad met iPadOS meldt zich als Mac, maar heeft een touchscreen.
-    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+    if (
+        /iPhone|iPad|iPod/.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+    ) {
         return 'ios';
     }
 
@@ -54,11 +57,17 @@ export function platform(): Platform {
 
 /** Draait als geïnstalleerde webapp (vanaf het beginscherm geopend). */
 export function alsApp(): boolean {
-    return window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true
+    );
 }
 
 export function telefoon(): boolean {
-    return window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches;
+    return (
+        window.matchMedia('(max-width: 767px)').matches ||
+        window.matchMedia('(pointer: coarse)').matches
+    );
 }
 
 export function kanInstalleren(): boolean {
@@ -81,7 +90,11 @@ export async function installeren(): Promise<boolean> {
 
 /** Kan dit apparaat nu pushmeldingen krijgen? Op de iPhone alleen als webapp op het beginscherm. */
 export function pushMogelijk(): boolean {
-    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    return (
+        'serviceWorker' in navigator &&
+        'PushManager' in window &&
+        'Notification' in window
+    );
 }
 
 export type PushStand = 'aan' | 'uit' | 'geweigerd' | 'niet-mogelijk';
@@ -109,7 +122,11 @@ async function post(url: string, body: unknown): Promise<Response> {
     return fetch(url, {
         method: 'POST',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-XSRF-TOKEN': xsrf() },
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'X-XSRF-TOKEN': xsrf(),
+        },
         body: JSON.stringify(body),
     });
 }
@@ -131,15 +148,30 @@ export async function meldingenAanzetten(): Promise<PushStand> {
         return toestemming === 'denied' ? 'geweigerd' : 'uit';
     }
     const reg = await navigator.serviceWorker.ready;
-    const { key } = await (await fetch(push.sleutel.url(), { headers: { Accept: 'application/json' }, credentials: 'same-origin' })).json();
+    const { key } = await (
+        await fetch(push.sleutel.url(), {
+            headers: { Accept: 'application/json' },
+            credentials: 'same-origin',
+        })
+    ).json();
+    if (!key) {
+        throw new Error('geen sleutel van de server');
+    }
     const abo =
         (await reg.pushManager.getSubscription()) ??
-        (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: sleutelBytes(key) as BufferSource }));
+        (await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: sleutelBytes(key) as BufferSource,
+        }));
     const json = abo.toJSON();
     const antwoord = await post(push.abonneren.url(), {
         endpoint: json.endpoint,
         keys: json.keys,
-        contentEncoding: (PushManager as unknown as { supportedContentEncodings?: string[] }).supportedContentEncodings?.includes('aes128gcm') ? 'aes128gcm' : 'aesgcm',
+        contentEncoding: (
+            PushManager as unknown as { supportedContentEncodings?: string[] }
+        ).supportedContentEncodings?.includes('aes128gcm')
+            ? 'aes128gcm'
+            : 'aesgcm',
     });
     meld();
 

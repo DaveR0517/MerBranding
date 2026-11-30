@@ -19,14 +19,14 @@ export type Aanmelding = {
 };
 
 export const soortNaam: Record<string, string> = {
-    influencer: "Influencer",
-    ugc: "UGC",
-    beide: "Beide",
+    influencer: 'Influencer',
+    ugc: 'UGC',
+    beide: 'Beide',
 };
 export const platformKort: Record<string, string> = {
-    tiktok: "TT",
-    instagram: "IG",
-    youtube: "YT",
-    facebook: "FB",
-    snapchat: "SC",
+    tiktok: 'TT',
+    instagram: 'IG',
+    youtube: 'YT',
+    facebook: 'FB',
+    snapchat: 'SC',
 };

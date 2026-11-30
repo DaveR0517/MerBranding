@@ -1,5 +1,9 @@
 /** Vormen zoals App\Http\Presenters\SamenwerkingPresenter ze levert. */
-export type StatusInfo = { value: string; label: string; number: number | null };
+export type StatusInfo = {
+    value: string;
+    label: string;
+    number: number | null;
+};
 
 export type SamenwerkingKort = {
     id: number;
@@ -43,7 +47,12 @@ export type Versie = {
     feedback: FeedbackPunt[];
 };
 
-export type Stap = { number: number; label: string; done: boolean; current: boolean };
+export type Stap = {
+    number: number;
+    label: string;
+    done: boolean;
+    current: boolean;
+};
 
 export type SamenwerkingVol = SamenwerkingKort & {
     briefing: string;
@@ -52,7 +61,12 @@ export type SamenwerkingVol = SamenwerkingKort & {
     period_to: string | null;
     location_address: string;
     experience: string | null;
-    visit_windows: { weekday: number; starts_at: string; ends_at: string; label: string }[];
+    visit_windows: {
+        weekday: number;
+        starts_at: string;
+        ends_at: string;
+        label: string;
+    }[];
     visited_at: string | null;
     content_deadline_at: string | null;
     live_at: string | null;
@@ -65,8 +79,23 @@ export type SamenwerkingVol = SamenwerkingKort & {
     review: { rating: number; body: string | null } | null;
     steps: Stap[];
     payout?: { amount_cents: number; status: string; run_on: string } | null;
-    invitations?: { id: number; creator_id: number; creator: string; answer: string | null; expires_at: string; open: boolean }[];
-    log?: { at: string; user: string; event: string; from: string | null; to: string | null; reason: string | null; data: Record<string, unknown> | null }[];
+    invitations?: {
+        id: number;
+        creator_id: number;
+        creator: string;
+        answer: string | null;
+        expires_at: string;
+        open: boolean;
+    }[];
+    log?: {
+        at: string;
+        user: string;
+        event: string;
+        from: string | null;
+        to: string | null;
+        reason: string | null;
+        data: Record<string, unknown> | null;
+    }[];
     ledger?: { at: string; kind: string; points: number; reason: string }[];
     company_id?: number;
 };

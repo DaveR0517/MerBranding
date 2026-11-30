@@ -1,31 +1,31 @@
-import type { ReactNode } from "react";
-import { Kaart, KaartRaster } from "@/components/pagina";
-import { datumTijd } from "@/lib/datum";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from 'react';
+import { Kaart, KaartRaster } from '@/components/pagina';
+import { datumTijd } from '@/lib/datum';
+import { cn } from '@/lib/utils';
 import type {
     Bron,
     Metriek,
     Metrieken,
     PlatformTotaal,
     PublicatieCijfers,
-} from "@/types/cijfers";
+} from '@/types/cijfers';
 
 /** Gedeelde bouwstenen voor cijfers: bron, schatting, ophaaldatum en balken. Eén plek voor team, ondernemer en creator. */
 
 export function getal(n: number | null | undefined): string {
-    return n === null || n === undefined ? "" : n.toLocaleString("nl-NL");
+    return n === null || n === undefined ? '' : n.toLocaleString('nl-NL');
 }
 
 export function platformNaam(p: string): string {
     return (
-        { instagram: "Instagram", tiktok: "TikTok" }[p] ??
+        { instagram: 'Instagram', tiktok: 'TikTok' }[p] ??
         p.charAt(0).toUpperCase() + p.slice(1)
     );
 }
 
-export function bronNaam(b: Bron | string): string {
+export function bronNaam(b: string): string {
     return (
-        { handmatig: "Handmatig", instagram: "Instagram", tiktok: "TikTok" }[
+        { handmatig: 'Handmatig', instagram: 'Instagram', tiktok: 'TikTok' }[
             b
         ] ?? b
     );
@@ -140,7 +140,7 @@ export function PlatformTegels({
                                 {platformNaam(p.platform)}
                             </h3>
                             <span className="text-xs text-muted-foreground tabular-nums">
-                                {p.posts} {p.posts === 1 ? "post" : "posts"}
+                                {p.posts} {p.posts === 1 ? 'post' : 'posts'}
                             </span>
                         </div>
                         <div className="@container">
@@ -186,8 +186,8 @@ export function PlatformTegels({
 /** Eenvoudige staafgrafiek in CSS (geen grafiekpakket nodig). Waarde en label staan als tekst bij elke staaf. */
 export function Staven({
     data,
-    kleur = "bg-violet",
-    hoogte = "h-32",
+    kleur = 'bg-violet',
+    hoogte = 'h-32',
 }: {
     data: { label: string; waarde: number }[];
     kleur?: string;
@@ -197,7 +197,7 @@ export function Staven({
 
     return (
         <ul
-            className={cn("grid items-end gap-1.5", hoogte)}
+            className={cn('grid items-end gap-1.5', hoogte)}
             style={{
                 gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))`,
             }}
@@ -212,8 +212,8 @@ export function Staven({
                     </span>
                     <span
                         className={cn(
-                            "w-full max-w-10 rounded-t-md",
-                            d.waarde === 0 ? "bg-muted" : kleur,
+                            'w-full max-w-10 rounded-t-md',
+                            d.waarde === 0 ? 'bg-muted' : kleur,
                         )}
                         style={{
                             height: `${Math.max(4, (d.waarde / max) * 100)}%`,
@@ -235,7 +235,7 @@ export function Balk({
     waarde,
     max,
     rechts,
-    kleur = "bg-violet",
+    kleur = 'bg-violet',
 }: {
     label: ReactNode;
     waarde: number;
@@ -253,7 +253,7 @@ export function Balk({
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-muted">
                 <div
-                    className={cn("h-full rounded-full", kleur)}
+                    className={cn('h-full rounded-full', kleur)}
                     style={{
                         width: `${max > 0 ? Math.max(2, (waarde / max) * 100) : 0}%`,
                     }}
@@ -265,8 +265,8 @@ export function Balk({
 
 /** Bedrag in euro met centen, voor facturen en uitbetalingen. */
 export function bedrag(centen: number): string {
-    return (centen / 100).toLocaleString("nl-NL", {
-        style: "currency",
-        currency: "EUR",
+    return (centen / 100).toLocaleString('nl-NL', {
+        style: 'currency',
+        currency: 'EUR',
     });
 }

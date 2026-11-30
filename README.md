@@ -2,11 +2,11 @@
 
 Platform dat ondernemers koppelt aan creators. Eén Laravel-applicatie voor de website en alle portalen.
 
-| Adres | Wat | Code |
-|---|---|---|
-| https://mebranding.nl | Website (Blade) | `routes/site.php`, `resources/views/site` |
-| https://app.mebranding.nl | Portalen (Inertia, React, TypeScript, Tailwind) | `routes/web.php`, `resources/js` |
-| https://demo.mebranding.nl | Statische testversie voor gesprekken | `demo/public` (aparte Forge-site) |
+| Adres                      | Wat                                             | Code                                      |
+| -------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| https://mebranding.nl      | Website (Blade)                                 | `routes/site.php`, `resources/views/site` |
+| https://app.mebranding.nl  | Portalen (Inertia, React, TypeScript, Tailwind) | `routes/web.php`, `resources/js`          |
+| https://demo.mebranding.nl | Statische testversie voor gesprekken            | `demo/public` (aparte Forge-site)         |
 
 ## Techniek
 

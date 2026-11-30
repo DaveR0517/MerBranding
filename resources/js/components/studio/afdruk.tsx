@@ -12,20 +12,39 @@ import type { Pagina } from './typen';
 
 type Taak = { pagina: Pagina; W: number; H: number; speelt: boolean };
 
-const volgendBeeld = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+const volgendBeeld = () =>
+    new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 /** Eén bron per video-element in de audiograaf (Web Audio staat maar één koppeling per element toe). */
-const audioBronnen = new WeakMap<HTMLVideoElement, MediaElementAudioSourceNode>();
+const audioBronnen = new WeakMap<
+    HTMLVideoElement,
+    MediaElementAudioSourceNode
+>();
 let audioContext: AudioContext | null = null;
 
-export function opnameFormaat(): { mime: string; extensie: 'webm' | 'mp4' } | null {
-    if (typeof MediaRecorder === 'undefined' || !('captureStream' in HTMLCanvasElement.prototype)) {
+export function opnameFormaat(): {
+    mime: string;
+    extensie: 'webm' | 'mp4';
+} | null {
+    if (
+        typeof MediaRecorder === 'undefined' ||
+        !('captureStream' in HTMLCanvasElement.prototype)
+    ) {
         return null;
     }
 
-    for (const mime of ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a', 'video/mp4']) {
+    for (const mime of [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+        'video/mp4;codecs=avc1,mp4a',
+        'video/mp4',
+    ]) {
         if (MediaRecorder.isTypeSupported(mime)) {
-            return { mime, extensie: mime.startsWith('video/mp4') ? 'mp4' : 'webm' };
+            return {
+                mime,
+                extensie: mime.startsWith('video/mp4') ? 'mp4' : 'webm',
+            };
         }
     }
 
@@ -52,10 +71,20 @@ export function useAfdruk() {
 
     /** Pagina als canvas van precies W bij H pixels. */
     const maakCanvas = useCallback(
-        async (pagina: Pagina, W: number, H: number): Promise<HTMLCanvasElement> => {
+        async (
+            pagina: Pagina,
+            W: number,
+            H: number,
+        ): Promise<HTMLCanvasElement> => {
             await laadPagina(pagina);
             const laag = await teken({ pagina, W, H, speelt: false });
-            const bron = laag.toCanvas({ x: 0, y: 0, width: W, height: H, pixelRatio: 1 });
+            const bron = laag.toCanvas({
+                x: 0,
+                y: 0,
+                width: W,
+                height: H,
+                pixelRatio: 1,
+            });
             const doel = document.createElement('canvas');
             doel.width = W;
             doel.height = H;
@@ -69,11 +98,19 @@ export function useAfdruk() {
 
     /** Neem de pagina op als video: zo lang als de langste video, hooguit `maxSeconden`. */
     const neemOp = useCallback(
-        async (pagina: Pagina, W: number, H: number, maxSeconden: number, opVoortgang: (deel: number) => void): Promise<{ blob: Blob; extensie: 'webm' | 'mp4' }> => {
+        async (
+            pagina: Pagina,
+            W: number,
+            H: number,
+            maxSeconden: number,
+            opVoortgang: (deel: number) => void,
+        ): Promise<{ blob: Blob; extensie: 'webm' | 'mp4' }> => {
             const formaat = opnameFormaat();
 
             if (!formaat) {
-                throw new Error('Deze browser kan geen video opnemen. Gebruik Chrome, Edge of Firefox op een laptop.');
+                throw new Error(
+                    'Deze browser kan geen video opnemen. Gebruik Chrome, Edge of Firefox op een laptop.',
+                );
             }
 
             const videos = await laadPagina(pagina);
@@ -82,7 +119,14 @@ export function useAfdruk() {
                 throw new Error('Er staat geen video in dit ontwerp.');
             }
 
-            const duur = Math.min(maxSeconden, Math.max(...videos.map((v) => (Number.isFinite(v.duration) ? v.duration : maxSeconden))));
+            const duur = Math.min(
+                maxSeconden,
+                Math.max(
+                    ...videos.map((v) =>
+                        Number.isFinite(v.duration) ? v.duration : maxSeconden,
+                    ),
+                ),
+            );
             const laag = await teken({ pagina, W, H, speelt: true });
 
             // Opnamecanvas op exact formaat; de laag van Konva kan een hogere pixeldichtheid hebben.
@@ -114,10 +158,16 @@ export function useAfdruk() {
 
             geluid.stream.getAudioTracks().forEach((t) => stroom.addTrack(t));
 
-            const recorder = new MediaRecorder(stroom, { mimeType: formaat.mime, videoBitsPerSecond: 8_000_000 });
+            const recorder = new MediaRecorder(stroom, {
+                mimeType: formaat.mime,
+                videoBitsPerSecond: 8_000_000,
+            });
             const stukken: Blob[] = [];
-            recorder.ondataavailable = (e) => e.data.size > 0 && stukken.push(e.data);
-            const klaar = new Promise<void>((r) => (recorder.onstop = () => r()));
+            recorder.ondataavailable = (e) =>
+                e.data.size > 0 && stukken.push(e.data);
+            const klaar = new Promise<void>(
+                (r) => (recorder.onstop = () => r()),
+            );
 
             let doorgaan = true;
             const lus = () => {
@@ -160,16 +210,33 @@ export function useAfdruk() {
 
             setTaak(null);
 
-            return { blob: new Blob(stukken, { type: formaat.mime.split(';')[0] }), extensie: formaat.extensie };
+            return {
+                blob: new Blob(stukken, { type: formaat.mime.split(';')[0] }),
+                extensie: formaat.extensie,
+            };
         },
         [teken],
     );
 
     const element = taak ? (
-        <div aria-hidden style={{ position: 'fixed', left: -100000, top: 0, pointerEvents: 'none' }}>
+        <div
+            aria-hidden
+            style={{
+                position: 'fixed',
+                left: -100000,
+                top: 0,
+                pointerEvents: 'none',
+            }}
+        >
             <Stage width={taak.W} height={taak.H}>
                 <Layer ref={laagRef} listening={false}>
-                    <PaginaInhoud pagina={taak.pagina} W={taak.W} H={taak.H} modus="export" speelt={taak.speelt} />
+                    <PaginaInhoud
+                        pagina={taak.pagina}
+                        W={taak.W}
+                        H={taak.H}
+                        modus="export"
+                        speelt={taak.speelt}
+                    />
                 </Layer>
             </Stage>
         </div>
@@ -178,8 +245,19 @@ export function useAfdruk() {
     return { element, maakCanvas, neemOp };
 }
 
-export function naarBlob(canvas: HTMLCanvasElement, soort: 'png' | 'jpg', kwaliteit = 0.92): Promise<Blob> {
-    return new Promise((klaar, fout) => canvas.toBlob((b) => (b ? klaar(b) : fout(new Error('Afbeelding maken mislukt.'))), soort === 'png' ? 'image/png' : 'image/jpeg', kwaliteit));
+export function naarBlob(
+    canvas: HTMLCanvasElement,
+    soort: 'png' | 'jpg',
+    kwaliteit = 0.92,
+): Promise<Blob> {
+    return new Promise((klaar, fout) =>
+        canvas.toBlob(
+            (b) =>
+                b ? klaar(b) : fout(new Error('Afbeelding maken mislukt.')),
+            soort === 'png' ? 'image/png' : 'image/jpeg',
+            kwaliteit,
+        ),
+    );
 }
 
 /** Kleine voorvertoning (JPEG, 360 breed) voor het overzicht. */
