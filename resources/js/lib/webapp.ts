@@ -194,12 +194,17 @@ export async function proefmelding(): Promise<number> {
     return antwoord.ok ? ((await antwoord.json()).verstuurd as number) : 0;
 }
 
-/* Het venster "Zet MEBRANDING op je telefoon": eenmalig, "Later" onthoudt dit apparaat; Account opent het opnieuw. */
-const LATER = 'mebranding-webapp-later';
+/*
+ * Het venster "Zet MEBRANDING op je telefoon": eenmalig, "Later" onthoudt dit apparaat; Account opent het opnieuw.
+ * In de geïnstalleerde app telt een eigen "Later": wie in de browser het installeren uitstelde, krijgt in de app
+ * toch één keer de vraag om meldingen aan te zetten.
+ */
+const later = (): string =>
+    alsApp() ? 'mebranding-meldingen-later' : 'mebranding-webapp-later';
 
 export function laterGekozen(): boolean {
     try {
-        return localStorage.getItem(LATER) !== null;
+        return localStorage.getItem(later()) !== null;
     } catch {
         return false;
     }
@@ -207,7 +212,7 @@ export function laterGekozen(): boolean {
 
 export function kiesLater(): void {
     try {
-        localStorage.setItem(LATER, new Date().toISOString());
+        localStorage.setItem(later(), new Date().toISOString());
     } catch {
         /* privévenster: dan komt het venster de volgende keer terug */
     }
