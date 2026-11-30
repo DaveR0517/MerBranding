@@ -266,13 +266,18 @@ export default function Bedrijf({
                     </Paneel>
                 )}
 
-                {can.beheren && subscription && !company.unlimited_credit && (
-                    <AbonnementWijzigen
-                        bedrijf={id}
-                        huidig={subscription}
-                        plans={plans}
-                    />
-                )}
+                {can.beheren &&
+                    subscription &&
+                    !company.unlimited_credit &&
+                    (!subscription.cancels_on ||
+                        subscription.cancels_on >=
+                            new Date().toISOString().slice(0, 10)) && (
+                        <AbonnementWijzigen
+                            bedrijf={id}
+                            huidig={subscription}
+                            plans={plans}
+                        />
+                    )}
 
                 <Tabs
                     tabs={[

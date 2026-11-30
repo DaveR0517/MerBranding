@@ -27,7 +27,9 @@ class PakkettenController extends Controller
     {
         Gate::authorize('instellingen.beheren');
 
-        $klanten = Subscription::where('status', 'actief')->selectRaw('plan_version_id, count(*) as aantal')->groupBy('plan_version_id')->pluck('aantal', 'plan_version_id');
+        // Klanten die nu op deze versie zitten: een ingeplande wijziging of een beëindigd abonnement telt niet mee.
+        $klanten = Subscription::where('status', 'actief')->whereDate('starts_on', '<=', today()->toDateString())
+            ->where(fn ($q) => $q->whereNull('cancels_on')->orWhereDate('cancels_on', '>=', today()->toDateString()))->selectRaw('plan_version_id, count(*) as aantal')->groupBy('plan_version_id')->pluck('aantal', 'plan_version_id');
 
         return Inertia::render('team/beheer/pakketten', [
             'vandaag' => today()->toDateString(),

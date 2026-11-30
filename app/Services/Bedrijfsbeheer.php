@@ -167,15 +167,17 @@ class Bedrijfsbeheer
     {
         $per = $per->startOfMonth();
         /** @var Subscription|null $huidig */
+        // Het abonnement dat loopt op de dag vóór de ingangsdatum. Een eerder ingeplande wijziging (die op of na $per begint) vervalt hieronder.
         $huidig = $bedrijf->subscriptions()->with('planVersion.plan')->where('status', 'actief')
-            ->where(fn ($q) => $q->whereNull('cancels_on')->orWhereDate('cancels_on', '>=', $per->toDateString()))
+            ->whereDate('starts_on', '<', $per->toDateString())
+            ->where(fn ($q) => $q->whereNull('cancels_on')->orWhereDate('cancels_on', '>=', $per->subDay()->toDateString()))
             ->latest('starts_on')->latest('id')->first();
 
         if (! $huidig) {
             throw ValidationException::withMessages(['plan_id' => 'Dit bedrijf heeft geen lopend abonnement.']);
         }
-        if ($per->lessThanOrEqualTo($huidig->starts_on)) {
-            throw ValidationException::withMessages(['per' => 'Kies een maand na de start van het huidige abonnement.']);
+        if (! $per->isFuture()) {
+            throw ValidationException::withMessages(['per' => 'Kies een maand na deze maand.']);
         }
         $versie = $plan?->currentVersion();
         if ($plan && ! $versie) {
@@ -189,7 +191,7 @@ class Bedrijfsbeheer
             $oud = $huidig->planVersion->plan->name;
             $huidig->update(['cancels_on' => $per->subDay()->toDateString()]);
             // Een eerder ingeplande wijziging na deze datum vervalt.
-            $bedrijf->subscriptions()->whereKeyNot($huidig->id)->whereDate('starts_on', '>=', $per->toDateString())->update(['status' => 'vervallen']);
+            $bedrijf->subscriptions()->whereKeyNot($huidig->id)->where('status', 'actief')->whereDate('starts_on', '>=', $per->toDateString())->update(['status' => 'vervallen']);
             if ($versie) {
                 $bedrijf->subscriptions()->create(['plan_version_id' => $versie->id, 'starts_on' => $per->toDateString()]);
             }
@@ -197,10 +199,16 @@ class Bedrijfsbeheer
             $this->log($door, $bedrijf, $plan ? 'abonnement_gewijzigd' : 'abonnement_opgezegd', null, ['oud' => $oud, 'nieuw' => $nieuw, 'per' => $per->toDateString()]);
 
             $datum = $per->translatedFormat('l j F Y');
-            $eigenaren = $bedrijf->owners()->get()->push($bedrijf->accountManager)->filter()->unique('id');
-            $this->melder->stuur('o-abonnement', $eigenaren, ['oud' => $oud, 'nieuw' => $nieuw, 'datum' => $datum, 'zaak' => $bedrijf->name], route('ondernemer.beheer.abonnement'));
+            $vars = ['oud' => $oud, 'nieuw' => $nieuw, 'datum' => $datum, 'zaak' => $bedrijf->name];
+            $eigenaren = $bedrijf->owners()->get();
+            $this->melder->stuur('o-abonnement', $eigenaren, $vars, route('ondernemer.beheer.abonnement'));
+            // De accountmanager krijgt hetzelfde bericht, met een link naar het bedrijf in het teamportaal.
+            if ($bedrijf->accountManager && ! $eigenaren->contains('id', $bedrijf->accountManager->id)) {
+                $this->melder->stuur('o-abonnement', $bedrijf->accountManager, $vars, route('team.bedrijfsbeheer.toon', $bedrijf));
+            }
 
-            if (! $versie || $versie->price_cents < $huidig->planVersion->price_cents) {
+            $oudePrijs = $huidig->planVersion->plan->currentVersion()?->price_cents ?? $huidig->planVersion->price_cents;
+            if (! $versie || $versie->price_cents < $oudePrijs) {
                 $team = $this->melder->admins()->push($bedrijf->accountManager)->filter()->unique('id');
                 $this->melder->stuur('t-opgezegd', $team, ['zaak' => $bedrijf->name, 'pakket' => $oud, 'datum' => $datum], route('team.bedrijfsbeheer.toon', $bedrijf));
             }

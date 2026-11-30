@@ -140,8 +140,8 @@ class OndernemerBeheerController extends Controller
         Gate::authorize('bedrijven.beheren');
         $data = $request->validate([
             'plan_id' => ['nullable', 'integer', 'exists:plans,id'],
-            'per' => ['required', 'date_format:Y-m', 'after_or_equal:'.now()->format('Y-m')],
-        ], ['per.after_or_equal' => 'Kies deze maand of later.']);
+            'per' => ['required', 'date_format:Y-m', 'after:'.now()->format('Y-m')],
+        ], ['per.after' => 'Kies een maand na deze maand.']);
         $plan = isset($data['plan_id']) ? Plan::findOrFail($data['plan_id']) : null;
         $this->beheer->abonnementWijzigen($bedrijf, $request->user(), $plan, CarbonImmutable::createFromFormat('!Y-m', $data['per']));
 

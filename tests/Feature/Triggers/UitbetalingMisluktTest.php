@@ -42,6 +42,7 @@ test('financieel meldt een uitbetaling als mislukt: creator krijgt de reden, ver
 
     $p = $this->payout->fresh();
     expect($p->status)->toBe('opeisbaar')->and($p->payout_run_id)->toBeNull()->and($p->paid_at)->toBeNull()
+        ->and($this->run->fresh()->total_cents)->toBe(0)
         ->and(ActivityLog::where('event', 'vergoeding_mislukt')->sole()->reason)->toBe('rekeningnummer onbekend');
 
     Notification::assertSentTo($this->sophie->user, PlatformMelding::class, fn ($n) => $n->template->key === 'c-uitbetaling-mislukt'

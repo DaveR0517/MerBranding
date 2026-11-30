@@ -76,3 +76,27 @@ test('goedkoper pakket geeft t-opgezegd; zonder recht of met hetzelfde pakket ka
     $this->actingAs($this->eva)->post($this->url, ['plan_id' => $goedkoper->id, 'per' => '2027-01'])->assertSessionHasNoErrors();
     expect(aboSjablonen($this->admin))->toBe(['t-opgezegd']);
 });
+
+test('een ingeplande wijziging kan nog worden vervangen of met een eerdere opzegging vervallen; deze maand kan niet', function () {
+    $huidig = $this->bloesem->subscriptions()->with('planVersion.plan')->first();
+    [$a, $b] = Plan::all()->reject(fn ($p) => $p->id === $huidig->planVersion->plan_id)->values()->all();
+
+    $this->actingAs($this->eva)->post($this->url, ['plan_id' => $a->id, 'per' => '2027-03'])->assertSessionHasNoErrors();
+    $this->actingAs($this->eva)->post($this->url, ['plan_id' => $b->id, 'per' => '2027-03'])->assertSessionHasNoErrors();
+    expect(Subscription::where('company_id', $this->bloesem->id)->where('status', 'actief')->whereDate('starts_on', '2027-03-01')->sole()->planVersion->plan_id)->toBe($b->id);
+
+    $this->actingAs($this->eva)->post($this->url, ['plan_id' => null, 'per' => '2027-01'])->assertSessionHasNoErrors();
+    $actief = Subscription::where('company_id', $this->bloesem->id)->where('status', 'actief')->get();
+    expect($actief)->toHaveCount(1)->and($actief->first()->cancels_on->toDateString())->toBe('2026-12-31');
+
+    $this->actingAs($this->eva)->post($this->url, ['plan_id' => $a->id, 'per' => '2026-11'])->assertSessionHasErrors('per');
+});
+
+test('de accountmanager krijgt o-abonnement met een link naar het teamportaal', function () {
+    $huidig = $this->bloesem->subscriptions()->with('planVersion.plan')->first();
+    $ander = Plan::all()->first(fn ($p) => $p->id !== $huidig->planVersion->plan_id);
+    $this->actingAs($this->admin)->post($this->url, ['plan_id' => $ander->id, 'per' => '2027-01'])->assertSessionHasNoErrors();
+
+    Notification::assertSentTo($this->eva, PlatformMelding::class, fn ($n) => $n->template->key === 'o-abonnement' && str_contains($n->url, '/team/bedrijven/'));
+    Notification::assertSentTo($this->sanne, PlatformMelding::class, fn ($n) => $n->template->key === 'o-abonnement' && str_contains($n->url, '/ondernemer/abonnement'));
+});

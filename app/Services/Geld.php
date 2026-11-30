@@ -150,9 +150,10 @@ class Geld
         $volgende = self::vrijdag(today()->addDay());
 
         DB::transaction(function () use ($p, $reden, $door, $volgende) {
-            $run = $p->payout_run_id;
+            $run = PayoutRun::find($p->payout_run_id);
             $p->forceFill(['status' => 'opeisbaar', 'paid_at' => null, 'payout_run_id' => null, 'run_on' => $volgende->toDateString()])->save();
-            $this->logSamenwerking($p->collaboration_id, $door, 'vergoeding_mislukt', $reden, ['bedrag' => $p->amount_cents, 'betaalrun' => $run, 'volgende' => $volgende->toDateString()]);
+            $run?->update(['total_cents' => (int) $run->payouts()->sum('amount_cents')]);
+            $this->logSamenwerking($p->collaboration_id, $door, 'vergoeding_mislukt', $reden, ['bedrag' => $p->amount_cents, 'betaalrun' => $run?->run_on->toDateString(), 'volgende' => $volgende->toDateString()]);
             $this->melder->stuur('c-uitbetaling-mislukt', $p->creator->user, [
                 'bedrag' => self::euro($p->amount_cents), 'reden' => $reden, 'datum' => $volgende->translatedFormat('l j F'),
                 'zaak' => $p->collaboration->company->name, 'samenwerking' => $p->collaboration->title, 'nummer' => $p->collaboration->number,
