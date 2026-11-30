@@ -16,6 +16,7 @@ import {
     alsApp,
     installeren,
     kanInstalleren,
+    koppelAanAccount,
     kiesLater,
     laterGekozen,
     meldingenAanzetten,
@@ -123,6 +124,7 @@ export function WebappVenster() {
         if (!actief) {
             return;
         }
+        void koppelAanAccount();
         void ververs(true);
         const handmatig = () => {
             void ververs(false).then(() => setOpen(true));

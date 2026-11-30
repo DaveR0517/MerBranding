@@ -163,8 +163,16 @@ export async function meldingenAanzetten(): Promise<PushStand> {
             userVisibleOnly: true,
             applicationServerKey: sleutelBytes(key) as BufferSource,
         }));
+    const antwoord = await meldAan(abo);
+    meld();
+
+    return antwoord.ok ? 'aan' : 'uit';
+}
+
+function meldAan(abo: PushSubscription): Promise<Response> {
     const json = abo.toJSON();
-    const antwoord = await post(push.abonneren.url(), {
+
+    return post(push.abonneren.url(), {
         endpoint: json.endpoint,
         keys: json.keys,
         contentEncoding: (
@@ -173,9 +181,26 @@ export async function meldingenAanzetten(): Promise<PushStand> {
             ? 'aes128gcm'
             : 'aesgcm',
     });
-    meld();
+}
 
-    return antwoord.ok ? 'aan' : 'uit';
+let gekoppeld = false;
+
+/**
+ * Een apparaat heeft één pushabonnement, ook als er daarna iemand anders inlogt. Daarom meldt de app het bestaande
+ * abonnement bij het openen opnieuw aan bij wie nu ingelogd is; de server zet het apparaat dan op dat account.
+ */
+export async function koppelAanAccount(): Promise<void> {
+    if (gekoppeld || !pushMogelijk() || Notification.permission !== 'granted') {
+        return;
+    }
+    gekoppeld = true;
+    const reg = await navigator.serviceWorker.getRegistration();
+    const abo = await reg?.pushManager.getSubscription();
+    if (abo) {
+        await meldAan(abo).catch(() => {
+            gekoppeld = false;
+        });
+    }
 }
 
 export async function meldingenUitzetten(): Promise<void> {

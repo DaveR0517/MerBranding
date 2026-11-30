@@ -87,3 +87,12 @@ test('een melding gaat als push mee als het sjabloon push aan heeft en het appar
     $this->sophie->fresh()->notifyNow($melding);
     expect($verstuurd)->toHaveCount(1)->and($verstuurd[0][3])->toBe('https://mebranding.nl/app/creator');
 });
+
+test('logt iemand anders in op hetzelfde apparaat, dan gaat het abonnement naar dat account', function () {
+    $ander = User::factory()->create();
+    $this->actingAs($this->sophie)->postJson(APP_WA.'/push/abonneren', ($this->abonnement)($this->sophie, 'zelfde'))->assertOk();
+    $this->actingAs($ander)->postJson(APP_WA.'/push/abonneren', ($this->abonnement)($ander, 'zelfde'))->assertOk();
+
+    expect(PushAbonnement::where('endpoint', 'https://fcm.googleapis.com/fcm/send/zelfde')->sole()->user_id)->toBe($ander->id)
+        ->and(PushAbonnement::where('user_id', $this->sophie->id)->count())->toBe(0);
+});
