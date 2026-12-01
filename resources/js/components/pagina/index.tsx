@@ -160,17 +160,19 @@ export function KaartRaster({
     kolommen?: 2 | 3 | 4;
     className?: string;
 }) {
-    const lg = {
-        2: 'lg:grid-cols-2',
-        3: 'lg:grid-cols-3',
-        4: 'lg:grid-cols-4',
+    // Kolommen volgen de ruimte van de inhoud (dichtstbijzijnde @container), niet de schermbreedte: met de zijbalk
+    // ernaast is een laptopscherm smaller dan het lijkt (ontwerpregel 2b). Zo wordt een kaart nooit platgedrukt of afgekapt.
+    const kolomKlassen = {
+        2: '@3xl:grid-cols-2',
+        3: '@xl:grid-cols-2 @4xl:grid-cols-3',
+        4: '@xl:grid-cols-2 @5xl:grid-cols-4',
     }[kolommen];
 
     return (
         <div
             className={cn(
-                'grid grid-cols-1 gap-3 *:min-w-0 sm:grid-cols-2 md:gap-4',
-                lg,
+                'grid grid-cols-1 gap-3 *:min-w-0 md:gap-4',
+                kolomKlassen,
                 className,
             )}
         >

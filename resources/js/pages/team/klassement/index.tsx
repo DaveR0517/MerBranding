@@ -359,7 +359,7 @@ export default function Klassement(props: Props) {
                         ) : (
                             <>
                                 <div
-                                    className="lg:hidden"
+                                    className="@5xl:hidden"
                                     data-test="ranglijst-mobiel"
                                 >
                                     <MeerLijst
@@ -460,7 +460,7 @@ export default function Klassement(props: Props) {
                                     </MeerLijst>
                                 </div>
 
-                                <div className="hidden overflow-x-auto rounded-xl border bg-card lg:block">
+                                <div className="hidden overflow-x-auto rounded-xl border bg-card @5xl:block">
                                     <table
                                         className="w-full text-sm"
                                         data-test="ranglijst"
@@ -476,7 +476,7 @@ export default function Klassement(props: Props) {
                                                 <th className="px-3 py-3 font-semibold">
                                                     Niveau
                                                 </th>
-                                                <th className="px-3 py-3 font-semibold">
+                                                <th className="hidden px-3 py-3 font-semibold @7xl:table-cell">
                                                     Soort
                                                 </th>
                                                 <th className="px-3 py-3 text-right font-semibold">
@@ -490,7 +490,7 @@ export default function Klassement(props: Props) {
                                                         {naam}
                                                     </th>
                                                 ))}
-                                                <th className="px-3 py-3 text-right font-semibold">
+                                                <th className="hidden px-3 py-3 text-right font-semibold @7xl:table-cell">
                                                     Samenw.
                                                 </th>
                                                 <th className="px-3 py-3 font-semibold">
@@ -526,7 +526,7 @@ export default function Klassement(props: Props) {
                                                             {r.level_name}
                                                         </Label>
                                                     </td>
-                                                    <td className="px-3 py-3 whitespace-nowrap text-muted-foreground">
+                                                    <td className="hidden px-3 py-3 whitespace-nowrap text-muted-foreground @7xl:table-cell">
                                                         {soorten[r.kind] ??
                                                             r.kind}
                                                     </td>
@@ -549,7 +549,7 @@ export default function Klassement(props: Props) {
                                                                   )}
                                                         </td>
                                                     ))}
-                                                    <td className="px-3 py-3 text-right tabular-nums">
+                                                    <td className="hidden px-3 py-3 text-right tabular-nums @7xl:table-cell">
                                                         {r.afgerond}
                                                     </td>
                                                     <td className="px-3 py-3">

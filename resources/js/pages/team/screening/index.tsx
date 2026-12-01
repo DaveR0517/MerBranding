@@ -92,7 +92,7 @@ export default function Index({
                                                 </Label>
                                             )}
                                         </span>
-                                        <span className="mt-0.5 block text-muted-foreground">
+                                        <span className="mt-0.5 block break-words text-muted-foreground">
                                             {[l.city, l.email]
                                                 .filter(Boolean)
                                                 .join(' · ')}

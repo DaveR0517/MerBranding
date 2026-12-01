@@ -55,13 +55,14 @@ export default function Cursusdagen({
                     </p>
                 )}
 
-                <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
-                    <div>
+                <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+                    {/* Tabel of kaartjes volgt de breedte van deze kolom, niet die van het scherm (ontwerpregel 2b). */}
+                    <div className="@container min-w-0">
                         {days.length === 0 ? (
                             <Leeg titel="Nog geen cursusdagen. Plan de eerste hiernaast." />
                         ) : (
                             <>
-                                <ul className="space-y-2 md:hidden">
+                                <ul className="space-y-2 @2xl:hidden">
                                     {days.map((d) => (
                                         <li key={d.id}>
                                             <Link
@@ -86,7 +87,7 @@ export default function Cursusdagen({
                                         </li>
                                     ))}
                                 </ul>
-                                <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
+                                <div className="hidden overflow-x-auto rounded-xl border bg-card @2xl:block">
                                     <table className="w-full text-sm">
                                         <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                             <tr>

@@ -135,14 +135,15 @@ export default function Creators({
                     omschrijving={`${creators.length} ${creators.length === 1 ? 'creator' : 'creators'}`}
                 />
 
-                <div className="grid gap-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
-                    <div>
+                <div className="grid grid-cols-1 gap-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
+                    {/* Tabel of kaartjes volgt de breedte van deze kolom, niet die van het scherm (ontwerpregel 2b). */}
+                    <div className="@container min-w-0">
                         {creators.length === 0 ? (
                             <Leeg titel="Nog geen creators." />
                         ) : (
                             <>
                                 <ul
-                                    className="space-y-2 md:hidden"
+                                    className="space-y-2 @3xl:hidden"
                                     data-test="creators"
                                 >
                                     {creators.map((c) => (
@@ -215,7 +216,7 @@ export default function Creators({
                                         </li>
                                     ))}
                                 </ul>
-                                <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
+                                <div className="hidden overflow-x-auto rounded-xl border bg-card @3xl:block">
                                     <table className="w-full text-sm">
                                         <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                             <tr>

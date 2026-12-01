@@ -120,10 +120,10 @@ function AccountKaart({
 
     return (
         <section
-            className="flex h-full flex-col gap-3 rounded-xl border bg-card p-4 md:p-5"
+            className="@container flex h-full flex-col gap-3 rounded-xl border bg-card p-4 md:p-5"
             data-test={`koppeling-${a.platform}`}
         >
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                     <h2 className="font-heading text-lg font-extrabold">
                         {a.naam}
@@ -145,7 +145,7 @@ function AccountKaart({
                 </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-2 text-sm">
+            <dl className="grid grid-cols-1 gap-2 text-sm @xs:grid-cols-2">
                 <div>
                     <dt className="text-xs font-semibold text-muted-foreground uppercase">
                         Laatste synchronisatie

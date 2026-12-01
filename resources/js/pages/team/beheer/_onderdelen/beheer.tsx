@@ -42,7 +42,7 @@ export function Keuzes({
     uitleg?: Record<string, string>;
 }) {
     return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">
             {opties.map((o) => {
                 const id = `${naam}-${o.replace(/\s+/g, '-').toLowerCase()}`;
                 const dicht = uit.includes(o);

@@ -145,7 +145,7 @@ function Rij({
 
     return (
         <li
-            className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center md:px-5"
+            className="flex flex-wrap items-center gap-3 px-4 py-4 md:px-5"
             data-test="gebruiker"
         >
             <span
@@ -154,7 +154,7 @@ function Rij({
             >
                 {initialen(u.name)}
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-48 flex-1">
                 <p className="font-semibold">
                     {u.name}{' '}
                     {jij && (
