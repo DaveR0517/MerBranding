@@ -60,7 +60,10 @@ export default function Logboek({ entries }: { entries: Regel[] }) {
                     <Leeg titel="Nog niets vastgelegd." />
                 ) : (
                     <>
-                        <ol className="space-y-2 md:hidden" data-test="logboek">
+                        <ol
+                            className="space-y-2 @3xl:hidden"
+                            data-test="logboek"
+                        >
                             {entries.map((r, i) => (
                                 <li
                                     key={i}
@@ -79,7 +82,7 @@ export default function Logboek({ entries }: { entries: Regel[] }) {
                                 </li>
                             ))}
                         </ol>
-                        <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
+                        <div className="hidden overflow-x-auto rounded-xl border bg-card @3xl:block">
                             <table className="w-full text-sm">
                                 <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                     <tr>

@@ -148,7 +148,7 @@ export default function Planning({
                             </button>
                         ))}
                     </div>
-                    <label className="grid min-w-0 flex-1 gap-1 text-xs font-semibold sm:flex-none">
+                    <label className="grid min-w-0 basis-full gap-1 text-xs font-semibold sm:flex-none sm:basis-auto">
                         Datum
                         <input
                             type="date"

@@ -145,7 +145,7 @@ export default function Mediabibliotheek({
                                         <Button
                                             asChild
                                             variant="outline"
-                                            className="w-full"
+                                            className="h-auto min-h-9 w-full flex-wrap py-2 whitespace-normal"
                                         >
                                             <a href={v.download_url}>
                                                 <Download /> Origineel

@@ -337,7 +337,7 @@ export default function Financieel({
                                     <Label kleur="amber">VOORSTEL</Label>
                                 )}
                             </dt>
-                            <dd className="mt-1 text-sm text-muted-foreground">
+                            <dd className="mt-1 text-sm break-words text-muted-foreground">
                                 {settings.unused_credit === 'vervallen'
                                     ? 'Vervalt op de 1e van de maand.'
                                     : 'Gaat mee naar de volgende maand.'}{' '}
@@ -350,7 +350,7 @@ export default function Financieel({
                             <dt className="text-sm font-semibold">
                                 Gegevens op de factuur
                             </dt>
-                            <dd className="mt-1 text-sm text-muted-foreground">
+                            <dd className="mt-1 text-sm break-words text-muted-foreground">
                                 KvK-nummer, adres, btw-nummer en IBAN van
                                 MEBRANDING zijn nog placeholders.
                             </dd>
