@@ -50,7 +50,7 @@ export default function Logboek({ entries }: { entries: Regel[] }) {
     return (
         <>
             <Head title="Logboek" />
-            <Pagina>
+            <Pagina breed>
                 <PaginaKop
                     titel="Logboek"
                     omschrijving="Wie deed wat en wanneer. De laatste 300 gebeurtenissen, nieuwste eerst."

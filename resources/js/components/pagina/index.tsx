@@ -16,16 +16,20 @@ import { cn } from '@/lib/utils';
 export function Pagina({
     children,
     smal = false,
+    breed = false,
     className,
 }: {
     children: ReactNode;
     smal?: boolean;
+    /** Lijsten en tabellen: gebruik de ruimte van een groot scherm (tot 1600 px) in plaats van 1280 px. */
+    breed?: boolean;
     className?: string;
 }) {
     return (
         <div
             className={cn(
-                'mx-auto w-full max-w-7xl space-y-5 px-4 py-5 md:space-y-6 md:px-6 md:py-6',
+                'mx-auto w-full space-y-5 px-4 py-5 md:space-y-6 md:px-6 md:py-6',
+                breed ? 'max-w-[100rem]' : 'max-w-7xl',
                 smal && '*:max-w-3xl',
                 className,
             )}

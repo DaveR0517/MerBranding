@@ -4,6 +4,7 @@ import { cursusdag, cursusdagen, inzendingen } from '@/routes/team/academy';
 import { dagDatum } from '../../academy/_onderdelen/onderdelen';
 import type { Dag } from '../../academy/_onderdelen/types';
 import { Leeg, Pagina, PaginaKop } from '@/components/pagina';
+import { Button } from '@/components/ui/button';
 import { Paneel } from '../_onderdelen/basis';
 import { DagStatus, Tabs } from './_onderdelen/academy';
 import { DagFormulier } from './_onderdelen/dag-formulier';
@@ -29,10 +30,16 @@ export default function Cursusdagen({
     return (
         <>
             <Head title="Cursusdagen" />
-            <Pagina>
+            <Pagina breed>
                 <PaginaKop
                     titel="Cursusdagen"
                     omschrijving="MEBRANDING Academy: cursusdagen voor creators op locatie bij ondernemers."
+                    acties={
+                        // Op een kleiner scherm staat het formulier onder de tabel, zodat de tabel de hele breedte krijgt.
+                        <Button asChild className="@7xl:hidden">
+                            <a href="#nieuw">Nieuwe cursusdag</a>
+                        </Button>
+                    }
                 />
                 <Tabs />
                 {(open_exams > 0 || open_submissions > 0) && (
@@ -55,14 +62,14 @@ export default function Cursusdagen({
                     </p>
                 )}
 
-                <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+                <div className="grid grid-cols-1 gap-5 @7xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
                     {/* Tabel of kaartjes volgt de breedte van deze kolom, niet die van het scherm (ontwerpregel 2b). */}
                     <div className="@container min-w-0">
                         {days.length === 0 ? (
-                            <Leeg titel="Nog geen cursusdagen. Plan de eerste hiernaast." />
+                            <Leeg titel="Nog geen cursusdagen. Plan de eerste met het formulier." />
                         ) : (
                             <>
-                                <ul className="space-y-2 @2xl:hidden">
+                                <ul className="space-y-2 @3xl:hidden">
                                     {days.map((d) => (
                                         <li key={d.id}>
                                             <Link
@@ -87,7 +94,7 @@ export default function Cursusdagen({
                                         </li>
                                     ))}
                                 </ul>
-                                <div className="hidden overflow-x-auto rounded-xl border bg-card @2xl:block">
+                                <div className="hidden overflow-x-auto rounded-xl border bg-card @3xl:block">
                                     <table className="w-full text-sm">
                                         <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                             <tr>
