@@ -221,7 +221,7 @@ export function InloggenAls({
         <button
             type="button"
             onClick={() => router.post(inloggenAls.url(userId))}
-            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold text-violet hover:border-violet"
+            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold whitespace-nowrap text-violet hover:border-violet"
             aria-label={`Inloggen als ${naam}`}
             data-test="inloggen-als"
         >

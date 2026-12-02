@@ -129,13 +129,23 @@ export default function Creators({
     return (
         <>
             <Head title="Creators" />
-            <Pagina>
+            <Pagina breed>
                 <PaginaKop
                     titel="Creators"
                     omschrijving={`${creators.length} ${creators.length === 1 ? 'creator' : 'creators'}`}
+                    acties={
+                        can.beheren && (
+                            // Op een kleiner scherm staat het formulier onder de tabel, zodat de tabel de hele breedte krijgt.
+                            <Button asChild className="@7xl:hidden">
+                                <a href="#creator-toevoegen">
+                                    Creator toevoegen
+                                </a>
+                            </Button>
+                        )
+                    }
                 />
 
-                <div className="grid grid-cols-1 gap-5 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
+                <div className="grid grid-cols-1 gap-5 @7xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
                     {/* Tabel of kaartjes volgt de breedte van deze kolom, niet die van het scherm (ontwerpregel 2b). */}
                     <div className="@container min-w-0">
                         {creators.length === 0 ? (
@@ -220,28 +230,25 @@ export default function Creators({
                                     <table className="w-full text-sm">
                                         <thead className="bg-muted/60 text-left text-xs tracking-wide text-muted-foreground uppercase">
                                             <tr>
-                                                <th className="px-4 py-3 font-semibold">
+                                                <th className="px-3 py-3 font-semibold">
                                                     Naam
                                                 </th>
-                                                <th className="px-4 py-3 font-semibold">
+                                                <th className="px-3 py-3 font-semibold">
                                                     Niveau
                                                 </th>
-                                                <th className="px-4 py-3 font-semibold">
+                                                <th className="px-3 py-3 font-semibold">
                                                     Plaats
                                                 </th>
-                                                <th className="px-4 py-3 font-semibold">
-                                                    Leeftijd
-                                                </th>
-                                                <th className="px-4 py-3 font-semibold">
+                                                <th className="px-3 py-3 font-semibold">
                                                     Kanalen
                                                 </th>
-                                                <th className="px-4 py-3 text-right font-semibold">
+                                                <th className="px-3 py-3 text-right font-semibold">
                                                     Klussen
                                                 </th>
-                                                <th className="px-4 py-3 font-semibold">
+                                                <th className="px-3 py-3 font-semibold">
                                                     Status
                                                 </th>
-                                                <th className="px-4 py-3">
+                                                <th className="px-3 py-3">
                                                     <span className="sr-only">
                                                         Acties
                                                     </span>
@@ -251,24 +258,29 @@ export default function Creators({
                                         <tbody className="divide-y">
                                             {creators.map((c) => (
                                                 <tr key={c.id}>
-                                                    <td className="px-4 py-3">
+                                                    <td className="px-3 py-3">
                                                         <span className="font-semibold">
                                                             {c.name}
                                                         </span>
-                                                        <span className="block text-xs text-muted-foreground">
+                                                        <span
+                                                            className="block max-w-56 truncate text-xs text-muted-foreground"
+                                                            title={c.email}
+                                                        >
                                                             {c.email}
                                                         </span>
                                                     </td>
-                                                    <td className="px-4 py-3">
+                                                    <td className="px-3 py-3">
                                                         <Label>{c.level}</Label>
                                                     </td>
-                                                    <td className="px-4 py-3">
+                                                    <td className="px-3 py-3">
                                                         {c.city ?? '-'}
+                                                        {c.age !== null && (
+                                                            <span className="block text-xs text-muted-foreground">
+                                                                {c.age} jaar
+                                                            </span>
+                                                        )}
                                                     </td>
-                                                    <td className="px-4 py-3">
-                                                        {c.age ?? '-'}
-                                                    </td>
-                                                    <td className="px-4 py-3 text-xs">
+                                                    <td className="px-3 py-3 text-xs">
                                                         {c.instagram && (
                                                             <ProfielLink
                                                                 platform="instagram"
@@ -294,10 +306,10 @@ export default function Creators({
                                                                 </span>
                                                             )}
                                                     </td>
-                                                    <td className="px-4 py-3 text-right font-mono">
+                                                    <td className="px-3 py-3 text-right font-mono">
                                                         {c.jobs}
                                                     </td>
-                                                    <td className="px-4 py-3">
+                                                    <td className="px-3 py-3">
                                                         <Label
                                                             kleur={
                                                                 statusKleur[
@@ -308,7 +320,7 @@ export default function Creators({
                                                             {c.status}
                                                         </Label>
                                                     </td>
-                                                    <td className="px-4 py-3 text-right">
+                                                    <td className="px-3 py-3 text-right">
                                                         <InloggenAls
                                                             userId={c.user_id}
                                                             naam={c.name}

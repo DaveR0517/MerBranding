@@ -201,7 +201,7 @@ export default function Klassement(props: Props) {
     return (
         <>
             <Head title="Klassement" />
-            <Pagina>
+            <Pagina breed>
                 <PaginaKop
                     titel="Klassement"
                     omschrijving={`Score over de laatste ${instellingen.periode_dagen} dagen.${bijgewerkt ? ` Bijgewerkt ${datumTijd(bijgewerkt)}.` : ''} Volgende herberekening ${datum(herberekening)} (voorstel).`}
