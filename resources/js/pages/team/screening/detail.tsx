@@ -77,6 +77,7 @@ function veldNaam(sleutel: string): string {
         niches: 'Niches',
         geboortedatum: 'Geboortedatum',
         certificaat: 'Academy-certificaat',
+        'werk-link': 'Link naar werk',
     };
     const kanaal = sleutel.match(/^(\w+)-(naam|volgers|zakelijk)$/);
     if (kanaal) {
@@ -157,6 +158,27 @@ export default function Detail({
                                     Woonplaats
                                 </dt>
                                 <dd>{lead.city ?? 'Niet opgegeven'}</dd>
+                                <dt className="text-muted-foreground">
+                                    Link naar werk
+                                </dt>
+                                <dd className="break-all">
+                                    {lead.work_link ? (
+                                        <a
+                                            href={lead.work_link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="font-semibold text-violet underline"
+                                            data-test="werk-link"
+                                        >
+                                            {lead.work_link.replace(
+                                                /^https?:\/\//,
+                                                '',
+                                            )}
+                                        </a>
+                                    ) : (
+                                        'Niet opgegeven'
+                                    )}
+                                </dd>
                                 <dt className="text-muted-foreground">
                                     Toestemming
                                 </dt>

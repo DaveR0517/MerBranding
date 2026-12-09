@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Team;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Site\LeadController;
 use App\Models\ActivityLog;
 use App\Models\CreatorProfiel;
 use App\Models\Lead;
@@ -125,6 +126,7 @@ class ScreeningController extends Controller
         return [
             'id' => $l->id, 'name' => $l->name, 'email' => $l->email, 'city' => $l->city, 'status' => $l->status,
             'kind' => $data['soort'] ?? null,
+            'work_link' => $data[LeadController::WERK_LINK] ?? null,
             'channels' => collect(['tiktok', 'instagram', 'youtube', 'facebook', 'snapchat'])
                 ->filter(fn ($k) => filled($data["{$k}-naam"] ?? null))
                 ->map(fn ($k) => ['platform' => $k, 'handle' => (string) $data["{$k}-naam"], 'followers' => $data["{$k}-volgers"] ?? null, 'business' => (bool) ($data["{$k}-zakelijk"] ?? false)])

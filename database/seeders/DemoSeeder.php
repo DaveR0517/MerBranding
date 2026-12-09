@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Company;
 use App\Models\Creator;
+use App\Models\CreatorProfiel;
 use App\Models\CreditLedger;
 use App\Models\Plan;
 use App\Models\User;
@@ -67,9 +68,16 @@ class DemoSeeder extends Seeder
     {
         $user = $this->gebruiker($naam, $login, 'Creator');
 
-        return Creator::firstOrCreate(['user_id' => $user->id], [
+        $creator = Creator::firstOrCreate(['user_id' => $user->id], [
             'level' => $niveau, 'kind' => 'beide', 'niches' => ['Eten en drinken'], 'birthdate' => $geboren,
             'city' => $plaats, 'instagram' => $instagram, 'status' => 'actief',
         ]);
+        // De democreators werken al: hun welkom-wizard is af, zodat ze in de matchlijst staan en het portaal direct opent.
+        $profiel = CreatorProfiel::van($creator);
+        if (! $profiel->wizard_af_at) {
+            $profiel->forceFill(['wizard_stap' => 4, 'ervaring' => 'ja', 'wizard_af_at' => now()])->save();
+        }
+
+        return $creator;
     }
 }

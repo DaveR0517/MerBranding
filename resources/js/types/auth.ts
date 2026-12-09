@@ -19,6 +19,8 @@ export type Auth = {
     permissions: string[];
     is_super_admin: boolean;
     impersonating: boolean;
+    /** Creator met een welkom-wizard die nog niet af is: de webapp-pop-up komt dan niet vanzelf op. */
+    wizard_open?: boolean;
     /** Alleen bij meer dan één omgeving, bijvoorbeeld een teamlid met een eigen zaak. */
     omgevingen: { key: Portal; naam: string; url: string }[];
 };

@@ -6,6 +6,7 @@ use App\Models\KanaalGesprek;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\Gmail\Postvakken;
+use App\Services\Welkomwizard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Middleware;
@@ -52,6 +53,9 @@ class HandleInertiaRequests extends Middleware
                 'permissions' => $this->rechten($request),
                 'is_super_admin' => $request->user()?->hasRole('Super Admin') ?? false,
                 'impersonating' => $request->session()->has('inloggen_als_van'),
+                // Creator zonder afgeronde welkom-wizard: de webapp-pop-up komt dan niet vanzelf op (de wizard heeft die stap).
+                'wizard_open' => fn () => $this->omgeving($request) === 'creator' && $request->user()?->creator
+                    && ! app(Welkomwizard::class)->af($request->user()->creator),
             ],
             'unread' => fn () => $request->user()?->unreadNotifications()->count() ?? 0,
             'tellers' => fn () => $this->tellers($request),

@@ -62,6 +62,7 @@ class TeamController extends Controller
         'abonnement' => ['team.bedrijfsbeheer.toon', 'company_id'],
         'rechten_verlengen' => ['team.content.bedrijf', 'company_id'],
         'radar_interesse' => ['team.content.radar', null],
+        'voorbeeld-sturen' => ['team.creators', null],
     ];
 
     public function samenwerkingen(Request $request): Response

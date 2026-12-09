@@ -26,7 +26,7 @@ beforeEach(function () {
 test('een nieuwe aanmelding als creator geeft een screeningtaak in de werkvoorraad', function () {
     $this->post('http://mebranding.test/aanmelden-creator', [
         'voornaam' => 'Lotte', 'achternaam' => 'Kramer', 'email' => 'lotte@voorbeeld.nl', 'woonplaats' => 'Harlingen',
-        'geboortedatum' => now()->subYears(25)->toDateString(), 'akkoord' => '1',
+        'geboortedatum' => now()->subYears(25)->toDateString(), 'werk-link' => 'https://tiktok.com/@lotte/video/1', 'akkoord' => '1',
     ])->assertSessionHasNoErrors();
 
     $taak = Task::where('type', 'screening')->sole();
@@ -83,9 +83,10 @@ test('goedkeuren maakt een actieve creator, stuurt de welkomstmelding met wachtw
         ->and($log->reason)->toBe('Mooi voorbeeldwerk, accounts in orde.')
         ->and($log->data['niveau'])->toBe('bronze');
 
-    // Na de wachtwoordlink (e-mail bevestigd) komt de nieuwe creator in zijn omgeving.
+    // Na de wachtwoordlink (e-mail bevestigd) komt de nieuwe creator in zijn omgeving, eerst in de welkom-wizard.
     $user->markEmailAsVerified();
-    $this->actingAs($user)->get($this->app_.'/creator/start')->assertOk();
+    $this->actingAs($user)->get($this->app_.'/creator/start')->assertRedirect($this->app_.'/creator/welkom');
+    $this->actingAs($user)->get($this->app_.'/creator/welkom')->assertOk();
 });
 
 test('aanvulling vragen mailt de aanmelder zonder account en zet de status', function () {
@@ -151,7 +152,8 @@ test('zonder maildienst ziet het team de uitnodigingslink, en daarmee komt de cr
     $lotte = User::where('email', 'lotte@voorbeeld.nl')->sole();
     $this->assertAuthenticatedAs($lotte);
     expect($lotte->fresh()->hasVerifiedEmail())->toBeTrue();
-    $this->get($this->app_.'/creator')->assertOk();
+    $this->get($this->app_.'/creator')->assertRedirect($this->app_.'/creator/welkom');
+    $this->get($this->app_.'/creator/welkom')->assertOk();
 });
 
 test('met een maildienst komt er geen uitnodigingslink in beeld', function () {

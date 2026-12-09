@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Models\Concerns\HeeftHerinneringen;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Creator extends Model
 {
@@ -23,6 +25,17 @@ class Creator extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function profiel(): HasOne
+    {
+        return $this->hasOne(CreatorProfiel::class);
+    }
+
+    /** Creators met een afgeronde welkom-wizard (App\Services\Welkomwizard): alleen zij kunnen worden uitgenodigd. */
+    public function scopeWizardAf(Builder $query): Builder
+    {
+        return $query->whereHas('profiel', fn ($q) => $q->whereNotNull('wizard_af_at'));
     }
 
     public function collaborations(): HasMany
@@ -54,6 +67,12 @@ class Creator extends Model
     public function feeCents(): int
     {
         return (int) config("mebranding.levels.{$this->level}.fee_cents", 0);
+    }
+
+    /** Wat de creator per samenwerking krijgt, zoals op het overzicht en in de welkom-wizard. */
+    public function beloning(): string
+    {
+        return $this->feeCents() > 0 ? 'Gratis bezoek en € '.number_format($this->feeCents() / 100, 0, ',', '.').' per samenwerking' : 'Gratis bezoek per samenwerking';
     }
 
     public function points(): int

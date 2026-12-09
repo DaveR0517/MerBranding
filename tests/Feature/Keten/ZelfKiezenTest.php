@@ -39,6 +39,8 @@ beforeEach(function () {
         'data' => ['soort' => 'ugc', 'geboortedatum' => now()->subYears(30)->toDateString(), 'instagram-naam' => 'marieke.maakt']]);
     $this->marieke = app(Screening::class)->goedkeuren($lead->fresh(), ($this->wie)('ruben'), 'bronze', 'Sterk portfolio');
     $this->marieke->user->markEmailAsVerified();
+    // Marieke rondt de welkom-wizard af: pas dan staat ze in de matchlijst.
+    $this->marieke->profiel->forceFill(['ervaring' => 'ja', 'wizard_af_at' => now()])->save();
 
     $this->aanvraag = fn (array $extra) => $this->actingAs($this->eigenaar)->post(APP_ZK.'/ondernemer/samenwerkingen', $extra + [
         'location_id' => $this->zaak->locations()->value('id'), 'title' => 'Unlimited Shared Dining + 2 drankjes',

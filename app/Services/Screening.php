@@ -73,12 +73,17 @@ class Screening
                 'niches' => $this->niches($data['niches'] ?? []),
                 'birthdate' => $data['geboortedatum'] ?? null,
                 'city' => $lead->city,
-                'instagram' => $this->handle($data['instagram-naam'] ?? null),
-                'tiktok' => $this->handle($data['tiktok-naam'] ?? null),
+                'instagram' => CreatorProfiel::handle($data['instagram-naam'] ?? null),
+                'tiktok' => CreatorProfiel::handle($data['tiktok-naam'] ?? null),
                 'status' => 'actief',
             ]);
             $profiel = CreatorProfiel::van($creator);
             $profiel->radius_km ??= is_numeric($data['straal'] ?? null) ? (int) $data['straal'] : null;
+            // Link naar werk uit het formulier: de eerste portfoliolink (de welkom-wizard toont hem voorgevuld).
+            $werk = $data[LeadController::WERK_LINK] ?? null;
+            if (filled($werk) && ! in_array($werk, $profiel->portfolio_links ?? [], true)) {
+                $profiel->portfolio_links = [$werk, ...($profiel->portfolio_links ?? [])];
+            }
             $profiel->save();
 
             $lead->update(['status' => 'creator']);
@@ -145,12 +150,5 @@ class Screening
         return collect((array) $niches)
             ->map(fn ($n) => CreatorProfiel::NICHES[$n] ?? (in_array($n, CreatorProfiel::NICHES, true) ? $n : null))
             ->filter()->unique()->values()->all();
-    }
-
-    private function handle(?string $naam): ?string
-    {
-        $naam = trim((string) $naam);
-
-        return $naam === '' ? null : '@'.ltrim($naam, '@');
     }
 }

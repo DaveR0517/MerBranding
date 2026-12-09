@@ -73,6 +73,26 @@ Bij het aanleveren vink je aan dat je dit gedaan hebt. Het team controleert het.
 MD,
             ],
             [
+                // Ook in de welkom-wizard (App\Services\Welkomwizard::FILMGIDS) en als menupunt Filmgids: één tekst.
+                'slug' => 'filmgids',
+                'title' => 'Filmgids: zo maak je een goede video',
+                'category' => "Video's en rechten",
+                'audiences' => ['creator', 'team'],
+                'body' => <<<'MD'
+**Formaat.** Eén video van 30 tot 60 seconden, verticaal 9:16, minimaal 1080 × 1920, als MP4 zonder watermerk.
+
+**De eerste 3 seconden.** Begin met een vraag, een reactie of een opvallend shot. Laat daarna zien wat je belooft.
+
+**Beeld en geluid.** Lens schoon, stabiel filmen, tik om scherp te stellen. Wissel overzicht af met close-ups. Druk? Neem je voice-over later op.
+
+**Ondertitels.** Ondertitel alles wat je zegt en controleer de naam van de zaak. Kijk je video één keer zonder geluid terug.
+
+**Andere gasten.** Film vooral jezelf, je gezelschap en je tafel. Vraag toestemming voordat iemand anders herkenbaar in beeld komt.
+
+Twijfel je? Mail Eline via eline@mebranding.nl of stel je vraag bij Help.
+MD,
+            ],
+            [
                 'slug' => 'video-aanleveren',
                 'title' => 'Hoe lever ik mijn video aan?',
                 'category' => "Video's en rechten",

@@ -43,7 +43,8 @@ class Matchlijst
     {
         $geweigerd = $c ? $c->invitations()->where('answer', 'geweigerd')->pluck('creator_id')->all() : [];
 
-        return Creator::with('user')->where('status', 'actief')->get()
+        // Alleen creators met een afgeronde welkom-wizard (profiel, ervaring en de getekende raamovereenkomst).
+        return Creator::with('user')->where('status', 'actief')->wizardAf()->get()
             ->map(function (Creator $cr) use ($c, $geweigerd) {
                 $redenen = [];
                 $blokkade = null;

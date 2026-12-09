@@ -26,7 +26,7 @@ class CreatorController extends Controller
 
         return Inertia::render('creator/overzicht', [
             'raamovereenkomst_getekend' => Signature::where('user_id', $request->user()->id)->where('agreement', 'raamovereenkomst')->exists(),
-            'creator' => ['name' => $request->user()->name, 'level' => $creator->levelName(), 'reward' => $creator->feeCents() > 0 ? 'Gratis bezoek en € '.number_format($creator->feeCents() / 100, 0, ',', '.').' per samenwerking' : 'Gratis bezoek per samenwerking'],
+            'creator' => ['name' => $request->user()->name, 'level' => $creator->levelName(), 'reward' => $creator->beloning()],
             'invitations' => $creator->invitations()->with('collaboration.company', 'collaboration.location')->whereNull('answer')->where('expires_at', '>', now())->get()
                 ->map(fn (Invitation $i) => [
                     'id' => $i->id, 'collaboration_id' => $i->collaboration_id, 'company' => $i->collaboration->company->name,

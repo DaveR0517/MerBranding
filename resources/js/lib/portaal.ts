@@ -87,7 +87,7 @@ const SECTIES: Partial<
             'Koppelingen',
             'Mijn academy',
         ],
-        Hulp: ['Vriend uitnodigen', 'Help'],
+        Hulp: ['Vriend uitnodigen', 'Filmgids', 'Help'],
     },
 };
 

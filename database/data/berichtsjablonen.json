@@ -42,6 +42,7 @@
    "samenwerking",
    "score",
    "soort",
+   "stappen",
    "sterren",
    "tijd",
    "toelichting",
@@ -72,7 +73,7 @@
    "Abonnement en geld",
    "Teamsignalen"
   ],
-  "aantal": 110,
+  "aantal": 111,
   "kanaalregel": {
    "verplicht": "Altijd per mail: vaste afspraken, bevestigingen, account, geld en juridisch (besluit Dave 25-11-2026).",
    "aan": "Per mail, de ontvanger kan het uitzetten.",
@@ -1811,10 +1812,10 @@
     "stappen": [
      "Kies je wachtwoord via de knop hieronder. Je logt in met {email}.",
      "Zet MEBRANDING op het beginscherm van je telefoon en zet meldingen aan. Zo zie je een nieuwe klus als eerste.",
-     "Rond je checklist af: profiel, raamovereenkomst en uitbetaalgegevens."
+     "Rond in 3 minuten de welkom-wizard af, daarna kun je je eerste klus krijgen."
     ]
    },
-   "push": "Welkom bij MEBRANDING. Rond je checklist af.",
+   "push": "Welkom bij MEBRANDING. Rond de welkom-wizard af.",
    "inapp": "Goedgekeurd. Start op {niveau}.",
    "bron": "FO §3.6",
    "status": "FO",
@@ -1826,6 +1827,43 @@
     "niveau": "Bronze"
    },
    "vorm": "welkom"
+  },
+  {
+   "id": "c-wizard-herinnering",
+   "rol": "c",
+   "rolnaam": "Creator",
+   "soort": "Creator en niveau",
+   "gebeurtenis": "Welkom-wizard 2 dagen na het aanmaken van het account nog niet af",
+   "ontvanger": "Creator",
+   "moment": "2 dagen na het aanmaken van het account, één keer",
+   "kanalen": {
+    "inapp": "verplicht",
+    "email": "vangnet",
+    "push": "aan"
+   },
+   "uitzetten": "Nee",
+   "onderwerp": "Nog {aantal} stappen tot je eerste klus",
+   "email": {
+    "aanhef": "Hoi {voornaam},",
+    "alineas": [
+     "Je bent er bijna. Rond de welkom-wizard af, dan kunnen we je uitnodigen voor klussen bij jou in de buurt.",
+     "Nog open: {stappen}.",
+     "Twijfel je over filmen? Lees de filmgids of mail Eline via eline@mebranding.nl."
+    ],
+    "knop": "Wizard afronden",
+    "deeplink": "CreatorWelkom"
+   },
+   "push": "Nog {aantal} stappen tot je eerste klus. Rond de welkom-wizard af.",
+   "inapp": "Rond de welkom-wizard af: nog {aantal} stappen.",
+   "bron": "Welkom-wizard 9-12-2026",
+   "status": "nieuw",
+   "urgentie": null,
+   "voorbeeld": {
+    "voornaam": "Sophie",
+    "aantal": "2",
+    "stappen": "je profielfoto en korte bio en de raamovereenkomst tekenen"
+   },
+   "vorm": "standaard"
   },
   {
    "id": "c-afgewezen",

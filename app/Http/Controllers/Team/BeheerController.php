@@ -8,8 +8,10 @@ use App\Models\Creator;
 use App\Models\CreditLedger;
 use App\Models\Lead;
 use App\Models\Plan;
+use App\Models\Task;
 use App\Models\User;
 use App\Services\Uitnodiging;
+use App\Services\Welkomwizard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +26,7 @@ use Inertia\Response;
  */
 class BeheerController extends Controller
 {
-    public function __construct(private Uitnodiging $uitnodiging) {}
+    public function __construct(private Uitnodiging $uitnodiging, private Welkomwizard $wizard) {}
 
     public function bedrijven(): Response
     {
@@ -86,17 +88,30 @@ class BeheerController extends Controller
     public function creators(): Response
     {
         Gate::authorize('creators.bekijken');
+        $voorbeeld = Task::open()->where('type', Welkomwizard::TAAK)->pluck('creator_id');
 
         return Inertia::render('team/creators', [
             'can' => ['beheren' => Gate::allows('creators.beheren')],
-            'creators' => Creator::with('user')->get()->map(fn (Creator $c) => [
+            'creators' => Creator::with(['user', 'profiel'])->get()->map(fn (Creator $c) => [
                 'id' => $c->id, 'user_id' => $c->user_id, 'name' => $c->user->name, 'email' => $c->user->email, 'level' => $c->levelName(), 'city' => $c->city,
                 'instagram' => $c->instagram, 'tiktok' => $c->tiktok, 'status' => $c->status, 'age' => $c->age(),
                 'jobs' => $c->collaborations()->count(),
+                'wizard' => $this->wizard->label($c),
+                'experience' => Welkomwizard::ERVARING[$c->profiel?->ervaring] ?? null,
+                'example_open' => $voorbeeld->contains($c->id),
             ])->sortBy('name')->values(),
             'levels' => collect(config('mebranding.levels'))->map(fn ($l, $k) => ['value' => $k, 'name' => $l['name']])->values(),
             'leads' => Lead::where('type', Lead::TYPE_CREATOR)->where('status', 'nieuw')->latest()->get(['id', 'name', 'email', 'phone', 'city', 'data']),
         ]);
+    }
+
+    /** Taak uit de welkom-wizard afvinken: het voorbeeld is naar deze creator gestuurd. */
+    public function voorbeeldGestuurd(Creator $creator): RedirectResponse
+    {
+        Gate::authorize('creators.beheren');
+        Task::open()->where('type', Welkomwizard::TAAK)->where('creator_id', $creator->id)->update(['closed_at' => now()]);
+
+        return back()->with('melding', "Voorbeeld gestuurd naar {$creator->user->name}.");
     }
 
     public function creatorOpslaan(Request $request): RedirectResponse

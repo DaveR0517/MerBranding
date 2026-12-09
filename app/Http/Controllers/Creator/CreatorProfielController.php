@@ -8,7 +8,6 @@ use App\Models\Collaboration;
 use App\Models\Creator;
 use App\Models\CreatorProfiel;
 use App\Models\Payout;
-use App\Models\Signature;
 use App\Models\Status;
 use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
@@ -37,7 +36,7 @@ class CreatorProfielController extends Controller
                 'version' => CreatorProfiel::raamVersie(),
                 'signed_at' => $handtekening?->created_at?->toIso8601String(),
                 'signed_name' => $handtekening?->signed_name,
-                'text' => $this->raamTekst(),
+                'text' => CreatorProfiel::raamTekst(),
             ],
         ]);
     }
@@ -50,18 +49,9 @@ class CreatorProfielController extends Controller
             'akkoord' => ['accepted'],
         ], ['akkoord.accepted' => 'Ga akkoord met de raamovereenkomst.', 'signed_name.required' => 'Typ je volledige naam als handtekening.']);
 
-        if (! CreatorProfiel::raamGetekend($request->user())) {
-            $handtekening = Signature::create([
-                'user_id' => $request->user()->id, 'agreement' => CreatorProfiel::RAAMOVEREENKOMST,
-                'version' => CreatorProfiel::raamVersie(), 'signed_name' => $data['signed_name'], 'ip' => $request->ip(),
-            ]);
-            ActivityLog::create([
-                'user_id' => $request->user()->id, 'subject_type' => $handtekening->getMorphClass(), 'subject_id' => $handtekening->id,
-                'event' => 'raamovereenkomst_getekend', 'data' => ['versie' => $handtekening->version],
-            ]);
-        }
+        CreatorProfiel::teken($request->user(), $data['signed_name'], $request->ip());
 
-        return to_route('creator.profiel.start')->with('melding', 'Raamovereenkomst getekend. Dank je wel.');
+        return back()->with('melding', 'Raamovereenkomst getekend. Dank je wel.');
     }
 
     /* ------------------------------------------------------------------ Profiel */
@@ -117,11 +107,7 @@ class CreatorProfielController extends Controller
 
         $profiel = CreatorProfiel::van($creator);
         if ($request->hasFile('photo')) {
-            $oud = $profiel->photo_path;
-            $profiel->photo_path = $request->file('photo')->store("creators/{$creator->id}", 'public');
-            if ($oud) {
-                Storage::disk('public')->delete($oud);
-            }
+            $profiel->vervangFoto($request->file('photo'));
         } elseif ($request->boolean('remove_photo') && $profiel->photo_path) {
             Storage::disk('public')->delete($profiel->photo_path);
             $profiel->photo_path = null;
@@ -133,10 +119,9 @@ class CreatorProfielController extends Controller
             'portfolio_links' => array_values(array_filter($data['portfolio_links'] ?? [])),
         ])->save();
 
-        $handle = fn (?string $h) => filled($h) ? '@'.ltrim(trim($h), '@') : null;
         $creator->update([
             'kind' => $data['kind'], 'niches' => array_values($data['niches'] ?? []), 'city' => $data['city'],
-            'instagram' => $handle($data['instagram'] ?? null), 'tiktok' => $handle($data['tiktok'] ?? null),
+            'instagram' => CreatorProfiel::handle($data['instagram'] ?? null), 'tiktok' => CreatorProfiel::handle($data['tiktok'] ?? null),
         ]);
 
         return back()->with('melding', 'Je profiel is opgeslagen.');
@@ -321,20 +306,6 @@ class CreatorProfielController extends Controller
             ['key' => 'kanalen', 'label' => 'Instagram of TikTok opgegeven', 'done' => filled($creator->instagram) || filled($creator->tiktok), 'href' => route('creator.profiel.index')],
             ['key' => 'raamovereenkomst', 'label' => 'Raamovereenkomst getekend', 'done' => (bool) CreatorProfiel::raamGetekend($request->user()), 'href' => route('creator.profiel.start').'#raamovereenkomst'],
             ['key' => 'uitbetaling', 'label' => 'Uitbetaalgegevens en btw-status (voor je eerste uitbetaling)', 'done' => CreatorProfiel::uitbetalingCompleet($creator), 'href' => route('creator.profiel.account')],
-        ];
-    }
-
-    /** @return list<string> */
-    private function raamTekst(): array
-    {
-        return [
-            'Dit zijn de basisafspraken tussen jou en MEBRANDING (versie '.CreatorProfiel::raamVersie().'). Komen er uitgebreide voorwaarden bij, dan krijg je bericht en teken je opnieuw.',
-            'Je werkt als zelfstandige creator samen met MEBRANDING. Per samenwerking teken je daarnaast een eigen contract met de afspraken over het bezoek, de video en de publicatie.',
-            'Je maakt reclame altijd herkenbaar: het platformlabel "Betaalde samenwerking", de vermelding aan het begin van je bijschrift en tekst in beeld.',
-            'Bij Bronze, Silver en Gold krijg je een gratis bezoek. Vanaf Platinum krijg je ook een vergoeding in geld, uitbetaald in de betaalrun op vrijdag.',
-            'Btw en KOR zijn je eigen verantwoordelijkheid. MEBRANDING rekent niet voor je en neemt je opgave over op de specificatie.',
-            'Neem je een klus aan, dan kom je ook. Niet verschijnen zonder af te melden kost punten in het klassement.',
-            'Weigeren van een uitnodiging heeft geen gevolg voor je score. Besluiten over pauzeren of blokkeren neemt altijd een mens, met reden.',
         ];
     }
 

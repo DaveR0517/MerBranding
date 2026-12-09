@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Mail\NieuweLead;
+use App\Models\CreatorProfiel;
 use App\Models\Lead;
 use App\Models\Uitnodigingslink;
 use App\Services\Melder;
@@ -25,6 +26,9 @@ class LeadController extends Controller
     public const BRANCHES = ['Restaurant of lunchroom', 'Hotel of B&B', 'Museum of uitje', 'Winkel', 'Anders'];
 
     public const VESTIGINGEN = ['1', '2 tot 3', '4 of meer'];
+
+    /** Veld "Link naar je werk" in het formulier voor creators; komt in lead data en na goedkeuring in de portfolio. */
+    public const WERK_LINK = 'werk-link';
 
     /** Keuze "Wat voor creator ben je?": waarde => [tekst, niches uit CreatorProfiel::NICHES]. */
     public const CREATORSOORTEN = [
@@ -56,6 +60,8 @@ class LeadController extends Controller
 
     public function creator(Request $request): RedirectResponse
     {
+        $request->merge([self::WERK_LINK => CreatorProfiel::link($request->input(self::WERK_LINK))]);
+
         $request->validate([
             'voornaam' => ['required', 'string', 'max:60'],
             'achternaam' => ['required', 'string', 'max:60'],
@@ -65,10 +71,12 @@ class LeadController extends Controller
             'tiktok-naam' => ['nullable', 'string', 'max:60'],
             'niche' => ['nullable', Rule::in(array_keys(self::CREATORSOORTEN))],
             'woonplaats' => ['required', 'string', 'max:120'],
+            self::WERK_LINK => ['required', 'url:http,https', 'max:255'],
             'bericht' => ['nullable', 'string', 'max:5000'],
             'akkoord' => ['accepted'],
         ], $this->messages() + [
             'geboortedatum.before_or_equal' => 'Je moet minimaal 18 jaar zijn om je aan te melden als creator.',
+            self::WERK_LINK.'.url' => 'Vul een volledige link in, bijvoorbeeld naar een video op Instagram of TikTok.',
         ]);
 
         $request->merge([

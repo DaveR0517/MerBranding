@@ -20,4 +20,5 @@ Route::get('bedrijven', [BeheerController::class, 'bedrijven'])->name('bedrijven
 Route::post('bedrijven', [BeheerController::class, 'bedrijfOpslaan'])->name('bedrijven.opslaan');
 Route::get('creators', [BeheerController::class, 'creators'])->name('creators');
 Route::post('creators', [BeheerController::class, 'creatorOpslaan'])->name('creators.opslaan');
+Route::post('creators/{creator}/voorbeeld-gestuurd', [BeheerController::class, 'voorbeeldGestuurd'])->name('creators.voorbeeld-gestuurd');
 Route::get('logboek', [TeamController::class, 'logboek'])->name('logboek');

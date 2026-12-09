@@ -12,6 +12,8 @@ export type Aanmelding = {
     city: string | null;
     status: string;
     kind: string | null;
+    /** Link naar werk uit het aanmeldformulier. */
+    work_link: string | null;
     channels: Kanaal[];
     created_at: string | null;
     due_at: string | null;

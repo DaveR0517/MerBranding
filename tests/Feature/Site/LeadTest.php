@@ -54,6 +54,7 @@ test('aanmelding creator wordt opgeslagen met extra velden', function () {
         'instagram-naam' => '@marit',
         'niche' => 'food-lifestyle',
         'woonplaats' => 'Sneek',
+        'werk-link' => 'instagram.com/reel/marit',
         'bericht' => 'Ik film graag eten.',
         'akkoord' => '1',
     ])->assertRedirect(SITE.'/aanmelden-creator')->assertSessionHas('aangemeld');
@@ -65,6 +66,7 @@ test('aanmelding creator wordt opgeslagen met extra velden', function () {
         ->and($lead->message)->toBe('Ik film graag eten.')
         ->and($lead->data['instagram-naam'])->toBe('@marit')
         ->and($lead->data['niches'])->toBe(['eten', 'lifestyle'])
+        ->and($lead->data['werk-link'])->toBe('https://instagram.com/reel/marit')
         ->and($lead->data)->not->toHaveKeys(['niche', 'voornaam', 'achternaam']);
 });
 
@@ -81,7 +83,7 @@ test('zonder akkoord en verplichte velden komen foutmeldingen', function () {
     $this->post(SITE.'/kennismaken', [])
         ->assertSessionHasErrors(['naam', 'email', 'bedrijfsnaam', 'akkoord']);
     $this->post(SITE.'/aanmelden-creator', [])
-        ->assertSessionHasErrors(['voornaam', 'achternaam', 'email', 'geboortedatum', 'woonplaats', 'akkoord']);
+        ->assertSessionHasErrors(['voornaam', 'achternaam', 'email', 'geboortedatum', 'woonplaats', 'werk-link', 'akkoord']);
 });
 
 test('foutmeldingen en oude waarden staan bij het veld, na versturen volgt de bedankmelding', function () {
@@ -94,7 +96,7 @@ test('foutmeldingen en oude waarden staan bij het veld, na versturen volgt de be
 
     $this->followingRedirects()->post(SITE.'/aanmelden-creator', [
         'voornaam' => 'Lotte', 'achternaam' => 'Kramer', 'email' => 'lotte@voorbeeld.nl', 'woonplaats' => 'Harlingen',
-        'geboortedatum' => now()->subYears(25)->toDateString(), 'akkoord' => '1',
+        'geboortedatum' => now()->subYears(25)->toDateString(), 'werk-link' => 'https://tiktok.com/@lotte/video/1', 'akkoord' => '1',
     ])->assertOk()->assertSee('je aanmelding is binnen')->assertDontSee('name="voornaam"', false);
 });
 

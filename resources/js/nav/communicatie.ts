@@ -1,4 +1,5 @@
 import {
+    Clapperboard,
     Gift,
     HandCoins,
     LifeBuoy,
@@ -75,6 +76,12 @@ const nav: NavModule = {
             href: () => creator.uitnodigen.url(),
             icon: Gift,
             order: 80,
+        },
+        {
+            title: 'Filmgids',
+            href: () => creator.filmgids.url(),
+            icon: Clapperboard,
+            order: 90,
         },
         {
             title: 'Help',

@@ -9,6 +9,7 @@ use App\Services\Herinneringen;
 use App\Services\Samenwerking;
 use App\Services\Score;
 use App\Services\Uitnodiging;
+use App\Services\Welkomwizard;
 use Illuminate\Support\Facades\Schedule;
 
 /* Timers van de keten (CLAUDE.md 7.4). Forge draait schedule:run elke minuut. */
@@ -58,13 +59,15 @@ Schedule::job(new VerversEigenKanalen)->name('eigen-kanalen-verversen')->hourlyA
 Schedule::call(fn () => app(Dagoverzicht::class)->stuur())->name('team-dagoverzicht')->weekdays()->at('07:47')->timezone('Europe/Amsterdam')->withoutOverlapping();
 
 /* Keten en account */
-// Signalen van de keten (App\Services\Herinneringen) en de accountherinnering (App\Services\Uitnodiging), elk maar één keer per ding.
+// Signalen van de keten (App\Services\Herinneringen), de accountherinnering (App\Services\Uitnodiging) en de herinnering aan de
+// welkom-wizard (App\Services\Welkomwizard, 2 dagen na het aanmaken van het account), elk maar één keer per ding.
 Schedule::call(fn () => app(Herinneringen::class)->linkOntbreekt())->name('keten-link-ontbreekt')->dailyAt('09:04')->timezone('Europe/Amsterdam')->withoutOverlapping();
 Schedule::call(function () {
     $h = app(Herinneringen::class);
     $h->bezoekOnbevestigd();
     $h->eersteCijfers();
     app(Uitnodiging::class)->herinnerVerloopt();
+    app(Welkomwizard::class)->herinner();
 })->name('keten-en-account-overdag')->cron('9,24,39,54 8-20 * * *')->timezone('Europe/Amsterdam')->withoutOverlapping();
 
 /* Geld, koppelingen en academy (App\Services\Bewaking): elk bericht maar één keer per ding. Tijden: VOORSTEL, 's nachts geen meldingen. */

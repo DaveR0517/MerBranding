@@ -3,6 +3,7 @@
 use App\Http\Controllers\Portaal\PortaalController;
 use App\Http\Middleware\AlleenOmgeving;
 use App\Http\Middleware\TweestapsVerplicht;
+use App\Http\Middleware\WelkomwizardEerst;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -44,8 +45,12 @@ Route::domain(config('mebranding.domains.app'))->prefix(config('mebranding.app_p
 
         // Elke omgeving laadt al haar routebestanden (één bestand per module): routes/portaal/<omgeving>/*.php
         foreach (['ondernemer', 'creator', 'team', 'academy'] as $omgeving) {
-            // Team: tweestapsverificatie verplicht (instelling mebranding.team_2fa_verplicht).
-            $middleware = $omgeving === 'team' ? [AlleenOmgeving::class.':team', TweestapsVerplicht::class] : [AlleenOmgeving::class.":{$omgeving}"];
+            // Team: tweestapsverificatie verplicht (instelling mebranding.team_2fa_verplicht). Creator: eerst de welkom-wizard.
+            $middleware = match ($omgeving) {
+                'team' => [AlleenOmgeving::class.':team', TweestapsVerplicht::class],
+                'creator' => [AlleenOmgeving::class.':creator', WelkomwizardEerst::class],
+                default => [AlleenOmgeving::class.":{$omgeving}"],
+            };
             Route::prefix($omgeving)->name("{$omgeving}.")->middleware($middleware)->group(function () use ($omgeving) {
                 foreach (glob(base_path("routes/portaal/{$omgeving}/*.php")) as $bestand) {
                     require $bestand;

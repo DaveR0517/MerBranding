@@ -1,8 +1,11 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import { ProfielLink } from '@/components/social/profiel-link';
 import { Button } from '@/components/ui/button';
 import * as team from '@/routes/team';
-import { opslaan as opslaanRoute } from '@/routes/team/creators';
+import {
+    opslaan as opslaanRoute,
+    voorbeeldGestuurd,
+} from '@/routes/team/creators';
 import { Leeg, Pagina, PaginaKop } from '@/components/pagina';
 import {
     InloggenAls,
@@ -25,6 +28,12 @@ type CreatorRij = {
     status: string;
     age: number | null;
     jobs: number;
+    /** Welkom-wizard: "Klaar" of "Wizard 2/4". */
+    wizard: string;
+    /** Antwoord op "Heb je al eens gefilmd voor een bedrijf?". */
+    experience: string | null;
+    /** Open taak: een voorbeeld sturen (ervaring nee of een beetje). */
+    example_open: boolean;
 };
 type Niveau = { value: string; name: string };
 type Aanmelding = {
@@ -42,6 +51,37 @@ const statusKleur: Record<string, 'groen' | 'amber' | 'grijs' | 'rood'> = {
     gepauzeerd: 'grijs',
     geblokkeerd: 'rood',
 };
+
+/** Stand van de welkom-wizard en het ervaringsantwoord, met de knop om de taak "voorbeeld sturen" af te vinken. */
+function Wizardstand({ c, beheren }: { c: CreatorRij; beheren: boolean }) {
+    return (
+        <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+            <Label kleur={c.wizard === 'Klaar' ? 'groen' : 'amber'}>
+                {c.wizard}
+            </Label>
+            {c.experience && (
+                <span className="text-muted-foreground">
+                    Gefilmd: {c.experience.toLowerCase()}
+                </span>
+            )}
+            {c.example_open && beheren && (
+                <button
+                    type="button"
+                    onClick={() =>
+                        router.post(
+                            voorbeeldGestuurd.url(c.id),
+                            {},
+                            { preserveScroll: true },
+                        )
+                    }
+                    className="font-semibold text-violet underline"
+                >
+                    Voorbeeld gestuurd
+                </button>
+            )}
+        </span>
+    );
+}
 
 const handle = (h: string | null) => (h ? `@${h.replace(/^@/, '')}` : null);
 
@@ -183,6 +223,10 @@ export default function Creators({
                                                         {c.status}
                                                     </Label>
                                                 </p>
+                                                <Wizardstand
+                                                    c={c}
+                                                    beheren={can.beheren}
+                                                />
                                                 <p className="mt-0.5 text-muted-foreground">
                                                     {[
                                                         c.city,
@@ -319,6 +363,12 @@ export default function Creators({
                                                         >
                                                             {c.status}
                                                         </Label>
+                                                        <Wizardstand
+                                                            c={c}
+                                                            beheren={
+                                                                can.beheren
+                                                            }
+                                                        />
                                                     </td>
                                                     <td className="px-3 py-3 text-right">
                                                         <InloggenAls

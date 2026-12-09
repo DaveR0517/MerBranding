@@ -31,6 +31,7 @@ const soorten: Record<
     radar_interesse: { naam: 'Radar', kleur: 'violet' },
     support: { naam: 'Support', kleur: 'amber' },
     'cijfers-controleren': { naam: 'Cijfers', kleur: 'violet' },
+    'voorbeeld-sturen': { naam: 'Voorbeeld', kleur: 'violet' },
     geweigerd: { naam: 'Geweigerd', kleur: 'rood' },
     contentcontrole: { naam: 'Contentcontrole', kleur: 'amber' },
 };

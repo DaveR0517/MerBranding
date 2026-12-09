@@ -30,6 +30,7 @@
 @include('site.partials.veld', ['naam' => 'niche', 'label' => 'Wat voor creator ben je?', 'type' => 'select', 'breed' => true, 'opties' => array_map(fn ($keuze) => $keuze[0], \App\Http\Controllers\Site\LeadController::CREATORSOORTEN)])
 </fieldset>
 <fieldset><legend>Over je werk</legend>
+@include('site.partials.veld', ['naam' => \App\Http\Controllers\Site\LeadController::WERK_LINK, 'label' => 'Link naar je werk', 'verplicht' => true, 'breed' => true, 'placeholder' => 'https://www.instagram.com/reel/...', 'attrs' => 'inputmode="url" autocapitalize="none" autocomplete="url"'])
 @include('site.partials.veld', ['naam' => 'bericht', 'label' => 'Vertel iets over jezelf', 'type' => 'textarea', 'breed' => true, 'placeholder' => 'Wat maak je graag, en waarom past MEBRANDING bij jou?'])
 </fieldset>
 <div style="display: grid">@include('site.partials.akkoord', ['knop' => 'Aanmelden'])</div>

@@ -9,7 +9,7 @@ import {
     Plus,
     X,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
     OPEN_WEBAPP_VENSTER,
@@ -106,6 +106,11 @@ export function WebappVenster() {
           ? TEKST.ondernemer
           : TEKST.team;
     const actief = Boolean(auth.portal);
+    // Zolang de welkom-wizard loopt, komt het venster niet vanzelf op: de wizard opent het zelf bij de stap meldingen.
+    const wizardLoopt = useRef(Boolean(auth.wizard_open));
+    useEffect(() => {
+        wizardLoopt.current = Boolean(auth.wizard_open);
+    }, [auth.wizard_open]);
 
     const ververs = useCallback(async (automatisch: boolean) => {
         const nieuw = bepaal(await pushStand());
@@ -114,6 +119,7 @@ export function WebappVenster() {
             setOpen(
                 nieuw !== null &&
                     nieuw !== 'geweigerd' &&
+                    !wizardLoopt.current &&
                     !laterGekozen() &&
                     telefoon(),
             );

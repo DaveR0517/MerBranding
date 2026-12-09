@@ -41,6 +41,7 @@ class Task extends Model
         'abonnement' => 'team.bedrijven',
         'rechten_verlengen' => 'team.content.bedrijf',
         'radar_interesse' => 'team.content.radar',
+        'voorbeeld-sturen' => 'team.creators',
     ];
 
     public function menuRoute(): ?string
