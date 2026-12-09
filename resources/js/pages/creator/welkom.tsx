@@ -14,7 +14,12 @@ import type { ReactNode } from 'react';
 import { Artikeltekst } from '@/components/communicatie/opmaak';
 import { Kaart, Pagina } from '@/components/pagina';
 import { cn } from '@/lib/utils';
-import { opWebappWijziging, openWebappVenster, pushStand } from '@/lib/webapp';
+import {
+    kiesLater,
+    opWebappWijziging,
+    openWebappVenster,
+    pushStand,
+} from '@/lib/webapp';
 import type { PushStand } from '@/lib/webapp';
 import { overzicht, welkom as welkomPagina } from '@/routes/creator';
 import { filmgids } from '@/routes/creator/communicatie';
@@ -740,7 +745,17 @@ function StapAfspraken({
         router.post(
             welkom.afronden.url(),
             {},
-            { preserveScroll: true, preserveState: true, onSuccess: klaar },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    // De vraag om meldingen kwam al in deze stap: de pop-up komt daarna niet nog eens vanzelf.
+                    if (meldingen !== 'aan') {
+                        kiesLater();
+                    }
+                    klaar();
+                },
+            },
         );
     const nodig =
         getekend ||

@@ -202,7 +202,7 @@ test('de herinnering gaat twee dagen na het aanmaken van het account één keer,
     expect($wizard->herinner())->toBe(1)
         ->and($wizard->herinner())->toBe(0);
     Notification::assertSentTo($lotte, PlatformMelding::class, fn (PlatformMelding $n) => $n->template->key === 'c-wizard-herinnering'
-        && $n->vars['aantal'] === '3'
+        && $n->vars['nog'] === '3 stappen'
         && $n->vars['stappen'] === 'je profielfoto en korte bio, de vraag of je al eens voor een bedrijf filmde en de raamovereenkomst tekenen'
         && str_ends_with($n->url, '/creator/welkom'));
     Notification::assertSentToTimes($lotte, PlatformMelding::class, 2); // c-welkom bij goedkeuren en deze herinnering
@@ -211,7 +211,7 @@ test('de herinnering gaat twee dagen na het aanmaken van het account één keer,
     Notification::assertNotSentTo(($this->wie)('sophie'), PlatformMelding::class);
 
     // De mail rendert met de voorbeeldwaarden.
-    $html = (string) (new PlatformMelding(MessageTemplate::where('key', 'c-wizard-herinnering')->sole(), ['voornaam' => 'Lotte', 'aantal' => '2', 'stappen' => 'je profielfoto en korte bio en de raamovereenkomst tekenen'], WZ_APP.'/creator/welkom'))
+    $html = (string) (new PlatformMelding(MessageTemplate::where('key', 'c-wizard-herinnering')->sole(), ['voornaam' => 'Lotte', 'nog' => '2 stappen', 'stappen' => 'je profielfoto en korte bio en de raamovereenkomst tekenen'], WZ_APP.'/creator/welkom'))
         ->toMail($lotte)->render();
     expect($html)->toContain('Nog 2 stappen tot je eerste klus')->toContain('eline@mebranding.nl')->not->toMatch('/\{[a-z]+\}/');
 });

@@ -1842,7 +1842,7 @@
     "push": "aan"
    },
    "uitzetten": "Nee",
-   "onderwerp": "Nog {aantal} stappen tot je eerste klus",
+   "onderwerp": "Nog {nog} tot je eerste klus",
    "email": {
     "aanhef": "Hoi {voornaam},",
     "alineas": [
@@ -1853,15 +1853,15 @@
     "knop": "Wizard afronden",
     "deeplink": "CreatorWelkom"
    },
-   "push": "Nog {aantal} stappen tot je eerste klus. Rond de welkom-wizard af.",
-   "inapp": "Rond de welkom-wizard af: nog {aantal} stappen.",
+   "push": "Nog {nog} tot je eerste klus. Rond de welkom-wizard af.",
+   "inapp": "Rond de welkom-wizard af: nog {nog}.",
    "bron": "Welkom-wizard 9-12-2026",
    "status": "nieuw",
    "urgentie": null,
    "voorbeeld": {
     "voornaam": "Sophie",
-    "aantal": "2",
-    "stappen": "je profielfoto en korte bio en de raamovereenkomst tekenen"
+    "stappen": "je profielfoto en korte bio en de raamovereenkomst tekenen",
+    "nog": "2 stappen"
    },
    "vorm": "standaard"
   },

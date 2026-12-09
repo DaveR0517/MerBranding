@@ -10,7 +10,7 @@
 @include('site.partials.formulier-kaart', ['kop' => 'Zo gaat het verder', 'tekst' => 'Je bent 18 jaar of ouder. Voor Instagram heb je een professioneel account nodig; omzetten is gratis in de app.', 'stappen' => [
     ['Wij bekijken je aanmelding', 'Een teamlid kijkt naar je profiel, je accounts en je werk. Je hoort binnen een paar werkdagen van ons.'],
     ['Je krijgt je eigen omgeving', 'Na goedkeuring ontvang je een persoonlijke link. Daarmee kies je een wachtwoord en log je in.'],
-    ['Je eerste opdracht', 'Kies opdrachten die bij je passen, plan je bezoek en maak je video.'],
+    ['Je eerste opdracht', 'Je rondt je profiel af en wij nodigen je uit voor klussen die bij je passen. Jij zegt ja of nee, plant je bezoek en maakt je video.'],
 ]])
 @if (session('aangemeld'))
 @include('site.partials.bedankt', ['kop' => 'Dank je, je aanmelding is binnen.', 'tekst' => 'Je krijgt een bevestiging per e-mail. Ons team bekijkt je aanmelding zelf en je hoort binnen een paar werkdagen van ons.'])

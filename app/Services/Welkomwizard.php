@@ -159,7 +159,7 @@ class Welkomwizard
             if (! $user->inGebruik() || $open === [] || ! $user->markeerHerinnering('wizard-herinnering')) {
                 continue;
             }
-            $this->melder->stuur('c-wizard-herinnering', $user, ['aantal' => count($open), 'stappen' => $this->opsomming($open)], route('creator.welkom'));
+            $this->melder->stuur('c-wizard-herinnering', $user, ['nog' => count($open) === 1 ? '1 stap' : count($open).' stappen', 'stappen' => $this->opsomming($open)], route('creator.welkom'));
             $aantal++;
         }
 
