@@ -27,6 +27,36 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    build: {
+        rolldownOptions: {
+            output: {
+                /*
+                | Code die veel pagina's delen, belandt anders in de hoofdbundel (app-*.js).
+                | De routes per omgeving horen in een eigen chunk: een creator laadt dan
+                | niet de routes van het team. React en Inertia apart, zodat de browser die
+                | na een deploy uit de cache haalt zolang ze niet veranderen.
+                */
+                codeSplitting: {
+                    groups: [
+                        {
+                            name: 'vendor-react',
+                            test: /node_modules[\\/](react|react-dom|scheduler|@inertiajs)[\\/]/,
+                            priority: 20,
+                        },
+                        ...['team', 'ondernemer', 'creator', 'academy'].map(
+                            (omgeving) => ({
+                                name: `routes-${omgeving}`,
+                                test: new RegExp(
+                                    `resources[\\\\/]js[\\\\/]routes[\\\\/]${omgeving}[\\\\/]`,
+                                ),
+                                priority: 10,
+                            }),
+                        ),
+                    ],
+                },
+            },
+        },
+    },
     server: {
         watch: {
             ignored: [
