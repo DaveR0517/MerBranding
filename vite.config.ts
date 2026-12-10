@@ -43,6 +43,13 @@ export default defineConfig({
                             test: /node_modules[\\/](react|react-dom|scheduler|@inertiajs)[\\/]/,
                             priority: 20,
                         },
+                        // De hulpcode van Wayfinder gebruiken alle routes. Zonder eigen chunk belandt die
+                        // in routes-team, en dan laadt iedereen de routes van het team.
+                        {
+                            name: 'wayfinder',
+                            test: /resources[\\/]js[\\/]wayfinder[\\/]/,
+                            priority: 15,
+                        },
                         ...['team', 'ondernemer', 'creator', 'academy'].map(
                             (omgeving) => ({
                                 name: `routes-${omgeving}`,
