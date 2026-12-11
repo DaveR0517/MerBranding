@@ -1,7 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Copy, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { isActief, navigatie, tellerTekst, tellerVan } from '@/lib/portaal';
+import { isActief, tellerTekst, tellerVan, useNavigatie } from '@/lib/portaal';
 import { terug } from '@/routes';
 import type { Auth } from '@/types/auth';
 
@@ -23,7 +23,7 @@ export function OnderBalk() {
         unread: number;
         tellers?: Record<string, number>;
     };
-    const items = navigatie(auth.portal, auth.permissions).filter(
+    const items = useNavigatie(auth.portal, auth.permissions).filter(
         (i) => i.mobile,
     );
 

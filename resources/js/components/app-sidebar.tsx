@@ -17,7 +17,7 @@ import {
 import {
     UITGELICHTE_SECTIES,
     isActief,
-    navigatie,
+    useNavigatie,
     secties,
     tellerTekst,
     tellerVan,
@@ -31,7 +31,7 @@ export function AppSidebar() {
         tellers?: Record<string, number>;
     };
     const huidig = page.url;
-    const links = navigatie(auth.portal, auth.permissions);
+    const links = useNavigatie(auth.portal, auth.permissions);
 
     return (
         <Sidebar collapsible="icon" variant="inset">

@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Bell } from 'lucide-react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { meldingen } from '@/routes';
 import type { Portal } from '@/types/auth';
 
@@ -134,22 +135,63 @@ export type NavItem = {
     permission?: string;
 };
 
-export type NavModule = Partial<Record<Exclude<Portal, 'geen'>, NavItem[]>>;
+type Omgeving = Exclude<Portal, 'geen'>;
 
-/** Alle modules in resources/js/nav/*.ts. Een nieuwe module voegt alleen een eigen bestand toe. */
-const modules = import.meta.glob<{ default: NavModule }>('../nav/*.ts', {
-    eager: true,
-});
+/**
+ * De menu-items per omgeving staan in resources/js/nav/<omgeving>/<module>.ts. Een nieuwe module voegt
+ * alleen een eigen bestand toe. Ze laden per omgeving: een creator haalt zo niet het menu en de routes
+ * van het team op. app.tsx laadt de omgeving van de eerste pagina vóór de eerste weergave; wisselt
+ * iemand van omgeving, dan laadt useNavigatie die erbij.
+ */
+const bestanden = import.meta.glob<{ default: NavItem[] }>('../nav/*/*.ts');
+
+const geladen = new Map<Omgeving, NavItem[]>();
+const bezig = new Map<Omgeving, Promise<void>>();
+const luisteraars = new Set<() => void>();
+
+function isOmgeving(portal: Portal | null | undefined): portal is Omgeving {
+    return !!portal && portal !== 'geen';
+}
+
+/** Laad de menu-items van een omgeving (eenmalig; daarna uit het geheugen). */
+export function laadNavigatie(
+    portal: Portal | null | undefined,
+): Promise<void> {
+    if (!isOmgeving(portal) || geladen.has(portal)) {
+        return Promise.resolve();
+    }
+
+    const lopend = bezig.get(portal);
+
+    if (lopend) {
+        return lopend;
+    }
+
+    const laden = Promise.all(
+        Object.entries(bestanden)
+            .filter(([pad]) => pad.startsWith(`../nav/${portal}/`))
+            .map(([, laad]) => laad()),
+    )
+        .then((modules) => {
+            geladen.set(
+                portal,
+                modules.flatMap((m) => m.default),
+            );
+            luisteraars.forEach((l) => l());
+        })
+        .finally(() => bezig.delete(portal));
+
+    bezig.set(portal, laden);
+
+    return laden;
+}
 
 /** Navigatie per omgeving. Elke omgeving heeft eigen schermen in resources/js/pages/<omgeving>. */
 export function navigatie(
     portal: Portal | null,
     permissions: string[] = [],
 ): PortaalLink[] {
-    const items =
-        portal && portal !== 'geen'
-            ? Object.values(modules).flatMap((m) => m.default[portal] ?? [])
-            : [];
+    const items = isOmgeving(portal) ? (geladen.get(portal) ?? []) : [];
 
     const zichtbaar = items
         .filter((i) => !i.permission || permissions.includes(i.permission))
@@ -172,6 +214,29 @@ export function navigatie(
             sectie: 'Meldingen',
         },
     ];
+}
+
+function abonneer(luisteraar: () => void): () => void {
+    luisteraars.add(luisteraar);
+
+    return () => luisteraars.delete(luisteraar);
+}
+
+/** navigatie() als hook: laadt de omgeving als dat nog niet gebeurd is en geeft daarna de links. */
+export function useNavigatie(
+    portal: Portal | null,
+    permissions: string[] = [],
+): PortaalLink[] {
+    // Opnieuw weergeven zodra de omgeving geladen is.
+    useSyncExternalStore(abonneer, () =>
+        isOmgeving(portal) ? geladen.has(portal) : true,
+    );
+
+    useEffect(() => {
+        void laadNavigatie(portal);
+    }, [portal]);
+
+    return navigatie(portal, permissions);
 }
 
 /** Is deze link de huidige pagina (of een onderliggende pagina)? Startpagina's alleen bij exacte match. */
